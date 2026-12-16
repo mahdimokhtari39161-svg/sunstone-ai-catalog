@@ -4,8 +4,8 @@
   "description": "Multilingual natural stone catalog and export studio",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#101821",
-  "theme_color": "#111a24",
+  "background_color": "#fbf4e8",
+  "theme_color": "#f5e6cf",
   "orientation": "portrait",
   "icons": []
 }
