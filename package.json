@@ -1,0 +1,13 @@
+{
+  "name": "sunstone-ai-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multilingual AI stone catalog and export studio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
