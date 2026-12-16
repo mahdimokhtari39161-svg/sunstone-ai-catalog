@@ -249,6 +249,192 @@ function closeMessage(){document.getElementById("messageModal").classList.remove
 function openMessage(title,body){document.getElementById("messageTitle").textContent=title;document.getElementById("messageBody").textContent=body;document.getElementById("messageModal").classList.add("show")}
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.installPrompt=e});
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+/* NEW SUN STONE v1.2 — expanded business tools */
+for (const code of Object.keys(STRINGS)) {
+  if (code !== "fa" && code !== "en") {
+    for (const [k,v] of Object.entries(STRINGS.en)) if (!(k in STRINGS[code])) STRINGS[code][k]=v;
+  }
+}
+function stats(){
+  document.getElementById("statProducts").textContent=products.length;
+  document.getElementById("statPhotos").textContent=products.reduce((n,p)=>n+(p.photo?1:0)+(Array.isArray(p.gallery)?p.gallery.length:0),0);
+  document.getElementById("statKinds").textContent=new Set(products.map(p=>p.type).filter(Boolean)).size;
+  const low=products.filter(p=>Number(p.minStock||0)>0&&Number(p.stockQty||0)<=Number(p.minStock)).length;
+  const x=document.getElementById("statLowStock");if(x)x.textContent=low;
+}
+function productCard(p){
+  const stockKnown=p.stockQty!==""&&p.stockQty!=null;
+  const low=stockKnown&&Number(p.minStock||0)>0&&Number(p.stockQty||0)<=Number(p.minStock);
+  const photoCount=(p.photo?1:0)+(Array.isArray(p.gallery)?p.gallery.length:0);
+  return '<article class="product"><div class="product-photo">'+(p.photo?'<img src="'+p.photo+'" alt="'+esc(p.name)+'">':'<span>✧ '+tr("noPhoto")+'</span>')+'</div><div class="product-body"><div class="product-name">'+esc(p.name)+'</div><div class="meta"><span>'+esc(p.type||"")+'</span><span>·</span><span>'+esc(p.code||"")+'</span></div><div class="tag">'+esc(p.finish||"")+'</div><div class="stock-pill '+(low?"low":"")+'">'+tr("stock")+': '+(stockKnown?esc(p.stockQty)+" m²":"—")+(low?" · "+tr("low"):"")+'</div><div class="meta" style="margin-top:5px">'+photoCount+' '+(lang==="fa"?"عکس":"photos")+'</div><div class="product-actions"><button class="btn small secondary" onclick="editProduct(\''+p.id+'\')">'+tr("edit")+'</button><button class="btn small ghost" onclick="quickAI(\''+p.id+'\')">'+tr("aiWrite")+'</button><button class="btn small danger" onclick="deleteProduct(\''+p.id+'\')">×</button></div></div></article>';
+}
+function renderProducts(){
+  const q=(document.getElementById("productSearch")?.value||"").toLowerCase();
+  const typ=document.getElementById("typeFilter")?.value||"";
+  const lowOnly=document.getElementById("lowstockFilter")?.value==="low";
+  const list=products.filter(p=>(!typ||p.type===typ)&&[p.name,p.code,p.origin,p.type].join(" ").toLowerCase().includes(q)&&(!lowOnly||(Number(p.minStock||0)>0&&Number(p.stockQty||0)<=Number(p.minStock))));
+  document.getElementById("productsList").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty" style="grid-column:1/-1">'+tr("noProducts")+'</div>';
+}
+function renderInventory(){
+  const box=document.getElementById("inventoryList");if(!box)return;
+  const q=(document.getElementById("inventorySearch")?.value||"").toLowerCase();
+  const list=products.filter(p=>[p.name,p.code,p.origin].join(" ").toLowerCase().includes(q));
+  box.innerHTML=list.length?'<div class="inventory-row" style="font-weight:800;color:#956332"><span>'+tr("productManager")+'</span><span>'+tr("stock")+' (m²)</span><span>'+tr("minimumStock")+'</span><span>'+tr("leadStage")+'</span></div>'+list.map(p=>{
+    const low=Number(p.minStock||0)>0&&Number(p.stockQty||0)<=Number(p.minStock);
+    return '<div class="inventory-row"><strong class="inv-name">'+esc(p.name)+' <small style="color:#9a8170">'+esc(p.code||"")+'</small></strong><span>'+ (p.stockQty!==""&&p.stockQty!=null?esc(p.stockQty):"—")+'</span><span>'+esc(p.minStock||"—")+'</span><span class="stock-pill '+(low?"low":"")+'">'+(low?tr("low"):tr("ok"))+'</span><button class="btn small secondary" onclick="editProduct(\''+p.id+'\')">'+tr("edit")+'</button></div>';
+  }).join(""):'<div class="empty">'+tr("noProducts")+'</div>';
+}
+function exportInventory(){
+  const rows=[["name","code","type","origin","stock_m2","minimum_stock_m2","unit_price"],...products.map(p=>[p.name,p.code,p.type,p.origin,p.stockQty,p.minStock,p.price])];
+  downloadBlob("\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"NEW-SUN-STONE-Inventory.csv","text/csv;charset=utf-8");
+}
+function renderCustomers(){
+  const box=document.getElementById("customersList");if(!box)return;
+  const q=(document.getElementById("customerSearch")?.value||"").toLowerCase();
+  const stage=document.getElementById("customerStageFilter")?.value||"";
+  const list=customers.filter(c=>(!stage||c.stage===stage)&&[c.name,c.company,c.country,c.email,c.phone,c.interest].join(" ").toLowerCase().includes(q));
+  const stageNames={new:lang==="fa"?"سرنخ جدید":"New lead",contacted:lang==="fa"?"تماس گرفته شد":"Contacted",quoted:lang==="fa"?"پیش‌فاکتور ارسال شد":"Quotation sent",negotiation:lang==="fa"?"مذاکره":"Negotiation",won:lang==="fa"?"موفق":"Won",paused:lang==="fa"?"متوقف":"On hold"};
+  box.innerHTML=list.length?list.map(c=>{
+    const digits=(c.phone||"").replace(/\D/g,"");
+    const due=c.followUp&&c.followUp<=new Date().toISOString().slice(0,10);
+    return '<div class="customer-card"><div class="customer-top"><div><strong>'+esc(c.name)+'</strong><div class="customer-meta">'+esc(c.company||"")+' · '+esc(c.country||"")+'<br>'+esc(c.email||"")+' · '+esc(c.phone||"")+'<br>'+esc(c.interest||"")+'</div><span class="stage-pill">'+esc(stageNames[c.stage]||c.stage||"")+'</span>'+(c.followUp?'<div class="customer-meta" style="'+(due?'color:#b34e3c;font-weight:bold':'')+'">'+tr("followUp")+': '+esc(c.followUp)+(due?" · "+tr("followUpToday"):"")+'</div>':'')+(c.notes?'<div class="customer-meta">'+esc(c.notes)+'</div>':'')+'</div><div class="product-actions"><button class="btn small secondary" onclick="editCustomer(\''+c.id+'\')">'+tr("edit")+'</button><button class="btn small danger" onclick="deleteCustomer(\''+c.id+'\')">×</button>'+(digits?'<a class="btn small ghost" target="_blank" rel="noopener" href="https://wa.me/'+digits+'">'+tr("openWhatsApp")+'</a>':'')+'</div></div></div>';
+  }).join(""):'<div class="empty">'+tr("noCustomers")+'</div>';
+}
+function resetCustomerForm(){document.getElementById("customerForm").reset();document.getElementById("customerId").value="";}
+function editCustomer(id){
+  const c=customers.find(x=>x.id===id);if(!c)return;
+  document.getElementById("customerId").value=c.id;
+  document.getElementById("cName").value=c.name||"";
+  document.getElementById("cCompany").value=c.company||"";
+  document.getElementById("cCountry").value=c.country||"";
+  document.getElementById("cEmail").value=c.email||"";
+  document.getElementById("cPhone").value=c.phone||"";
+  document.getElementById("cInterest").value=c.interest||"";
+  document.getElementById("cStage").value=c.stage||"new";
+  document.getElementById("cFollowUp").value=c.followUp||"";
+  document.getElementById("cNotes").value=c.notes||"";
+  document.getElementById("cName").focus();window.scrollTo({top:0,behavior:"smooth"});
+}
+function saveCustomer(e){
+  e.preventDefault();
+  const id=document.getElementById("customerId").value||crypto.randomUUID();
+  const old=customers.find(c=>c.id===id)||{};
+  const c={id,name:document.getElementById("cName").value.trim(),company:document.getElementById("cCompany").value.trim(),country:document.getElementById("cCountry").value.trim(),email:document.getElementById("cEmail").value.trim(),phone:document.getElementById("cPhone").value.trim(),interest:document.getElementById("cInterest").value.trim(),stage:document.getElementById("cStage").value,followUp:document.getElementById("cFollowUp").value,notes:document.getElementById("cNotes").value.trim(),createdAt:old.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+  if(old.id)customers=customers.map(x=>x.id===id?c:x);else customers.push(c);
+  try{localStorage.setItem("nss_customers",JSON.stringify(customers));}catch(err){alert("Browser storage is full. Export a backup.");return;}
+  resetCustomerForm();renderCustomers();toast(tr("customerSaved"));
+}
+function deleteCustomer(id){if(!confirm("Delete this contact?"))return;customers=customers.filter(c=>c.id!==id);localStorage.setItem("nss_customers",JSON.stringify(customers));renderCustomers();}
+function exportCustomers(){
+  const rows=[["name","company","country","email","phone","interest","stage","follow_up","notes"],...customers.map(c=>[c.name,c.company,c.country,c.email,c.phone,c.interest,c.stage,c.followUp,c.notes])];
+  downloadBlob("\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"NEW-SUN-STONE-Customers.csv","text/csv;charset=utf-8");
+}
+function renderCatalogSelection(){
+  const box=document.getElementById("catalogSelection");if(!box)return;
+  if(!products.length){box.innerHTML='<span class="meta">'+tr("catalogEmpty")+'</span>';return;}
+  box.innerHTML=products.map(p=>'<label><input type="checkbox" value="'+esc(p.id)+'" '+(selectedCatalogIds===null||selectedCatalogIds.has(p.id)?"checked":"")+' onchange="toggleCatalogProduct(this)"><span>'+esc(p.name)+' <small style="color:#9b806c">'+esc(p.code||"")+'</small></span></label>').join("");
+}
+function toggleCatalogProduct(input){
+  if(selectedCatalogIds===null)selectedCatalogIds=new Set(products.map(p=>p.id));
+  if(input.checked)selectedCatalogIds.add(input.value);else selectedCatalogIds.delete(input.value);
+  buildCatalog();
+}
+function statsRenderAll(){
+  stats();
+  document.getElementById("recentProducts").innerHTML=products.length?'<div class="products">'+products.slice(-3).reverse().map(productCard).join("")+'</div>':'<div class="empty">'+tr("noProducts")+'</div>';
+  renderProducts();renderSelects();renderInventory();renderCustomers();renderCatalogSelection();calculateQuote();
+}
+function renderAll(){statsRenderAll();}
+function compressImageFile(file,max=1200){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onerror=()=>reject(new Error("Could not read image"));
+    reader.onload=ev=>{const im=new Image();im.onerror=()=>reject(new Error("Invalid image"));im.onload=()=>{
+      const scale=Math.min(1,max/Math.max(im.width,im.height)),canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(im.width*scale));canvas.height=Math.max(1,Math.round(im.height*scale));
+      canvas.getContext("2d").drawImage(im,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.76));
+    };im.src=ev.target.result;};reader.readAsDataURL(file);
+  });
+}
+function previewPhoto(e){
+  const file=e.target.files?.[0];if(!file)return;
+  if(file.size>20*1024*1024){alert("Image too large. Maximum 20 MB.");e.target.value="";return;}
+  compressImageFile(file,1500).then(data=>{photoData=data;document.getElementById("photoPreview").innerHTML='<img src="'+data+'">';}).catch(()=>alert("Image could not be processed."));
+}
+async function previewGallery(e){
+  const files=Array.from(e.target.files||[]).slice(0,5);
+  try{galleryData=await Promise.all(files.map(f=>compressImageFile(f,1000)));renderGalleryPreview();toast(tr("gallerySaved"));}
+  catch(err){alert("One or more gallery photos could not be processed.");}
+}
+function renderGalleryPreview(){
+  const box=document.getElementById("galleryPreview");if(!box)return;
+  box.innerHTML=galleryData.map(src=>'<img src="'+src+'" alt="Stone gallery photo">').join("");
+}
+function openProductForm(id){
+  photoData=null;galleryData=[];document.getElementById("productForm").reset();document.getElementById("editId").value="";
+  document.getElementById("photoPreview").textContent=tr("photoPreview");document.getElementById("galleryPreview").innerHTML="";
+  document.getElementById("productModalTitle").textContent=tr("addStone");
+  if(id){
+    const p=products.find(x=>x.id===id);if(!p)return;
+    document.getElementById("editId").value=p.id;document.getElementById("pName").value=p.name||"";
+    document.getElementById("pCode").value=p.code||"";document.getElementById("pType").value=p.type||"Travertine";
+    document.getElementById("pOrigin").value=p.origin||"";document.getElementById("pFinish").value=p.finish||"Polished";
+    document.getElementById("pColor").value=p.color||"";document.getElementById("pThickness").value=p.thickness||"";
+    document.getElementById("pSize").value=p.size||"";document.getElementById("pCapacity").value=p.capacity||"";
+    document.getElementById("pPrice").value=p.price||"";document.getElementById("pStockQty").value=p.stockQty??"";
+    document.getElementById("pMinStock").value=p.minStock??"";document.getElementById("pDescription").value=p.description||"";
+    photoData=p.photo||null;galleryData=Array.isArray(p.gallery)?p.gallery.slice(0,5):[];
+    if(p.photo)document.getElementById("photoPreview").innerHTML='<img src="'+p.photo+'">';
+    renderGalleryPreview();document.getElementById("productModalTitle").textContent=tr("edit");
+  }
+  document.getElementById("productModal").classList.add("show");
+}
+function saveProduct(e){
+  e.preventDefault();
+  const id=document.getElementById("editId").value||crypto.randomUUID(),prev=products.find(p=>p.id===id)||{};
+  const p={id,name:document.getElementById("pName").value.trim(),code:document.getElementById("pCode").value.trim(),
+    type:document.getElementById("pType").value,origin:document.getElementById("pOrigin").value.trim(),
+    finish:document.getElementById("pFinish").value,color:document.getElementById("pColor").value.trim(),
+    thickness:document.getElementById("pThickness").value.trim(),size:document.getElementById("pSize").value.trim(),
+    capacity:document.getElementById("pCapacity").value,price:document.getElementById("pPrice").value,
+    stockQty:document.getElementById("pStockQty").value,minStock:document.getElementById("pMinStock").value,
+    description:document.getElementById("pDescription").value.trim(),photo:photoData||prev.photo||galleryData[0]||"",
+    gallery:galleryData.length?galleryData:(prev.gallery||[]),updatedAt:new Date().toISOString()};
+  if(prev.id)products=products.map(x=>x.id===id?p:x);else products.push(p);
+  try{localStorage.setItem("nss_products",JSON.stringify(products));}
+  catch(err){alert("Browser storage is full. Reduce gallery photos or export a backup.");return;}
+  closeProductForm();renderAll();toast(tr("saved"));
+}
+function buildCatalog(){
+  const title=document.getElementById("catalogTitle").value||"NEW SUN STONE";
+  const intro=document.getElementById("catalogIntro").value,cl=document.getElementById("catalogLang").value;
+  const theme=document.getElementById("catalogTheme")?.value||"sand",showPrice=!!document.getElementById("catalogShowPrice")?.checked;
+  const labels={en:["Natural Stone Collection","Product","Origin","Finish","Thickness","Monthly capacity","Price"],fa:["مجموعه سنگ طبیعی","محصول","مبدأ","فرآوری","ضخامت","ظرفیت ماهانه","قیمت"],ar:["مجموعة الأحجار الطبيعية","المنتج","المنشأ","التشطيب","السماكة","القدرة الشهرية","السعر"],tr:["Doğal Taş Koleksiyonu","Ürün","Menşei","Yüzey","Kalınlık","Aylık kapasite","Fiyat"],ru:["Коллекция натурального камня","Товар","Происхождение","Обработка","Толщина","Мощность","Цена"],zh:["天然石材系列","产品","产地","表面","厚度","月产能","价格"],de:["Naturstein-Kollektion","Produkt","Herkunft","Oberfläche","Stärke","Monatskapazität","Preis"],fr:["Collection de pierre naturelle","Produit","Origine","Finition","Épaisseur","Capacité mensuelle","Prix"]}[cl]||["Natural Stone Collection","Product","Origin","Finish","Thickness","Monthly capacity","Price"];
+  const chosen=selectedCatalogIds===null?products:products.filter(p=>selectedCatalogIds.has(p.id));
+  const items=chosen.map(p=>{
+    const gallery=(Array.isArray(p.gallery)?p.gallery:[]).slice(0,4).map(src=>'<img class="gallery-thumb" src="'+src+'" alt="'+esc(p.name)+'">').join("");
+    return '<article class="preview-item">'+(p.photo?'<img class="main-stone-photo" src="'+p.photo+'" alt="'+esc(p.name)+'">':'<div style="height:150px;background:#eadcc7;display:grid;place-items:center">NEW SUN STONE</div>')+'<div class="ptext"><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||"")+'</p><p><b>'+labels[1]+':</b> '+esc(p.code||"—")+'</p><p><b>'+labels[2]+':</b> '+esc(p.origin||"—")+'</p><p><b>'+labels[3]+':</b> '+esc(p.finish||"—")+' · '+esc(p.color||"")+'</p><p><b>'+labels[4]+':</b> '+esc(p.thickness||"—")+' cm · '+esc(p.size||"")+'</p>'+(showPrice&&p.price?'<p><b>'+labels[6]+':</b> '+esc(p.price)+' USD / m²</p>':'')+'</div>'+(gallery?'<div class="gallery-strip">'+gallery+'</div>':'')+'</article>';
+  }).join("");
+  const preview=document.getElementById("catalogPreview");preview.className="preview-sheet theme-"+theme;
+  preview.innerHTML='<div class="cat-head"><div><div style="font-size:11px;letter-spacing:2px;color:var(--catalog-accent,#9a7744);font-weight:900">NEW SUN STONE</div><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p></div><div style="font-size:35px;color:var(--catalog-accent,#b38d53)">✦</div></div><div class="preview-products">'+(items||'<p>'+tr("catalogEmpty")+'</p>')+'</div><div class="foot">NEW SUN STONE · '+CONTACT.email+' · '+CONTACT.phone+'<br>'+labels[0]+'</div>';
+}
+function backupData(){
+  downloadBlob(JSON.stringify({brand:"NEW SUN STONE",exportedAt:new Date().toISOString(),products,customers},null,2),"NEW-SUN-STONE-Backup.json","application/json");
+}
+function restoreBackup(e){
+  const f=e.target.files?.[0];if(!f)return;
+  const reader=new FileReader();reader.onload=()=>{
+    try{const d=JSON.parse(reader.result);if(!Array.isArray(d.products))throw new Error("Invalid backup");
+      if(confirm("Replace current products and contacts with this backup?")){
+        products=d.products;customers=Array.isArray(d.customers)?d.customers:[];
+        localStorage.setItem("nss_customers",JSON.stringify(customers));localStorage.setItem("nss_products",JSON.stringify(products));
+        renderAll();toast("Backup restored");
+      }
+    }catch(err){alert("Invalid backup file");}
+  };reader.readAsText(f);e.target.value="";
+}
+
 applyLanguage();
+renderAll();
 </script>
 </body></html>
