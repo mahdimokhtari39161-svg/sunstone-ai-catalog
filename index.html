@@ -13,6 +13,67 @@
 @media(max-width:720px){.shell{padding:10px 12px 100px}.hero{padding:20px 17px}.stats{grid-template-columns:repeat(2,1fr)}.toolgrid{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-photo{height:130px}.brandtag{letter-spacing:1px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.preview-products{grid-template-columns:1fr 1fr}.section-head h2{font-size:15px}}
 @media(max-width:390px){.products{grid-template-columns:1fr}.product-photo{height:185px}.toolgrid{gap:8px}.tool{padding:12px;min-height:120px}.brandname{font-size:13px}.lang{max-width:105px}}
 .catalog-selection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:150px;overflow:auto;background:#fff7eb;border:1px solid #ead8bd;border-radius:12px;padding:10px}.catalog-selection label{font-size:10px;display:flex;align-items:center;gap:7px;min-width:0}.catalog-selection input{accent-color:#c77d38}.gallery-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.gallery-preview img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #e2c9a7}.stock-pill{display:inline-flex;padding:3px 8px;border-radius:25px;font-size:9px;background:#e6f0df;color:#426b45;margin-top:7px}.stock-pill.low{background:#f8e2d9;color:#a24d3c}.customer-card{background:#fffdf8;border:1px solid #ead8bd;border-radius:15px;padding:13px;margin:8px 0}.customer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.customer-meta{font-size:10px;color:#8b7565;margin-top:5px;line-height:1.8}.stage-pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:9px;background:#f2e4cf;color:#81522e}.inventory-row{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px;align-items:center;padding:11px;border-bottom:1px solid #efdfc8;font-size:11px}.inventory-row:last-child{border:0}@media(max-width:500px){.catalog-selection{grid-template-columns:1fr}.inventory-row{grid-template-columns:1fr 1fr}.inventory-row .inv-name{grid-column:1/-1}}\n@media print{body{background:#fff!important;color:#111!important}.shell,.topbar,.hero,.stats,.toolgrid,.bottomnav,.no-print,.section-head,.panel:not(.print-panel),.footer{display:none!important}.view{display:none!important}#view-catalog.active{display:block!important}.preview-sheet{display:block!important;border-radius:0;margin:0;padding:14mm;box-shadow:none}.preview-products{grid-template-columns:repeat(2,1fr)}.preview-item{break-inside:avoid}.preview-item img{height:42mm} @page{size:A4;margin:0}}
+
+/* Premium catalog system: all source photos shown in full, never cropped. */
+.product-photo img{width:100%;height:100%;object-fit:contain!important;background:#f4eadb;padding:4px}
+.preview-upload img,.gallery-preview img{object-fit:contain!important}
+.preview-sheet{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.catalog-page{width:min(100%,210mm);min-height:297mm;margin:0 auto 18px;padding:15mm;background:#fffaf1;color:#45352a;border:1px solid #e6d5bd;border-radius:4px;box-shadow:0 12px 35px #76533320;position:relative;display:flex;flex-direction:column;gap:12px;break-after:page;page-break-after:always}
+.catalog-page.theme-terracotta{--catalog-accent:#a95435;--catalog-ink:#51372c;background:#fff5ee}
+.catalog-page.theme-minimal{--catalog-accent:#8c887f;--catalog-ink:#46433e;background:#fffefa}
+.catalog-page.theme-olive{--catalog-accent:#67724c;--catalog-ink:#444a36;background:#fbf8ed}
+.catalog-kicker{font-size:10px;letter-spacing:2.5px;color:var(--catalog-accent,#a87945);font-weight:900;text-transform:uppercase}
+.catalog-cover{justify-content:space-between;overflow:hidden}
+.catalog-cover h1{font-size:clamp(28px,5vw,47px);line-height:1.15;margin:12px 0;color:var(--catalog-ink,#45352a)}
+.catalog-cover .cover-intro{font-size:14px;max-width:135mm;color:#806c5d;line-height:1.9}
+.catalog-cover-art{height:150mm;width:100%;display:flex;align-items:center;justify-content:center;background:#f1e7d8;border:1px solid #ead8c2;padding:8px}
+.catalog-cover-art img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important}
+.catalog-page-footer{margin-top:auto;border-top:1px solid #e4d3bd;padding-top:9px;font-size:9px;color:#877365;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.catalog-page-title{border-bottom:2px solid var(--catalog-accent,#b58a54);padding-bottom:10px}
+.catalog-page-title h2{margin:5px 0;color:var(--catalog-ink,#45352a);font-size:25px}
+.catalog-product-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.catalog-code{font-size:10px;color:#967d68;direction:ltr}
+.catalog-photo-frame{height:145mm;min-height:100mm;width:100%;display:flex;align-items:center;justify-content:center;background:#f4ecdf;border:1px solid #e6d8c6;padding:8px}
+.catalog-photo-frame img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain!important;object-position:center}
+.catalog-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.catalog-fact{background:#f7efe3;border:1px solid #eadbc7;border-radius:8px;padding:8px 10px;min-width:0}
+.catalog-fact small{display:block;color:#967e69;font-size:9px}
+.catalog-fact strong{display:block;font-size:11px;color:#4f3d30;overflow-wrap:anywhere}
+.catalog-description{font-size:11px;line-height:1.9;color:#6b594b;white-space:pre-line}
+.catalog-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.catalog-gallery-frame{height:45mm;display:flex;align-items:center;justify-content:center;background:#f5eee4;border:1px solid #eadbc9;padding:4px}
+.catalog-gallery-frame img{display:block;width:100%;height:100%;object-fit:contain!important}
+.catalog-collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catalog-mini-product{border:1px solid #e5d7c6;padding:9px;display:flex;flex-direction:column;gap:7px;break-inside:avoid}
+.catalog-mini-photo{height:100mm;background:#f5eee4;display:flex;align-items:center;justify-content:center;padding:5px}
+.catalog-mini-photo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain!important}
+.catalog-back-cover{justify-content:center;text-align:center;align-items:center;background:linear-gradient(145deg,#fff8eb,#f0dfc8)}
+.ai-image-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ai-image-preview img{width:82px;height:82px;object-fit:contain;background:#f4eadb;border:1px solid #e4ceb0;border-radius:10px;padding:3px}
+@media(max-width:720px){
+ .catalog-page{width:100%;min-height:690px;padding:18px 14px;margin-bottom:14px}
+ .catalog-cover-art{height:360px}
+ .catalog-photo-frame{height:360px;min-height:220px}
+ .catalog-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog-gallery-frame{height:120px}
+ .catalog-mini-photo{height:200px}
+ .catalog-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ .shell{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ #view-catalog.active{display:block!important}
+ #view-catalog .no-print,#view-catalog .section-head{display:none!important}
+ #catalogPreview.preview-sheet{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+ .catalog-page{width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;margin:0!important;padding:13mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;break-after:page!important;page-break-after:always!important;overflow:visible!important}
+ .catalog-page:last-child{break-after:auto!important;page-break-after:auto!important}
+ .catalog-photo-frame{height:135mm!important;min-height:0!important}
+ .catalog-gallery-frame{height:36mm!important}
+ .catalog-mini-photo{height:90mm!important}
+ .catalog-page img{object-fit:contain!important;max-width:100%!important}
+ @page{size:A4 portrait;margin:0}
+}
+
 </style>
 </head>
 <body>
@@ -81,7 +142,8 @@
   <div class="formgrid">
    <div class="field"><label data-i18n="catalogTitle">عنوان کاتالوگ</label><input id="catalogTitle" value="NEW SUN STONE | Natural Stone Collection"></div>
    <div class="field"><label data-i18n="catalogLanguage">زبان کاتالوگ</label><select id="catalogLang" class="lang" style="max-width:none"><option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="fr">Français</option></select></div>
-   <div class="field"><label data-i18n="catalogTheme">قالب ظاهری کاتالوگ</label><select id="catalogTheme" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="sand">Sandstone Warm</option><option value="terracotta">Terracotta Luxury</option><option value="minimal">Ivory Minimal</option></select></div>
+   <div class="field"><label data-i18n="catalogTheme">قالب ظاهری کاتالوگ</label><select id="catalogTheme" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="sand">Persian Sand Editorial</option><option value="terracotta">Terracotta Atelier</option><option value="minimal">Ivory Architecture</option><option value="olive">Olive Heritage</option></select></div>
+   <div class="field"><label data-i18n="catalogLayout">چیدمان صفحات</label><select id="catalogLayout" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="premium" data-i18n="layoutPremium">یک سنگ در هر صفحه ـ لوکس</option><option value="collection" data-i18n="layoutCollection">دو سنگ در هر صفحه ـ مجموعه‌ای</option></select></div>
    <div class="field"><label><input id="catalogShowPrice" type="checkbox" style="width:auto;accent-color:#c77d38" onchange="buildCatalog()"> <span data-i18n="showPrices">نمایش قیمت در کاتالوگ</span></label></div>
    <div class="field wide"><label data-i18n="catalogIntro">معرفی مجموعه</label><textarea id="catalogIntro">Iranian natural stone supplier — Travertine, Marble, Granite, Crystal and Limestone.</textarea></div>
   </div>
@@ -97,8 +159,9 @@
  <div class="panel">
   <div class="field"><label data-i18n="selectProduct">انتخاب محصول</label><select id="aiProduct" class="lang" style="max-width:none"></select></div>
   <div class="field"><label data-i18n="aiTask">نوع درخواست</label><select id="aiTask" class="lang" style="max-width:none">
-    <option value="description" data-i18n="taskDescription">معرفی حرفه‌ای محصول</option><option value="translation" data-i18n="taskTranslation">ترجمه مشخصات محصول</option><option value="buyer_email" data-i18n="taskEmail">ایمیل معرفی به خریدار خارجی</option><option value="seo" data-i18n="taskSeo">عنوان و توضیحات SEO</option><option value="technical" data-i18n="taskTechnical">برگه مشخصات فنی</option><option value="sales_plan" data-i18n="taskSales">پیشنهاد بازار هدف و فروش</option></select></div>
+    <option value="description" data-i18n="taskDescription">معرفی حرفه‌ای محصول</option><option value="translation" data-i18n="taskTranslation">ترجمه مشخصات محصول</option><option value="buyer_email" data-i18n="taskEmail">ایمیل معرفی به خریدار خارجی</option><option value="seo" data-i18n="taskSeo">عنوان و توضیحات SEO</option><option value="technical" data-i18n="taskTechnical">برگه مشخصات فنی</option><option value="sales_plan" data-i18n="taskSales">پیشنهاد بازار هدف و فروش</option><option value="visual_analysis" data-i18n="taskVisual">تحلیل بصری عکس سنگ</option><option value="listing_from_photo" data-i18n="taskListingPhoto">ساخت معرفی محصول از روی عکس</option><option value="photo_feedback" data-i18n="taskPhotoFeedback">ارزیابی عکاسی و پیشنهاد اصلاح</option><option value="stone_photo_comparison" data-i18n="taskComparePhotos">مقایسه ظاهری چند عکس</option><option value="catalog_strategy" data-i18n="taskCatalogPlan">طراحی ساختار و سبک کاتالوگ</option></select></div>
   <div class="field"><label data-i18n="outputLanguage">زبان خروجی</label><select id="aiLanguage" class="lang" style="max-width:none"><option value="English">English</option><option value="Persian">فارسی</option><option value="Arabic">العربية</option><option value="Turkish">Türkçe</option><option value="Russian">Русский</option><option value="Chinese">中文</option><option value="German">Deutsch</option><option value="French">Français</option></select></div>
+  <div class="field wide"><label data-i18n="visionImages">عکس‌های ورودی برای تحلیل هوشمند (حداکثر ۳ عکس)</label><input id="aiImageFiles" type="file" accept="image/*" capture="environment" multiple onchange="handleAIImageFiles(event)"><div id="aiImagePreview" class="ai-image-preview"></div><div class="notice" data-i18n="visionHint">در صورت انتخاب نکردن عکس، برنامه از عکس‌های ثبت‌شده همین محصول استفاده می‌کند.</div></div>
   <div class="field"><label data-i18n="extraBrief">توضیحات تکمیلی (اختیاری)</label><textarea id="aiBrief" data-i18n-placeholder="extraBriefPlace" placeholder="مثلاً بازار هدف امارات، فروش عمده، لحن لوکس و رسمی..."></textarea></div>
   <button class="btn primary" onclick="runAI('assistant')" data-i18n="generateWithAI">✦ تولید محتوا با هوش مصنوعی</button>
   <div id="aiResult" class="resultbox" style="margin-top:13px" data-i18n="aiResultPlaceholder">نتیجه درخواست هوش مصنوعی اینجا نمایش داده می‌شود.</div>
