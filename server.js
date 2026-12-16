@@ -114,6 +114,9 @@ function promptFor(body) {
   if (imageTasks.includes(safe.task) && images.length === 0) {
     throw new Error("برای این نوع تحلیل، ابتدا حداقل یک عکس انتخاب کنید.");
   }
+  if (safe.task === "stone_photo_comparison" && images.length < 2) {
+    throw new Error("برای مقایسه، حداقل دو عکس انتخاب کنید.");
+  }
   return {
     images,
     system: "You are the senior visual merchandising, product-copy and export assistant for NEW SUN STONE, an Iranian natural-stone supplier. Reply in the requested language with polished, practical, commercially useful output. STRICT FACTUALITY: never invent quarry ownership, geographic origin, certifications, test results, standards, production capacity, stock, price, shipping terms or physical/technical properties. A photo can support descriptions of visible color, pattern, texture, apparent finish, framing and lighting only; it cannot establish geological identity, mineral composition, authenticity, durability, grade or test performance. Clearly mark uncertain visual impressions. Use the supplied product fields as user-provided data, not independently verified facts. If a value is missing, say 'to be confirmed' or 'not provided'.",
