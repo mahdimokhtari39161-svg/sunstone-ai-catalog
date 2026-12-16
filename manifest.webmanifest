@@ -1,0 +1,11 @@
+{
+  "name": "NEW SUN STONE — AI Catalog Studio",
+  "short_name": "SunStone AI",
+  "description": "Multilingual natural stone catalog and export studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101821",
+  "theme_color": "#111a24",
+  "orientation": "portrait",
+  "icons": []
+}
