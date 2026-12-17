@@ -768,6 +768,10 @@ function buildCatalog(){
  const theme=document.getElementById("catalogTheme")?.value||"obsidian";
  const layout=document.getElementById("catalogLayout")?.value||"editorial";
  const showPrice=!!document.getElementById("catalogShowPrice")?.checked;
+ const showSpecs=document.getElementById("catalogShowSpecs")?.checked!==false;
+ const showDescription=document.getElementById("catalogShowDescription")?.checked!==false;
+ const showGallery=document.getElementById("catalogShowGallery")?.checked!==false;
+ const sortMode=document.getElementById("catalogSort")?.value||"default";
  const L=({
   en:{collection:"Natural Stone Collection",code:"Product code",origin:"Origin",finish:"Finish",color:"Colour",thickness:"Thickness",size:"Size / format",capacity:"Monthly capacity",price:"Price",range:"Product collection",contact:"Contact & enquiries",gallery:"IMAGE GALLERY",phone:"PHONE",whatsapp:"WHATSAPP",email:"EMAIL",web:"WEBSITE",address:"ADDRESS",person:"SALES CONTACT",contents:"CONTENTS",overview:"COLLECTION OVERVIEW",products:"PRODUCTS",chapter:"COLLECTION",edition:"COMPANY PORTFOLIO"},
   fa:{collection:"مجموعه سنگ طبیعی",code:"کد محصول",origin:"مبدأ",finish:"فرآوری",color:"رنگ",thickness:"ضخامت",size:"ابعاد / فرم عرضه",capacity:"ظرفیت ماهانه",price:"قیمت",range:"مجموعه محصولات",contact:"تماس و درخواست همکاری",gallery:"گالری تصاویر",phone:"تلفن",whatsapp:"واتساپ",email:"ایمیل",web:"وب‌سایت",address:"نشانی",person:"مسئول فروش",contents:"فهرست مطالب",overview:"معرفی مجموعه",products:"محصولات",chapter:"مجموعه",edition:"پرونده معرفی شرکت"},
@@ -778,7 +782,10 @@ function buildCatalog(){
   de:{collection:"Naturstein-Kollektion",code:"Produktcode",origin:"Herkunft",finish:"Oberfläche",color:"Farbe",thickness:"Stärke",size:"Maß / Format",capacity:"Monatskapazität",price:"Preis",range:"Produktkollektion",contact:"Kontakt",gallery:"BILDERGALERIE",phone:"Telefon",whatsapp:"WhatsApp",email:"E-Mail",web:"Webseite",address:"Adresse",person:"Vertrieb",contents:"INHALT",overview:"KOLLEKTIONSÜBERSICHT",products:"PRODUKTE",chapter:"KOLLEKTION",edition:"UNTERNEHMENSPORTFOLIO"},
   fr:{collection:"Collection de pierre naturelle",code:"Code produit",origin:"Origine",finish:"Finition",color:"Couleur",thickness:"Épaisseur",size:"Format",capacity:"Capacité mensuelle",price:"Prix",range:"Collection",contact:"Contact et demandes",gallery:"GALERIE PHOTOS",phone:"Téléphone",whatsapp:"WhatsApp",email:"E-mail",web:"Site web",address:"Adresse",person:"Contact commercial",contents:"SOMMAIRE",overview:"APERÇU DE LA COLLECTION",products:"PRODUITS",chapter:"COLLECTION",edition:"PORTFOLIO DE L’ENTREPRISE"}
  }[cl]||{});
- const chosen=selectedCatalogIds===null?products:products.filter(p=>selectedCatalogIds.has(p.id));
+ let chosen=selectedCatalogIds===null?products.slice():products.filter(p=>selectedCatalogIds.has(p.id));
+ if(sortMode==="name")chosen.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+ if(sortMode==="type")chosen.sort((a,b)=>(a.type||"").localeCompare(b.type||"")||(a.name||"").localeCompare(b.name||""));
+ if(sortMode==="code")chosen.sort((a,b)=>(a.code||"").localeCompare(b.code||""));
  const logo=CONTACT.logo?'<img src="'+CONTACT.logo+'" alt="'+esc(CONTACT.brand)+' logo">':"";
  const brand=esc(CONTACT.brand||"NEW SUN STONE");
  const tagline=esc(CONTACT.tagline||"Natural Stone · Global Supply");
