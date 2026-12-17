@@ -844,14 +844,22 @@ function buildCatalog(){
  if(sortMode==="name")chosen.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
  if(sortMode==="type")chosen.sort((a,b)=>(a.type||"").localeCompare(b.type||"")||(a.name||"").localeCompare(b.name||""));
  if(sortMode==="code")chosen.sort((a,b)=>(a.code||"").localeCompare(b.code||""));
+ // Keep the cover selector in sync with the products selected for this catalog.
+ const coverSelect=document.getElementById("catalogCoverProduct");
+ if(coverSelect){
+   const keep=coverSelect.value||"none";
+   coverSelect.innerHTML='<option value="none">بدون عکس محصول روی جلد</option>'+chosen.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("");
+   coverSelect.value=chosen.some(p=>String(p.id)===keep)?keep:"none";
+ }
+ const coverProduct=chosen.find(p=>String(p.id)===(coverSelect?.value||"none"));
  const logo=CONTACT.logo?'<img src="'+CONTACT.logo+'" alt="'+esc(CONTACT.brand)+' logo">':"";
  const brand=esc(CONTACT.brand||"NEW SUN STONE");
  const tagline=esc(CONTACT.tagline||"Natural Stone · Global Supply");
  const dateLabel=new Date().toLocaleDateString(cl==="fa"?"fa-IR":cl==="ar"?"ar":"en-GB",{year:"numeric",month:"long"});
  const contactParts=[CONTACT.email,CONTACT.phone,CONTACT.website].filter(Boolean);
  const footer='<div class="catalog-page-footer"><span class="footer-brand">'+logo+'<strong>'+brand+'</strong></span><span class="footer-contact">'+contactParts.map(esc).join("　·　")+'</span></div>';
- const coverPhoto=chosen.map(p=>p.photo||((p.gallery||[])[0]||"")).find(Boolean)||"";
- const cover='<section class="catalog-page catalog-cover theme-'+theme+'"><div><div class="catalog-cover-brand">'+logo+'<div><strong>'+brand+'</strong><small>'+tagline+'</small></div></div><div class="catalog-kicker">NATURAL STONE · '+esc(CONTACT.country||"IRAN").toUpperCase()+'</div><h1>'+esc(title)+'</h1><p class="cover-intro">'+esc(intro)+'</p><div class="catalog-brand-line" style="margin-top:22px">'+L.edition+' · '+dateLabel+'</div></div>'+(coverPhoto?'<div class="catalog-cover-art"><img src="'+coverPhoto+'" alt="Natural stone cover image"></div>':'<div class="catalog-cover-art" style="font-size:46px;color:#b38a52">✦</div>')+footer+'</section>';
+ const coverPhoto=coverProduct?(coverProduct.photo||((coverProduct.gallery||[])[0]||"")):"";
+ const cover='<section class="catalog-page catalog-cover cover-style-'+coverStyle+' theme-'+theme+'"><div><div class="catalog-cover-brand">'+logo+'<div><strong>'+brand+'</strong><small>'+tagline+'</small></div></div><div class="catalog-kicker">NATURAL STONE · '+esc(CONTACT.country||"IRAN").toUpperCase()+'</div><h1>'+esc(title)+'</h1><p class="cover-intro">'+esc(intro)+'</p><div class="catalog-brand-line" style="margin-top:22px">'+L.edition+' · '+dateLabel+'</div></div>'+(coverPhoto?'<div class="catalog-cover-art"><img src="'+coverPhoto+'" alt="Natural stone cover image"></div>':'<div class="catalog-cover-art" style="font-size:46px;color:#b38a52">✦</div>')+footer+'</section>';
  function fact(label,value){return value!==undefined&&value!==null&&String(value).trim()!==""?'<div class="catalog-fact"><small>'+label+'</small><strong>'+esc(value)+'</strong></div>':"";}
  function galleryPage(p,index){
   const imgs=(Array.isArray(p.gallery)?p.gallery:[]).filter(Boolean);
