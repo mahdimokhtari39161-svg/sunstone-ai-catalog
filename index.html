@@ -790,10 +790,14 @@ function buildCatalog(){
   const itemRows=group.items.slice(0,12).map((x,i)=>'<div class="catalog-category-item"><span>'+esc(x.name)+'</span><small>'+esc(x.code||("0"+(i+1)))+'</small></div>').join("");
   return '<section class="catalog-page catalog-category-page theme-'+theme+'"><div><div class="catalog-kicker">'+brand+' · '+L.chapter+' '+String(index+1).padStart(2,"0")+'</div><h1 style="font-size:34px;margin:12px 0 6px;color:var(--catalog-ink,#45352a)">'+esc(group.name)+'</h1><p class="catalog-description">'+group.items.length+' '+L.products+'</p></div>'+(hero?'<div class="catalog-category-hero"><img src="'+hero+'" alt="'+esc(group.name)+' collection image"></div>':"")+'<div class="catalog-category-list">'+itemRows+'</div>'+footer+'</section>';
  }
- function contentsPage(){
-  let row=0;
-  const rows=groups.map((g,i)=>'<div class="catalog-section-label">'+String(i+1).padStart(2,"0")+' · '+esc(g.name)+' <small>('+g.items.length+')</small></div>'+g.items.map(p=>'<div class="catalog-index-row"><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||"")+'</small></div>').join("")).join("");
-  return '<section class="catalog-page theme-'+theme+'"><div class="catalog-page-title"><div class="catalog-kicker">'+brand+' · '+L.overview+'</div><h2>'+L.contents+'</h2></div><p class="catalog-description">'+esc(intro)+'</p><div class="catalog-index-list">'+rows+'</div><div class="catalog-page-footer"><span>'+chosen.length+' '+L.products+'</span><span>'+dateLabel+'</span></div></section>';
+ function contentsPages(){
+  const entries=[];
+  groups.forEach((g,i)=>{
+   entries.push({kind:"section",html:'<div class="catalog-section-label">'+String(i+1).padStart(2,"0")+' · '+esc(g.name)+' <small>('+g.items.length+')</small></div>'});
+   g.items.forEach(p=>entries.push({kind:"product",html:'<div class="catalog-index-row"><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||"")+'</small></div>'}));
+  });
+  const chunks=[];for(let i=0;i<entries.length;i+=18)chunks.push(entries.slice(i,i+18));
+  return chunks.map((chunk,i)=>'<section class="catalog-page theme-'+theme+'"><div class="catalog-page-title"><div class="catalog-kicker">'+brand+' · '+L.overview+'</div><h2>'+L.contents+(chunks.length>1?' · '+(i+1):"")+'</h2></div>'+(i===0?'<p class="catalog-description">'+esc(intro)+'</p>':"")+'<div class="catalog-index-list">'+chunk.map(x=>x.html).join("")+'</div><div class="catalog-page-footer"><span>'+chosen.length+' '+L.products+'</span><span>'+dateLabel+' · '+(i+1)+' / '+chunks.length+'</span></div></section>').join("");
  }
  function collectionPage(group){
   const cards=group.map(p=>{
@@ -804,7 +808,7 @@ function buildCatalog(){
  }
  let pages=cover;
  if(layout==="editorial"){
-  if(chosen.length)pages+=contentsPage();
+  if(chosen.length)pages+=contentsPages();
   groups.forEach((g,i)=>{pages+=categoryPage(g,i);g.items.forEach((p,j)=>{pages+=premiumProduct(p,j);pages+=galleryPage(p,j);});});
  }else if(layout==="collection"){
   for(let i=0;i<chosen.length;i+=2)pages+=collectionPage(chosen.slice(i,i+2));
