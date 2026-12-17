@@ -151,6 +151,25 @@
 #catalogPreview[data-layout="gallery"] .catalog-gallery-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
 #catalogPreview[data-layout="pricelist"] .catalog-price-table{font-size:11px}
 @media(max-width:600px){.catalog-layout-status{font-size:10px}}
+
+.catalog-color-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.catalog-color-controls label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#fffaf1;border:1px solid #ead8bd;border-radius:10px;font-size:10px}
+.catalog-color-controls input[type=color]{width:42px;height:32px;padding:2px;border:1px solid #d9c4a5;border-radius:7px;background:#fff;cursor:pointer}
+#catalogPreview .catalog-page.custom-palette{background:var(--user-catalog-bg)!important;color:var(--user-catalog-text)!important;--catalog-accent:var(--user-catalog-accent)!important;--catalog-ink:var(--user-catalog-text)!important}
+#catalogPreview .catalog-page.custom-palette .catalog-page-title{border-color:var(--user-catalog-accent)!important}
+#catalogPreview .catalog-page.custom-palette .catalog-fact,#catalogPreview .catalog-page.custom-palette .catalog-contact-item,#catalogPreview .catalog-page.custom-palette .catalog-mini-product{background:var(--user-catalog-card)!important;color:var(--user-catalog-text)!important;border-color:var(--user-catalog-accent)!important}
+#catalogPreview .catalog-page.custom-palette h1,#catalogPreview .catalog-page.custom-palette h2,#catalogPreview .catalog-page.custom-palette h3,#catalogPreview .catalog-page.custom-palette .catalog-description,#catalogPreview .catalog-page.custom-palette .catalog-fact strong,#catalogPreview .catalog-page.custom-palette .catalog-code{color:var(--user-catalog-text)!important}
+#catalogPreview .catalog-page.custom-palette .catalog-kicker,#catalogPreview .catalog-page.custom-palette .catalog-contact-item small{color:var(--user-catalog-accent)!important}
+.catalog-page.cover-style-modern .catalog-cover-art{height:165mm;border:0;background:transparent}
+.catalog-page.cover-style-minimal .catalog-cover-art{height:75mm;max-width:145mm;margin-inline:auto;border-radius:16px}
+.catalog-page.cover-style-minimal .catalog-cover-brand{margin-bottom:38px}
+.catalog-page.cover-style-minimal h1{font-size:38px}
+#catalogPreview[data-layout="premium"] .catalog-photo-frame{height:112mm}
+.catalog-inline-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+.catalog-inline-gallery .catalog-gallery-frame{height:25mm;min-width:0}
+.catalog-inline-gallery img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.catalog-color-controls{grid-template-columns:1fr}}
+@media print{.catalog-color-controls{display:none}}
 </style>
 </head>
 <body>
@@ -238,6 +257,14 @@
    <div class="field"><label data-i18n="catalogLanguage">زبان کاتالوگ</label><select id="catalogLang" class="lang" style="max-width:none"><option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="fr">Français</option></select></div>
    <div class="field"><label data-i18n="catalogTheme">قالب ظاهری کاتالوگ</label><select id="catalogTheme" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="obsidian">Obsidian Noir · Luxury</option><option value="platinum">Platinum Architecture</option><option value="mineral">Mineral Gallery</option><option value="graphite">Graphite Signature · Executive</option><option value="sand">Persian Sand Editorial</option><option value="terracotta">Terracotta Atelier</option><option value="minimal">Ivory Architecture</option><option value="olive">Olive Heritage</option></select></div>
    <div class="field"><label data-i18n="catalogLayout">چیدمان صفحات</label><select id="catalogLayout" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="editorial" selected>کتابچه نمایشگاهی ـ فهرست و فصل‌بندی مجموعه‌ها</option><option value="premium" data-i18n="layoutPremium">یک سنگ در هر صفحه ـ لوکس</option><option value="collection" data-i18n="layoutCollection">دو سنگ در هر صفحه ـ مجموعه‌ای</option><option value="compact">چهار سنگ در هر صفحه ـ گالری فشرده</option><option value="lookbook">Lookbook ـ عکس‌محور</option><option value="specsheet">برگه مشخصات فنی</option><option value="pricelist">فهرست قیمت و محصولات</option><option value="gallery">گالری تصویری مجموعه</option></select></div>
+   <div class="field"><label>سبک طراحی جلد</label><select id="catalogCoverStyle" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="classic">جلد کلاسیک و شرکتی</option><option value="modern">جلد مدرن و معماری</option><option value="minimal">جلد مینیمال</option></select></div>
+   <div class="field"><label>عکس روی جلد</label><select id="catalogCoverProduct" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="none">بدون عکس محصول (جلوگیری از تکرار سنگ اول)</option></select></div>
+   <div class="field wide"><label>شخصی‌سازی رنگ‌های کاتالوگ</label><div class="catalog-color-controls">
+    <label>رنگ زمینه <input type="color" id="catalogColorBg" value="#fffaf1" oninput="saveCatalogStyle()"></label>
+    <label>رنگ اصلی / تأکیدی <input type="color" id="catalogColorAccent" value="#b58a54" oninput="saveCatalogStyle()"></label>
+    <label>رنگ نوشته <input type="color" id="catalogColorText" value="#45352a" oninput="saveCatalogStyle()"></label>
+    <label>رنگ کادرها <input type="color" id="catalogColorCard" value="#f7efe3" oninput="saveCatalogStyle()"></label>
+   </div><button type="button" class="btn small ghost" onclick="resetCatalogStyle()">بازگشت به رنگ‌های پیش‌فرض</button></div>
    <div class="field"><label><input id="catalogShowPrice" type="checkbox" style="width:auto;accent-color:#c77d38" onchange="buildCatalog()"> <span data-i18n="showPrices">نمایش قیمت در کاتالوگ</span></label></div><div class="field"><label><input id="catalogShowSpecs" type="checkbox" checked style="width:auto" onchange="buildCatalog()"> نمایش مشخصات فنی</label></div><div class="field"><label><input id="catalogShowDescription" type="checkbox" checked style="width:auto" onchange="buildCatalog()"> نمایش توضیحات</label></div><div class="field"><label><input id="catalogShowGallery" type="checkbox" checked style="width:auto" onchange="buildCatalog()"> نمایش گالری تصاویر</label></div><div class="field"><label>مرتب‌سازی محصولات</label><select id="catalogSort" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="default">ترتیب ثبت‌شده</option><option value="name">نام محصول</option><option value="type">نوع سنگ</option><option value="code">کد محصول</option></select></div>
    <div class="field wide"><label data-i18n="catalogIntro">معرفی مجموعه</label><textarea id="catalogIntro">Iranian natural stone supplier — Travertine, Marble, Granite, Crystal and Limestone.</textarea></div>
   </div>
@@ -697,8 +724,11 @@ function buildCatalog(){
  }[cl]||["Natural Stone Collection","Product code","Origin","Finish","Color","Thickness","Size / format","Monthly capacity","Price","Product range","Contact"];
  const chosen=selectedCatalogIds===null?products:products.filter(p=>selectedCatalogIds.has(p.id));
  const footer='<div class="catalog-page-footer"><span>NEW SUN STONE</span><span>'+esc(CONTACT.email)+' · '+esc(CONTACT.phone)+'</span></div>';
- const coverPhoto=chosen.map(p=>p.photo||((p.gallery||[])[0]||"")).find(Boolean)||"";
- const cover='<section class="catalog-page catalog-cover theme-'+theme+'"><div><div class="catalog-kicker">NATURAL STONE · IRAN</div><h1>'+esc(title)+'</h1><p class="cover-intro">'+esc(intro)+'</p><div style="font-size:10px;letter-spacing:2px;color:var(--catalog-accent,#a87945);margin-top:20px">NEW SUN STONE · GLOBAL COLLECTION</div></div>'+(coverPhoto?'<div class="catalog-cover-art"><img src="'+coverPhoto+'" alt="Natural stone cover image"></div>':'<div class="catalog-cover-art" style="font-size:46px;color:#b38a52">✦</div>')+footer+'</section>';
+ const coverSelect=document.getElementById("catalogCoverProduct");
+ if(coverSelect){const keep=coverSelect.value||"none";coverSelect.innerHTML='<option value="none">بدون عکس محصول (جلد مستقل)</option>'+chosen.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("");coverSelect.value=chosen.some(p=>String(p.id)===keep)?keep:"none";}
+ const coverProduct=chosen.find(p=>String(p.id)===(coverSelect?.value||"none"));
+ const coverPhoto=coverProduct?(coverProduct.photo||((coverProduct.gallery||[])[0]||"")):"";
+ const cover='<section class="catalog-page catalog-cover cover-style-'+coverStyle+' theme-'+theme+'"><div><div class="catalog-kicker">NATURAL STONE · IRAN</div><h1>'+esc(title)+'</h1><p class="cover-intro">'+esc(intro)+'</p><div style="font-size:10px;letter-spacing:2px;color:var(--catalog-accent,#a87945);margin-top:20px">NEW SUN STONE · GLOBAL COLLECTION</div></div>'+(coverPhoto?'<div class="catalog-cover-art"><img src="'+coverPhoto+'" alt="Natural stone cover image"></div>':'<div class="catalog-cover-art" style="font-size:46px;color:#b38a52">✦</div>')+footer+'</section>';
  function fact(label,value){return value?'<div class="catalog-fact"><small>'+label+'</small><strong>'+esc(value)+'</strong></div>':"";}
  function galleryMarkup(p,mainPhoto){
   const imgs=(Array.isArray(p.gallery)?p.gallery:[]).filter(Boolean);
@@ -783,12 +813,18 @@ function restoreBackup(e){
   }catch(err){alert("فایل پشتیبان معتبر نیست.");}
  };reader.readAsText(f);e.target.value="";
 }
+function getCatalogStyle(){const d={bg:"#fffaf1",accent:"#b58a54",text:"#45352a",card:"#f7efe3"};try{return Object.assign({},d,JSON.parse(localStorage.getItem("nss_catalog_style")||"{}"));}catch(e){return d;}}
+function loadCatalogStyle(){const v=getCatalogStyle();[["catalogColorBg",v.bg],["catalogColorAccent",v.accent],["catalogColorText",v.text],["catalogColorCard",v.card]].forEach(([id,x])=>{const e=document.getElementById(id);if(e)e.value=x;});}
+function saveCatalogStyle(){const v={bg:document.getElementById("catalogColorBg")?.value||"#fffaf1",accent:document.getElementById("catalogColorAccent")?.value||"#b58a54",text:document.getElementById("catalogColorText")?.value||"#45352a",card:document.getElementById("catalogColorCard")?.value||"#f7efe3"};localStorage.setItem("nss_catalog_style",JSON.stringify(v));buildCatalog();}
+function resetCatalogStyle(){localStorage.removeItem("nss_catalog_style");loadCatalogStyle();buildCatalog();}
 function buildCatalog(){
  const title=document.getElementById("catalogTitle").value||CONTACT.brand||"NEW SUN STONE";
  const intro=document.getElementById("catalogIntro").value;
  const cl=document.getElementById("catalogLang").value;
  const theme=document.getElementById("catalogTheme")?.value||"obsidian";
  const layout=document.getElementById("catalogLayout")?.value||"editorial";
+ const coverStyle=document.getElementById("catalogCoverStyle")?.value||"classic";
+ const palette=getCatalogStyle();
  const showPrice=!!document.getElementById("catalogShowPrice")?.checked;
  const showSpecs=document.getElementById("catalogShowSpecs")?.checked!==false;
  const showDescription=document.getElementById("catalogShowDescription")?.checked!==false;
@@ -827,7 +863,7 @@ function buildCatalog(){
  function premiumProduct(p,index){
   const gallery=Array.isArray(p.gallery)?p.gallery:[],main=p.photo||gallery[0]||"";
   const facts=showSpecs?'<div class="catalog-facts">'+fact(L.code,p.code)+fact(L.origin,p.origin)+fact(L.finish,p.finish)+fact(L.color,p.color)+fact(L.thickness,p.thickness?p.thickness+" cm":"")+fact(L.size,p.size)+fact(L.capacity,p.capacity?p.capacity+" m²":"")+(showPrice?fact(L.price,p.price?p.price+" USD / m²":""):"")+'</div>':"";
-  return '<section class="catalog-page theme-'+theme+'"><div class="catalog-product-heading"><div><div class="catalog-kicker">STONE COLLECTION · '+String(index+1).padStart(2,"0")+'</div><h2 style="margin:5px 0;color:var(--catalog-ink,#45352a)">'+esc(p.name)+'</h2></div><div class="catalog-code">'+esc(p.code||"")+'</div></div>'+(main?'<div class="catalog-photo-frame"><img src="'+main+'" alt="'+esc(p.name)+' — full image"></div>':'<div class="catalog-photo-frame" style="font-size:36px;color:#b58a54">✦</div>')+facts+(showDescription&&p.description?'<div class="catalog-description">'+esc(p.description)+'</div>':"")+footer+'</section>';
+  return '<section class="catalog-page theme-'+theme+'"><div class="catalog-product-heading"><div><div class="catalog-kicker">STONE COLLECTION · '+String(index+1).padStart(2,"0")+'</div><h2 style="margin:5px 0;color:var(--catalog-ink,#45352a)">'+esc(p.name)+'</h2></div><div class="catalog-code">'+esc(p.code||"")+'</div></div>'+(main?'<div class="catalog-photo-frame"><img src="'+main+'" alt="'+esc(p.name)+' — full image"></div>':'<div class="catalog-photo-frame" style="font-size:36px;color:#b58a54">✦</div>')+facts+(showDescription&&p.description?'<div class="catalog-description">'+esc(p.description)+'</div>':"")+(showGallery&&gallery.filter(src=>src!==main).length?'<div class="catalog-inline-gallery">'+gallery.filter(src=>src!==main).slice(0,4).map(src=>'<div class="catalog-gallery-frame"><img src="'+src+'" alt="'+esc(p.name)+' detail"></div>').join("")+'</div>':"")+footer+'</section>';
  }
  const groups=[];
  const groupMap=new Map();
@@ -870,7 +906,7 @@ function buildCatalog(){
   groups.forEach(g=>{pages+='<section class="catalog-page theme-'+theme+'"><div class="catalog-page-title"><div class="catalog-kicker">'+brand+' · '+L.gallery+'</div><h2>'+esc(g.name)+'</h2></div><div class="catalog-gallery-wall">'+g.items.map(p=>{const src=p.photo||((p.gallery||[])[0]||"");return '<figure>'+(src?'<img src="'+src+'" alt="'+esc(p.name)+'">':'')+'<figcaption><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||"")+'</small></figcaption></figure>';}).join("")+'</div>'+footer+'</section>';});
  }else if(layout==="lookbook"){
   chosen.forEach((p,i)=>{pages+=premiumProduct(p,i);if(showGallery)pages+=galleryPage(p,i);});
- }else if(layout==="specsheet"){
+ }else if(layout==="specsheet"||layout==="premium"){
   chosen.forEach((p,i)=>pages+=premiumProduct(p,i));
  }else{
   chosen.forEach((p,i)=>{pages+=premiumProduct(p,i);if(showGallery)pages+=galleryPage(p,i);});
@@ -878,7 +914,9 @@ function buildCatalog(){
  const contactItems=[[L.person,CONTACT.contactPerson],[L.phone,CONTACT.phone],[L.whatsapp,CONTACT.whatsapp],[L.email,CONTACT.email],[L.web,CONTACT.website],[L.address,[CONTACT.address,CONTACT.country].filter(Boolean).join(" · ")]].filter(x=>x[1]);
  const contactGrid='<div class="catalog-contact-grid">'+contactItems.map(x=>'<div class="catalog-contact-item"><small>'+x[0]+'</small><strong>'+esc(x[1])+'</strong></div>').join("")+'</div>';
  pages+='<section class="catalog-page catalog-back-cover theme-'+theme+'">'+logo.replace('<img ','<img class="catalog-back-logo" ')+'<div class="catalog-brand-line">'+brand+'</div><h2>'+L.contact+'</h2><p style="font-size:14px;line-height:2;color:inherit;max-width:145mm">'+tagline+' — '+esc(intro)+'</p>'+contactGrid+'<div class="catalog-kicker">'+brand+' · NATURAL STONE · GLOBAL PARTNERSHIPS</div></section>';
- const preview=document.getElementById("catalogPreview");preview.className="preview-sheet";preview.innerHTML=pages;
+ const preview=document.getElementById("catalogPreview");preview.className="preview-sheet";preview.dataset.layout=layout;preview.innerHTML=pages;
+ preview.style.setProperty("--user-catalog-bg",palette.bg);preview.style.setProperty("--user-catalog-accent",palette.accent);preview.style.setProperty("--user-catalog-text",palette.text);preview.style.setProperty("--user-catalog-card",palette.card);
+ preview.querySelectorAll(".catalog-page").forEach(page=>page.classList.add("custom-palette"));
 }
 
 function downloadCatalogHTML(){
@@ -888,6 +926,7 @@ function downloadCatalogHTML(){
 }
 populateCompanyProfile();
 applyLanguage();
+loadCatalogStyle();
 renderAll();
 </script>
 </body></html>
