@@ -2,11 +2,6 @@
   "appId": "com.newsunstone.aicatalog",
   "appName": "NEW SUN STONE",
   "webDir": "www",
-  "server": {
-    "url": "https://sunstone-ai-catalog.onrender.com",
-    "cleartext": false,
-    "androidScheme": "https"
-  },
   "android": {
     "allowMixedContent": false
   }
