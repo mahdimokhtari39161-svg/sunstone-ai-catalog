@@ -140,6 +140,17 @@
 .catalog-gallery-wall figcaption small{color:#987c62}
 @media(max-width:720px){.catalog-gallery-wall{grid-template-columns:1fr}.catalog-gallery-wall img{height:230px}.catalog-price-table{font-size:8px}.catalog-price-table th,.catalog-price-table td{padding:5px 3px}}
 @media print{.catalog-gallery-wall img{height:78mm}}
+
+.catalog-layout-status{margin:14px 0 8px;padding:10px 13px;border:1px solid #d8bd98;border-radius:12px;background:linear-gradient(120deg,#fff9ee,#f5e5ce);color:#78502f;font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px}
+#catalogPreview[data-layout="premium"] .catalog-product-heading{border-bottom-width:3px}
+#catalogPreview[data-layout="collection"] .catalog-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#catalogPreview[data-layout="compact"] .catalog-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#catalogPreview[data-layout="compact"] .catalog-mini-product{padding:9px;gap:6px}
+#catalogPreview[data-layout="compact"] .catalog-mini-photo{height:42mm}
+#catalogPreview[data-layout="lookbook"] .catalog-photo-frame{min-height:170mm}
+#catalogPreview[data-layout="gallery"] .catalog-gallery-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+#catalogPreview[data-layout="pricelist"] .catalog-price-table{font-size:11px}
+@media(max-width:600px){.catalog-layout-status{font-size:10px}}
 </style>
 </head>
 <body>
@@ -234,6 +245,7 @@
   <div class="toolbar"><button class="btn primary" onclick="buildCatalog()" data-i18n="refreshPreview">به‌روزرسانی پیش‌نمایش</button><button class="btn secondary" onclick="window.print()" data-i18n="printPdf">چاپ / ذخیره PDF</button><button class="btn ghost" onclick="downloadCatalogHTML()" data-i18n="downloadHtml">دریافت HTML کاتالوگ</button></div>
   <div class="notice" data-i18n="catalogTip">در پنجره چاپ مرورگر، گزینه Save as PDF را انتخاب کن. عکس‌ها و مشخصات محصولات در خروجی قرار می‌گیرند.</div>
  </div>
+ <div id="catalogLayoutStatus" class="catalog-layout-status" aria-live="polite">چیدمان فعال: کتابچه نمایشگاهی</div>
  <div id="catalogPreview" class="preview-sheet"></div>
 </section>
 
@@ -719,7 +731,17 @@ function buildCatalog(){
  if(layout==="collection"){for(let i=0;i<chosen.length;i+=2)pages+=collectionPage(chosen.slice(i,i+2));}
  else{pages+=chosen.map((p,i)=>premiumProduct(p,i)).join("");}
  pages+='<section class="catalog-page catalog-back-cover theme-'+theme+'"><div class="catalog-kicker">NEW SUN STONE</div><h2>'+labels[10]+'</h2><p style="font-size:15px;line-height:2;color:#786352">'+esc(intro)+'</p><div class="catalog-facts"><div class="catalog-fact"><small>EMAIL</small><strong>'+esc(CONTACT.email)+'</strong></div><div class="catalog-fact"><small>WHATSAPP</small><strong>'+esc(CONTACT.phone)+'</strong></div><div class="catalog-fact"><small>BRAND</small><strong>NEW SUN STONE</strong></div></div><div class="catalog-kicker">IRANIAN NATURAL STONE · GLOBAL PARTNERSHIPS</div></section>';
- const preview=document.getElementById("catalogPreview");preview.className="preview-sheet";preview.innerHTML=pages;
+ const preview=document.getElementById("catalogPreview");
+ preview.className="preview-sheet";
+ preview.dataset.layout=layout;
+ preview.innerHTML=pages;
+ const status=document.getElementById("catalogLayoutStatus");
+ if(status){
+  const selected=document.getElementById("catalogLayout");
+  const layoutName=selected?.selectedOptions?.[0]?.textContent?.trim()||layout;
+  const pageCount=(pages.match(/<section class="catalog-page/g)||[]).length;
+  status.textContent="چیدمان فعال: "+layoutName+"  ·  تعداد صفحات: "+pageCount;
+ }
 }
 function downloadCatalogHTML(){
  buildCatalog();
