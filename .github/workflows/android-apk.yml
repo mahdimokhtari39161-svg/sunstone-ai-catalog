@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - "index.html"
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/android-apk.yml"
@@ -20,7 +21,6 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-          cache-dependency-path: package.json
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -30,6 +30,12 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Prepare mobile web app
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          sed -i 's|fetch("/api/ai"|fetch("https://sunstone-ai-catalog.onrender.com/api/ai"|g' www/index.html
 
       - name: Create Android project
         run: npx cap add android
