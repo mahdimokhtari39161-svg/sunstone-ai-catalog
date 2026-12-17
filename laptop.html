@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5e6cf">
+<meta name="description" content="NEW SUN STONE — AI Stone Catalog & Export Studio">
+<title>NEW SUN STONE | استودیوی هوشمند سنگ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#fbf4e8;--panel:#fffaf1;--panel2:#f7ead7;--line:#e8d5b9;--gold:#c77d38;--gold2:#e6ad58;--text:#49362b;--muted:#8b7565;--green:#5f8c64;--red:#b85b4b;--radius:20px;--shadow:0 12px 32px #8e63301c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 88% -8%,#f2d4a9 0,transparent 34%),radial-gradient(circle at 0% 40%,#f8e6d5 0,transparent 28%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.6;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1180px;margin:auto;padding:16px 16px 100px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 18px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#f1d89c,#a77b38);display:grid;place-items:center;color:#18212b;font-size:23px;font-weight:900;box-shadow:0 5px 22px #d8b36b44}.brandname{font-size:15px;font-weight:900;letter-spacing:1.4px}.brandtag{font-size:10px;color:var(--muted);letter-spacing:1.8px}.lang{background:#fffaf1;border:1px solid #e4cfb1;color:#49362b;border-radius:12px;padding:10px 12px;max-width:130px}.hero{background:linear-gradient(118deg,#c97836 0%,#a95732 54%,#70452f 100%);border:1px solid #d59a61;border-radius:27px;padding:26px;position:relative;overflow:hidden;box-shadow:0 18px 38px #a95f3430}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #d8b36b55;border-radius:50%;inset-inline-end:-85px;top:-130px;box-shadow:0 0 0 20px #d8b36b0d,0 0 0 45px #d8b36b08}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(23px,5vw,39px);line-height:1.3;margin:10px 0}.hero p{color:#fff2df;max-width:640px;margin:0 0 18px;font-size:13px}.hero h1{color:#fff7e8}.hero .eyebrow{color:#ffe7b5}.tag{border-color:#e8d2b1;background:#f4e7d3;color:#855a35}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn:active{transform:scale(.98)}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a2026}.secondary{background:#f2dfc5;color:#64432f;border:1px solid #dfc5a5}.ghost{background:#fffaf1;color:#9b5d2f;border:1px solid #e1bd8c}.danger{background:#f8e4de;color:#9d453a;border:1px solid #e8beb3}.small{padding:7px 10px;font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 22px}.stat{background:linear-gradient(145deg,#fffdf8,#f7ead7);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 5px 18px #986b3310}.stat b{display:block;color:var(--gold2);font-size:23px}.stat span{font-size:10px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 12px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.tool{background:linear-gradient(145deg,#fffdf8,#f6e8d5);border:1px solid #e9d4b5;border-radius:19px;padding:16px;text-align:start;min-height:128px;color:var(--text);box-shadow:0 7px 20px #986b3310;transition:.18s}.tool:hover{transform:translateY(-2px);border-color:#d8a666;box-shadow:0 12px 24px #986b3320}.tool .ico{font-size:22px;display:block;margin-bottom:12px}.tool strong{display:block;font-size:12px}.tool small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.panel{background:linear-gradient(145deg,#fffdf8,#fff8ee);border:1px solid #ead8bd;border-radius:var(--radius);padding:17px;margin-top:15px;box-shadow:0 8px 22px #9c71351a}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:11px;color:#755c4b}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #e4cfb1;background:#fffdf9;color:var(--text);border-radius:12px;padding:11px 12px;outline:none}.field textarea{min-height:84px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formgrid .wide{grid-column:1/-1}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.product{background:#fffdf8;border:1px solid #e8d5b9;border-radius:19px;overflow:hidden;min-width:0;box-shadow:0 8px 22px #986b3314}.product-photo{height:170px;background:linear-gradient(145deg,#eee0cc,#e3c9a8);display:grid;place-items:center;color:#94633c;font-size:13px;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover}.product-body{padding:12px}.product-name{font-size:14px;font-weight:800;margin-bottom:5px}.meta{font-size:10px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap}.tag{display:inline-flex;border:1px solid #58616a;background:#263642;border-radius:30px;padding:3px 8px;font-size:9px;color:#e5d7b6;margin-top:8px}.product-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #485969;border-radius:15px;font-size:12px}.tabs{display:none}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar .search{flex:1;min-width:160px}.notice{font-size:11px;color:var(--muted);border-inline-start:3px solid var(--gold);padding:8px 11px;background:#d8b36b0c;border-radius:7px;margin:12px 0}.resultbox{white-space:pre-wrap;background:#fff8ec;border:1px solid #ead4b3;color:#4b382d;padding:14px;border-radius:13px;font-size:12px;line-height:1.9;min-height:80px;overflow-wrap:anywhere}.preview-sheet{background:#fffaf1;color:#49362b;border-radius:16px;padding:22px;margin-top:14px;border:1px solid #ead8bd}.preview-sheet.theme-terracotta{--catalog-accent:#a95435;background:#fff2e8}.preview-sheet.theme-minimal{--catalog-accent:#8c887f;background:#fffefa}.preview-sheet .gallery-strip{display:flex;gap:5px;padding:0 10px 10px}.preview-sheet .gallery-thumb{width:calc(25% - 4px);height:58px;object-fit:cover;border-radius:5px}.preview-sheet .main-stone-photo{width:100%;height:150px;object-fit:cover;background:#eadcc7}.preview-sheet .cat-head{border-bottom:2px solid #b08a4d;padding-bottom:15px;display:flex;justify-content:space-between;gap:12px}.preview-sheet h2,.preview-sheet h3{color:#34424e}.preview-products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.preview-item{border:1px solid #ded7c9;border-radius:10px;overflow:hidden;break-inside:avoid}.preview-item img{width:100%;height:150px;object-fit:cover;background:#ddd}.preview-item .ptext{padding:10px}.preview-item p{font-size:10px;color:#59616a}.preview-sheet .foot{border-top:1px solid #ccc;padding-top:12px;margin-top:18px;font-size:10px;color:#59616a}.quote-total{font-size:22px;color:var(--gold2);font-weight:900}.bottomnav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fff8edee;backdrop-filter:blur(16px);border-top:1px solid #ead6b8;display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #926b3812}.bottomnav .navinner{width:min(850px,100%);display:flex;justify-content:space-around;gap:3px;overflow-x:auto}.navbtn{border:0;background:transparent;color:#907968;padding:7px 8px;border-radius:12px;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:48px;flex:1;white-space:nowrap}.navbtn span{font-size:18px}.navbtn.active{background:#f4dfbd;color:#985b2d}.modalwrap{position:fixed;inset:0;background:#05090dcc;z-index:50;display:none;align-items:flex-end;justify-content:center;padding:12px}.modalwrap.show{display:flex}.modal{background:#fff9ef;border:1px solid #e4cba7;border-radius:23px 23px 16px 16px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:18px;box-shadow:var(--shadow)}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead h3{margin:0;font-size:16px}.close{background:#2b3a47;color:#fff;border:0;border-radius:10px;width:35px;height:35px;font-size:20px}.preview-upload{height:130px;border:1px dashed #72808b;border-radius:13px;display:grid;place-items:center;color:var(--muted);overflow:hidden}.preview-upload img{max-width:100%;max-height:100%;object-fit:contain}.footer{text-align:center;color:#71808d;font-size:9px;margin:28px 0 0}.ltr{direction:ltr;text-align:left}
+@media(max-width:720px){.shell{padding:10px 12px 100px}.hero{padding:20px 17px}.stats{grid-template-columns:repeat(2,1fr)}.toolgrid{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-photo{height:130px}.brandtag{letter-spacing:1px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.preview-products{grid-template-columns:1fr 1fr}.section-head h2{font-size:15px}}
+@media(max-width:390px){.products{grid-template-columns:1fr}.product-photo{height:185px}.toolgrid{gap:8px}.tool{padding:12px;min-height:120px}.brandname{font-size:13px}.lang{max-width:105px}}
+.catalog-selection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:150px;overflow:auto;background:#fff7eb;border:1px solid #ead8bd;border-radius:12px;padding:10px}.catalog-selection label{font-size:10px;display:flex;align-items:center;gap:7px;min-width:0}.catalog-selection input{accent-color:#c77d38}.gallery-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.gallery-preview img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #e2c9a7}.stock-pill{display:inline-flex;padding:3px 8px;border-radius:25px;font-size:9px;background:#e6f0df;color:#426b45;margin-top:7px}.stock-pill.low{background:#f8e2d9;color:#a24d3c}.customer-card{background:#fffdf8;border:1px solid #ead8bd;border-radius:15px;padding:13px;margin:8px 0}.customer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.customer-meta{font-size:10px;color:#8b7565;margin-top:5px;line-height:1.8}.stage-pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:9px;background:#f2e4cf;color:#81522e}.inventory-row{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px;align-items:center;padding:11px;border-bottom:1px solid #efdfc8;font-size:11px}.inventory-row:last-child{border:0}@media(max-width:500px){.catalog-selection{grid-template-columns:1fr}.inventory-row{grid-template-columns:1fr 1fr}.inventory-row .inv-name{grid-column:1/-1}}\n@media print{body{background:#fff!important;color:#111!important}.shell,.topbar,.hero,.stats,.toolgrid,.bottomnav,.no-print,.section-head,.panel:not(.print-panel),.footer{display:none!important}.view{display:none!important}#view-catalog.active{display:block!important}.preview-sheet{display:block!important;border-radius:0;margin:0;padding:14mm;box-shadow:none}.preview-products{grid-template-columns:repeat(2,1fr)}.preview-item{break-inside:avoid}.preview-item img{height:42mm} @page{size:A4;margin:0}}
+
+/* Premium catalog system: all source photos shown in full, never cropped. */
+.product-photo img{width:100%;height:100%;object-fit:contain!important;background:#f4eadb;padding:4px}
+.preview-upload img,.gallery-preview img{object-fit:contain!important}
+.preview-sheet{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.catalog-page{width:min(100%,210mm);min-height:297mm;margin:0 auto 18px;padding:15mm;background:#fffaf1;color:#45352a;border:1px solid #e6d5bd;border-radius:4px;box-shadow:0 12px 35px #76533320;position:relative;display:flex;flex-direction:column;gap:12px;break-after:page;page-break-after:always}
+.catalog-page.theme-terracotta{--catalog-accent:#a95435;--catalog-ink:#51372c;background:#fff5ee}
+.catalog-page.theme-minimal{--catalog-accent:#8c887f;--catalog-ink:#46433e;background:#fffefa}
+.catalog-page.theme-olive{--catalog-accent:#67724c;--catalog-ink:#444a36;background:#fbf8ed}
+.catalog-kicker{font-size:10px;letter-spacing:2.5px;color:var(--catalog-accent,#a87945);font-weight:900;text-transform:uppercase}
+.catalog-cover{justify-content:space-between;overflow:hidden}
+.catalog-cover h1{font-size:clamp(28px,5vw,47px);line-height:1.15;margin:12px 0;color:var(--catalog-ink,#45352a)}
+.catalog-cover .cover-intro{font-size:14px;max-width:135mm;color:#806c5d;line-height:1.9}
+.catalog-cover-art{height:150mm;width:100%;display:flex;align-items:center;justify-content:center;background:#f1e7d8;border:1px solid #ead8c2;padding:8px}
+.catalog-cover-art img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important}
+.catalog-page-footer{margin-top:auto;border-top:1px solid #e4d3bd;padding-top:9px;font-size:9px;color:#877365;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.catalog-page-title{border-bottom:2px solid var(--catalog-accent,#b58a54);padding-bottom:10px}
+.catalog-page-title h2{margin:5px 0;color:var(--catalog-ink,#45352a);font-size:25px}
+.catalog-product-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.catalog-code{font-size:10px;color:#967d68;direction:ltr}
+.catalog-photo-frame{height:145mm;min-height:100mm;width:100%;display:flex;align-items:center;justify-content:center;background:#f4ecdf;border:1px solid #e6d8c6;padding:8px}
+.catalog-photo-frame img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain!important;object-position:center}
+.catalog-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.catalog-fact{background:#f7efe3;border:1px solid #eadbc7;border-radius:8px;padding:8px 10px;min-width:0}
+.catalog-fact small{display:block;color:#967e69;font-size:9px}
+.catalog-fact strong{display:block;font-size:11px;color:#4f3d30;overflow-wrap:anywhere}
+.catalog-description{font-size:11px;line-height:1.9;color:#6b594b;white-space:pre-line}
+.catalog-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.catalog-gallery-frame{height:45mm;display:flex;align-items:center;justify-content:center;background:#f5eee4;border:1px solid #eadbc9;padding:4px}
+.catalog-gallery-frame img{display:block;width:100%;height:100%;object-fit:contain!important}
+.catalog-collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catalog-mini-product{border:1px solid #e5d7c6;padding:9px;display:flex;flex-direction:column;gap:7px;break-inside:avoid}
+.catalog-mini-photo{height:100mm;background:#f5eee4;display:flex;align-items:center;justify-content:center;padding:5px}
+.catalog-mini-photo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain!important}
+.catalog-back-cover{justify-content:center;text-align:center;align-items:center;background:linear-gradient(145deg,#fff8eb,#f0dfc8)}
+.ai-image-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ai-image-preview img{width:82px;height:82px;object-fit:contain;background:#f4eadb;border:1px solid #e4ceb0;border-radius:10px;padding:3px}
+@media(max-width:720px){
+ .catalog-page{width:100%;min-height:690px;padding:18px 14px;margin-bottom:14px}
+ .catalog-cover-art{height:360px}
+ .catalog-photo-frame{height:360px;min-height:220px}
+ .catalog-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog-gallery-frame{height:120px}
+ .catalog-mini-photo{height:200px}
+ .catalog-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ .shell{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ #view-catalog.active{display:block!important}
+ #view-catalog .no-print,#view-catalog .section-head{display:none!important}
+ #catalogPreview.preview-sheet{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+ .catalog-page{width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;margin:0!important;padding:13mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;break-after:page!important;page-break-after:always!important;overflow:visible!important}
+ .catalog-page:last-child{break-after:auto!important;page-break-after:auto!important}
+ .catalog-photo-frame{height:135mm!important;min-height:0!important}
+ .catalog-gallery-frame{height:36mm!important}
+ .catalog-mini-photo{height:90mm!important}
+ .catalog-page img{object-fit:contain!important;max-width:100%!important}
+ @page{size:A4 portrait;margin:0}
+}
+
+
+/* Company profile editor and executive-grade catalog refinements */
+.company-profile-panel{background:linear-gradient(145deg,#fffefa,#f4eadb);border-color:#d8c3a5}.profile-edit-mark{font-size:9px;letter-spacing:1.5px;color:#987044;border:1px solid #d8c3a5;padding:5px 9px;border-radius:20px}.brand-logo-preview{min-height:72px;max-width:230px;border:1px dashed #cbb494;border-radius:12px;background:#fffdf8;display:flex;align-items:center;justify-content:center;padding:9px;color:#8b7565;font-size:11px}.brand-logo-preview img{max-width:100%;max-height:90px;object-fit:contain}.catalog-page.theme-graphite{--catalog-accent:#c7a36a;--catalog-ink:#f4efe6;background:#1c2932;color:#f4efe6}.catalog-page.theme-graphite .catalog-kicker{color:#d7b77f}.catalog-page.theme-graphite .catalog-page-footer{border-color:#52616a;color:#c1b6a5}.catalog-page.theme-graphite .catalog-fact{background:#293943;border-color:#485861}.catalog-page.theme-graphite .catalog-fact small{color:#c4ad8e}.catalog-page.theme-graphite .catalog-fact strong,.catalog-page.theme-graphite .catalog-description,.catalog-page.theme-graphite .catalog-code{color:#f1e7d8}.catalog-page.theme-graphite .catalog-photo-frame,.catalog-page.theme-graphite .catalog-gallery-frame,.catalog-page.theme-graphite .catalog-mini-photo{background:#27343d;border-color:#46545d}.catalog-page.theme-graphite .catalog-mini-product{background:#24323b;border-color:#52616a}.catalog-page.theme-graphite .catalog-mini-product h3{color:#f4efe6!important}.catalog-page.theme-graphite .catalog-page-title{border-color:#c7a36a}.catalog-page.theme-graphite.catalog-back-cover{background:linear-gradient(145deg,#17232c,#30404a)}.catalog-cover{padding-top:17mm}.catalog-cover-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px}.catalog-cover-brand img{max-width:56px;max-height:56px;object-fit:contain;background:#fff;padding:5px;border-radius:8px}.catalog-cover-brand strong{display:block;font-size:15px;letter-spacing:2px}.catalog-cover-brand small{display:block;font-size:9px;letter-spacing:1.7px;opacity:.72;margin-top:3px}.catalog-cover h1{max-width:155mm;letter-spacing:-.7px}.catalog-cover .cover-intro{max-width:145mm;font-size:13px}.catalog-cover-art{border-radius:3px;overflow:hidden}.catalog-cover-art img{object-fit:contain!important}.catalog-product-heading{border-bottom:1px solid #e4d3bd;padding-bottom:12px}.theme-graphite .catalog-product-heading{border-color:#52616a}.catalog-product-heading h2{font-size:27px;letter-spacing:-.4px}.catalog-photo-frame{border-radius:2px;background:#f2eee7}.catalog-photo-frame img{object-fit:contain!important}.catalog-facts{gap:8px}.catalog-fact{border-radius:3px;padding:10px 11px}.catalog-fact strong{font-size:12px}.catalog-gallery-frame{border-radius:2px}.catalog-back-cover h2{font-size:31px;letter-spacing:-.5px}.catalog-back-logo{max-width:84px;max-height:84px;object-fit:contain;margin-bottom:12px}.catalog-contact-grid{width:100%;max-width:150mm;text-align:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.catalog-contact-item{border:1px solid #dfcfb9;background:#fffaf1;padding:10px 12px;border-radius:3px;min-width:0}.theme-graphite .catalog-contact-item{background:#263640;border-color:#52616a}.catalog-contact-item small{display:block;font-size:8px;letter-spacing:1px;color:#a78a63}.catalog-contact-item strong{display:block;font-size:11px;overflow-wrap:anywhere;color:inherit}.catalog-page-footer .footer-brand{display:flex;align-items:center;gap:7px}.catalog-page-footer .footer-brand img{width:20px;height:20px;object-fit:contain}.catalog-page-footer .footer-contact{direction:ltr;text-align:end;overflow-wrap:anywhere}.catalog-page.theme-graphite .catalog-contact-item small{color:#d7b77f}@media(max-width:720px){.catalog-contact-grid{grid-template-columns:1fr}.catalog-cover-brand img{max-width:44px;max-height:44px}}
+
+/* NEW SUN STONE — international exhibition catalog system */
+.catalog-page.theme-obsidian{--catalog-accent:#d5b16c;--catalog-ink:#f7f1e7;background:#111b23;color:#f7f1e7}
+.catalog-page.theme-obsidian .catalog-kicker{color:#e1c17f}
+.catalog-page.theme-obsidian .catalog-page-footer{border-color:#40505a;color:#c7baaa}
+.catalog-page.theme-obsidian .catalog-fact,.catalog-page.theme-obsidian .catalog-contact-item{background:#1c2a33;border-color:#485862}
+.catalog-page.theme-obsidian .catalog-fact small,.catalog-page.theme-obsidian .catalog-contact-item small{color:#d8b978}
+.catalog-page.theme-obsidian .catalog-fact strong,.catalog-page.theme-obsidian .catalog-description,.catalog-page.theme-obsidian .catalog-code{color:#f3eadc}
+.catalog-page.theme-obsidian .catalog-photo-frame,.catalog-page.theme-obsidian .catalog-gallery-frame,.catalog-page.theme-obsidian .catalog-mini-photo{background:#202d35;border-color:#485862}
+.catalog-page.theme-obsidian .catalog-mini-product{background:#1b2932;border-color:#485862}
+.catalog-page.theme-obsidian .catalog-mini-product h3{color:#f7f1e7!important}
+.catalog-page.theme-obsidian.catalog-back-cover{background:linear-gradient(145deg,#101820,#263843)}
+.catalog-page.theme-platinum{--catalog-accent:#9b7850;--catalog-ink:#202a31;background:#fff;color:#202a31}
+.catalog-page.theme-platinum .catalog-kicker{color:#92734f}
+.catalog-page.theme-platinum .catalog-page-footer{border-color:#d9dfe1;color:#66737b}
+.catalog-page.theme-platinum .catalog-fact,.catalog-page.theme-platinum .catalog-contact-item{background:#f5f7f7;border-color:#dce2e4}
+.catalog-page.theme-platinum .catalog-photo-frame,.catalog-page.theme-platinum .catalog-gallery-frame,.catalog-page.theme-platinum .catalog-mini-photo{background:#f5f7f7;border-color:#e0e5e6}
+.catalog-page.theme-platinum .catalog-mini-product{background:#fff;border-color:#dce2e4}
+.catalog-page.theme-platinum .catalog-mini-product h3{color:#202a31!important}
+.catalog-page.theme-mineral{--catalog-accent:#687982;--catalog-ink:#26333a;background:#edf1f0;color:#26333a}
+.catalog-page.theme-mineral .catalog-kicker{color:#5d737c}
+.catalog-page.theme-mineral .catalog-page-footer{border-color:#cdd7d8;color:#687b80}
+.catalog-page.theme-mineral .catalog-fact,.catalog-page.theme-mineral .catalog-contact-item{background:#f8faf9;border-color:#d4dede}
+.catalog-page.theme-mineral .catalog-photo-frame,.catalog-page.theme-mineral .catalog-gallery-frame,.catalog-page.theme-mineral .catalog-mini-photo{background:#f7f9f8;border-color:#d4dede}
+.catalog-page.theme-mineral .catalog-mini-product{background:#f9fbfa;border-color:#d4dede}
+.catalog-page.theme-mineral .catalog-mini-product h3{color:#26333a!important}
+.catalog-category-page{justify-content:space-between;overflow:hidden}
+.catalog-category-hero{height:140mm;display:flex;align-items:center;justify-content:center;padding:8px;background:#eeeae2;border:1px solid #dcd5c9}
+.catalog-category-hero img{width:100%;height:100%;object-fit:contain!important}
+.catalog-category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;font-size:10px}
+.catalog-category-item{border-bottom:1px solid #d9cdbb;padding:6px 0;display:flex;justify-content:space-between;gap:8px}
+.catalog-index-list{display:grid;grid-template-columns:1fr;gap:0;margin-top:8px}
+.catalog-index-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid #ded5c7;font-size:11px}
+.catalog-index-row strong{font-weight:700}
+.catalog-index-row small{color:#9a836c;direction:ltr}
+.catalog-section-label{font-size:9px;letter-spacing:2px;color:var(--catalog-accent,#9b7850);font-weight:900;margin-top:14px;text-transform:uppercase}
+.catalog-gallery-page .catalog-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catalog-gallery-page .catalog-gallery-frame{height:92mm;padding:7px}
+.catalog-gallery-page .catalog-gallery-frame img{object-fit:contain!important}
+.catalog-page-number{position:absolute;bottom:7mm;inset-inline-end:15mm;font-size:8px;letter-spacing:1px;color:#a18d75}
+.theme-obsidian .catalog-index-row,.theme-graphite .catalog-index-row{border-color:#52616a}
+.theme-obsidian .catalog-index-row small,.theme-graphite .catalog-index-row small{color:#c6b28f}
+.theme-obsidian .catalog-category-item,.theme-graphite .catalog-category-item{border-color:#52616a}
+.theme-platinum .catalog-index-row,.theme-mineral .catalog-index-row{border-color:#dce2e4}
+@media(max-width:720px){.catalog-category-hero{height:320px}.catalog-category-list{grid-template-columns:1fr}.catalog-gallery-page .catalog-gallery-grid{grid-template-columns:1fr}.catalog-gallery-page .catalog-gallery-frame{height:230px}}
+@media print{
+ .catalog-page.theme-obsidian,.catalog-page.theme-graphite,.catalog-page.theme-platinum,.catalog-page.theme-mineral{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .catalog-category-hero{height:125mm!important}
+ .catalog-gallery-page .catalog-gallery-frame{height:78mm!important}
+}
+
+.catalog-price-table{width:100%;border-collapse:collapse;font-size:10px;margin-top:16px}
+.catalog-price-table th{background:#eee3d2;color:#594331;text-align:start;padding:10px 7px;border:1px solid #d9c6aa}
+.catalog-price-table td{padding:10px 7px;border:1px solid #e6d8c6;vertical-align:top}
+.theme-graphite .catalog-price-table th{background:#34444d;color:#f5ead8;border-color:#53636b}
+.theme-graphite .catalog-price-table td{border-color:#53636b}
+.catalog-gallery-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catalog-gallery-wall figure{margin:0;border:1px solid #e5d7c6;padding:8px;break-inside:avoid}
+.catalog-gallery-wall img{width:100%;height:92mm;object-fit:contain;background:#f4ecdf}
+.catalog-gallery-wall figcaption{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;font-size:11px}
+.catalog-gallery-wall figcaption small{color:#987c62}
+@media(max-width:720px){.catalog-gallery-wall{grid-template-columns:1fr}.catalog-gallery-wall img{height:230px}.catalog-price-table{font-size:8px}.catalog-price-table th,.catalog-price-table td{padding:5px 3px}}
+@media print{.catalog-gallery-wall img{height:78mm}}
+
+.catalog-layout-status{margin:14px 0 8px;padding:10px 13px;border:1px solid #d8bd98;border-radius:12px;background:linear-gradient(120deg,#fff9ee,#f5e5ce);color:#78502f;font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px}
+#catalogPreview[data-layout="premium"] .catalog-product-heading{border-bottom-width:3px}
+#catalogPreview[data-layout="collection"] .catalog-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#catalogPreview[data-layout="compact"] .catalog-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#catalogPreview[data-layout="compact"] .catalog-mini-product{padding:9px;gap:6px}
+#catalogPreview[data-layout="compact"] .catalog-mini-photo{height:42mm}
+#catalogPreview[data-layout="lookbook"] .catalog-photo-frame{min-height:170mm}
+#catalogPreview[data-layout="gallery"] .catalog-gallery-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+#catalogPreview[data-layout="pricelist"] .catalog-price-table{font-size:11px}
+@media(max-width:600px){.catalog-layout-status{font-size:10px}}
+
+.catalog-color-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.catalog-color-controls label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#fffaf1;border:1px solid #ead8bd;border-radius:10px;font-size:10px}
+.catalog-color-controls input[type=color]{width:42px;height:32px;padding:2px;border:1px solid #d9c4a5;border-radius:7px;background:#fff;cursor:pointer}
+.catalog-page.custom-palette{background:var(--user-catalog-bg)!important;color:var(--user-catalog-text)!important;--catalog-accent:var(--user-catalog-accent)!important;--catalog-ink:var(--user-catalog-text)!important}
+.catalog-page.custom-palette .catalog-page-title{border-color:var(--user-catalog-accent)!important}
+.catalog-page.custom-palette .catalog-fact,.catalog-page.custom-palette .catalog-contact-item,.catalog-page.custom-palette .catalog-mini-product{background:var(--user-catalog-card)!important;color:var(--user-catalog-text)!important;border-color:var(--user-catalog-accent)!important}
+.catalog-page.custom-palette h1,.catalog-page.custom-palette h2,.catalog-page.custom-palette h3,.catalog-page.custom-palette .catalog-description,.catalog-page.custom-palette .catalog-fact strong,.catalog-page.custom-palette .catalog-code{color:var(--user-catalog-text)!important}
+.catalog-page.custom-palette .catalog-kicker,.catalog-page.custom-palette .catalog-contact-item small{color:var(--user-catalog-accent)!important}
+.catalog-page.cover-style-modern .catalog-cover-art{height:165mm;border:0;background:transparent}
+.catalog-page.cover-style-minimal .catalog-cover-art{height:75mm;max-width:145mm;margin-inline:auto;border-radius:16px}
+.catalog-page.cover-style-minimal .catalog-cover-brand{margin-bottom:38px}
+.catalog-page.cover-style-minimal h1{font-size:38px}
+#catalogPreview[data-layout="premium"] .catalog-photo-frame{height:112mm}
+.catalog-inline-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+.catalog-inline-gallery .catalog-gallery-frame{height:25mm;min-width:0}
+.catalog-inline-gallery img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.catalog-color-controls{grid-template-columns:1fr}}
+@media print{.catalog-color-controls{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">✦</div><div><div class="brandname">NEW SUN STONE</div><div class="brandtag" data-i18n="subtitle">AI CATALOG & EXPORT STUDIO</div></div></div>
+  <select id="langSelect" class="lang" aria-label="Language">
+    <option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="fr">Français</option>
+  </select>
+</header>
+
+<section class="hero">
+  <div class="eyebrow" data-i18n="eyebrow">NATURAL STONE · GLOBAL TRADE</div>
+  <h1 data-i18n="heroTitle">استودیوی هوشمند کاتالوگ و صادرات سنگ</h1>
+  <p data-i18n="heroText">عکس و مشخصات سنگ‌هایت را وارد کن؛ کاتالوگ حرفه‌ای، متن فروش چندزبانه، پیش‌فاکتور و محتوای بازاریابی بساز.</p>
+  <div class="hero-actions">
+    <button class="btn primary" onclick="openProductForm()" data-i18n="addStone">＋ افزودن سنگ جدید</button>
+    <button class="btn secondary" onclick="go('catalog')" data-i18n="makeCatalog">ساخت کاتالوگ</button>
+    <button class="btn ghost" onclick="go('ai')" data-i18n="aiStudio">✦ دستیار هوشمند</button>
+  </div>
+</section>
+
+<div class="stats">
+ <div class="stat"><b id="statProducts">0</b><span data-i18n="stoneCount">تعداد محصولات</span></div>
+ <div class="stat"><b id="statPhotos">0</b><span data-i18n="photoCount">عکس ثبت‌شده</span></div>
+ <div class="stat"><b id="statKinds">0</b><span data-i18n="stoneTypes">نوع سنگ</span></div>
+ <div class="stat"><b>8</b><span data-i18n="languages">زبان قابل پشتیبانی</span></div>
+ <div class="stat"><b id="statLowStock">0</b><span data-i18n="lowStock">موجودی رو به اتمام</span></div>
+</div>
+
+<section id="view-home" class="view active">
+ <div class="section-head"><div><h2 data-i18n="workspace">میز کار صادرات</h2><p data-i18n="workspaceHint">ابزارهای اصلی کسب‌وکار سنگ</p></div></div>
+ <div class="toolgrid">
+  <button class="tool" onclick="go('products')"><span class="ico">🪨</span><strong data-i18n="productManager">مدیریت سنگ‌ها</strong><small data-i18n="productManagerHint">عکس، کد، ابعاد، رنگ و نوع فرآوری</small></button>
+  <button class="tool" onclick="go('catalog')"><span class="ico">📘</span><strong data-i18n="catalogBuilder">کاتالوگ حرفه‌ای</strong><small data-i18n="catalogHint">چیدمان محصولات و چاپ یا PDF</small></button>
+  <button class="tool" onclick="go('ai')"><span class="ico">✦</span><strong data-i18n="aiAssistant">دستیار هوش مصنوعی</strong><small data-i18n="aiHint">معرفی محصول، ترجمه و ایده فروش</small></button>
+  <button class="tool" onclick="go('marketing')"><span class="ico">📣</span><strong data-i18n="marketing">استودیو بازاریابی</strong><small data-i18n="marketingHint">متن وب‌سایت، شبکه اجتماعی و ایمیل</small></button>
+  <button class="tool" onclick="go('quote')"><span class="ico">🧾</span><strong data-i18n="quote">پیش‌فاکتور و پیشنهاد فروش</strong><small data-i18n="quoteHint">مقدار، قیمت، جمع و چاپ</small></button>
+  <button class="tool" onclick="go('customers')"><span class="ico">🤝</span><strong data-i18n="customerCRM">مدیریت مشتریان</strong><small data-i18n="customerCRMHint">سرنخ فروش، پیگیری و اطلاعات تماس</small></button>
+  <button class="tool" onclick="go('inventory')"><span class="ico">📦</span><strong data-i18n="inventory">انبار و موجودی</strong><small data-i18n="inventoryHint">کنترل موجودی و هشدار کمبود سنگ</small></button>
+  <button class="tool" onclick="backupData()"><span class="ico">💾</span><strong data-i18n="backup">پشتیبان‌گیری</strong><small data-i18n="backupHint">ذخیره اطلاعات محصولات در فایل JSON</small></button>
+ </div>
+ <div class="panel">
+  <div class="section-head"><div><h2 data-i18n="quickStart">شروع سریع</h2><p data-i18n="quickStartHint">برای داشتن کاتالوگ، ابتدا محصولات واقعی خودت را ثبت کن.</p></div></div>
+  <div class="notice" data-i18n="privacyNote">اطلاعات و عکس‌های محصولات در همین مرورگر ذخیره می‌شوند. برای نگهداری دائمی، هر چند وقت یک‌بار نسخه پشتیبان بگیر.</div>
+  <div class="toolbar"><button class="btn primary" onclick="openProductForm()" data-i18n="addFirst">ثبت اولین محصول</button><button class="btn secondary" onclick="document.getElementById('importFile').click()" data-i18n="restoreBackup">بازیابی پشتیبان</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)"></div>
+ </div>
+ <div class="section-head"><div><h2 data-i18n="recentStones">سنگ‌های ثبت‌شده</h2></div><button class="btn small secondary" onclick="go('products')" data-i18n="viewAll">مشاهده همه</button></div>
+ <div id="recentProducts"></div>
+</section>
+
+<section id="view-products" class="view">
+ <div class="section-head"><div><h2 data-i18n="productLibrary">کتابخانه محصولات سنگ</h2><p data-i18n="productLibraryHint">اطلاعات را با مشخصات واقعی معدن یا کارخانه تکمیل کن.</p></div><button class="btn primary small" onclick="openProductForm()" data-i18n="addStone">＋ افزودن سنگ</button></div>
+ <div class="toolbar"><input id="productSearch" class="search" data-i18n-placeholder="searchStones" placeholder="جست‌وجوی نام یا کد سنگ..." oninput="renderProducts()"><select id="typeFilter" class="lang" onchange="renderProducts()"><option value="" data-i18n="allTypes">همه انواع</option><option>Travertine</option><option>Marble</option><option>Granite</option><option>Crystal</option><option>Limestone</option><option>Onyx</option></select><select id="lowstockFilter" class="lang" onchange="renderProducts()"><option value="">All stock</option><option value="low">Low stock only</option></select></div>
+ <div id="productsList" class="products" style="margin-top:13px"></div>
+</section>
+
+<section id="view-inventory" class="view">
+ <div class="section-head"><div><h2 data-i18n="inventory">انبار و موجودی سنگ</h2><p data-i18n="inventoryHint">موجودی هر محصول و حداقل ذخیره را کنترل کن.</p></div><button class="btn small primary" onclick="go('products')" data-i18n="editStock">ویرایش موجودی در محصولات</button></div>
+ <div class="panel"><div class="toolbar"><input class="search" id="inventorySearch" placeholder="Search stone..." oninput="renderInventory()"><button class="btn secondary small" onclick="exportInventory()" data-i18n="exportInventory">Export inventory CSV</button></div><div id="inventoryList" style="margin-top:12px"></div></div>
+</section>
+
+<section id="view-catalog" class="view">
+ <div class="section-head"><div><h2 data-i18n="catalogBuilder">کاتالوگ حرفه‌ای</h2><p data-i18n="catalogBuildHint">محصولات انتخاب‌شده را به بروشور قابل چاپ تبدیل کن.</p></div></div>
+ <div class="panel no-print company-profile-panel">
+  <div class="section-head"><div><h2>اطلاعات شرکت و برند</h2><p>مشخصات را دستی تغییر دهید؛ در کاتالوگ، صفحه تماس و پیش‌فاکتور استفاده می‌شوند.</p></div><span class="profile-edit-mark">EDITABLE</span></div>
+  <div class="formgrid">
+   <div class="field"><label>نام شرکت / برند</label><input id="companyBrand" placeholder="NEW SUN STONE"></div>
+   <div class="field"><label>شعار یا معرفی کوتاه</label><input id="companyTagline" placeholder="Iranian Natural Stone Supplier"></div>
+   <div class="field"><label>نام مسئول فروش</label><input id="companyContactPerson" placeholder="Contact person"></div>
+   <div class="field"><label>کشور</label><input id="companyCountry" placeholder="Iran"></div>
+   <div class="field"><label>شماره تلفن</label><input id="companyPhone" type="tel" placeholder="+98..."></div>
+   <div class="field"><label>شماره واتساپ (با کد کشور)</label><input id="companyWhatsapp" type="tel" placeholder="+98..."></div>
+   <div class="field"><label>ایمیل رسمی</label><input id="companyEmail" type="email" placeholder="sales@example.com"></div>
+   <div class="field"><label>وب‌سایت</label><input id="companyWebsite" type="url" placeholder="https://example.com"></div>
+   <div class="field wide"><label>نشانی شرکت / دفتر / کارخانه</label><textarea id="companyAddress" placeholder="City, Province, Country"></textarea></div>
+   <div class="field wide"><label>لوگوی شرکت (اختیاری)</label><input id="companyLogoFile" type="file" accept="image/*" onchange="handleBrandLogo(event)"><div class="brand-logo-preview" id="companyLogoPreview">لوگوی شرکت هنوز بارگذاری نشده است.</div><button type="button" class="btn small ghost" onclick="clearBrandLogo()">حذف لوگو</button></div>
+  </div>
+  <div class="toolbar"><button type="button" class="btn primary" onclick="saveCompanyProfile()">ذخیره اطلاعات شرکت</button><button type="button" class="btn secondary" onclick="populateCompanyProfile()">بازخوانی اطلاعات ذخیره‌شده</button></div>
+  <div class="notice">اطلاعات در همین مرورگر ذخیره می‌شود و در نسخه پشتیبان نیز قرار می‌گیرد. پس از تغییر، پیش‌نمایش کاتالوگ را دوباره بسازید.</div>
+ </div>
+ <div class="panel no-print">
+  <div class="formgrid">
+   <div class="field"><label data-i18n="catalogTitle">عنوان کاتالوگ</label><input id="catalogTitle" value="NEW SUN STONE | Natural Stone Collection"></div>
+   <div class="field"><label data-i18n="catalogLanguage">زبان کاتالوگ</label><select id="catalogLang" class="lang" style="max-width:none"><option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="fr">Français</option></select></div>
+   <div class="field"><label data-i18n="catalogTheme">قالب ظاهری کاتالوگ</label><select id="catalogTheme" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="obsidian">Obsidian Noir · Luxury</option><option value="platinum">Platinum Architecture</option><option value="mineral">Mineral Gallery</option><option value="graphite">Graphite Signature · Executive</option><option value="sand">Persian Sand Editorial</option><option value="terracotta">Terracotta Atelier</option><option value="minimal">Ivory Architecture</option><option value="olive">Olive Heritage</option></select></div>
+   <div class="field"><label data-i18n="catalogLayout">چیدمان صفحات</label><select id="catalogLayout" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="editorial" selected>کتابچه نمایشگاهی ـ فهرست و فصل‌بندی مجموعه‌ها</option><option value="premium" data-i18n="layoutPremium">یک سنگ در هر صفحه ـ لوکس</option><option value="collection" data-i18n="layoutCollection">دو سنگ در هر صفحه ـ مجموعه‌ای</option><option value="compact">چهار سنگ در هر صفحه ـ گالری فشرده</option><option value="lookbook">Lookbook ـ عکس‌محور</option><option value="specsheet">برگه مشخصات فنی</option><option value="pricelist">فهرست قیمت و محصولات</option><option value="gallery">گالری تصویری مجموعه</option></select></div>
+   <div class="field"><label>سبک طراحی جلد</label><select id="catalogCoverStyle" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="classic">جلد کلاسیک و شرکتی</option><option value="modern">جلد مدرن و معماری</option><option value="minimal">جلد مینیمال</option></select></div>
+   <div class="field"><label>عکس روی جلد</label><select id="catalogCoverProduct" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="none">بدون عکس محصول (جلوگیری از تکرار سنگ اول)</option></select></div>
+   <div class="field wide"><label>شخصی‌سازی رنگ‌های کاتالوگ</label><div class="catalog-color-controls">
+    <label>رنگ زمینه <input type="color" id="catalogColorBg" value="#fffaf1" oninput="saveCatalogStyle()"></label>
+    <label>رنگ اصلی / تأکیدی <input type="color" id="catalogColorAccent" value="#b58a54" oninput="saveCatalogStyle()"></label>
+    <label>رنگ نوشته <input type="color" id="catalogColorText" value="#45352a" oninput="saveCatalogStyle()"></label>
+    <label>رنگ کادرها <input type="color" id="catalogColorCard" value="#f7efe3" oninput="saveCatalogStyle()"></label>
+   </div><button type="button" class="btn small ghost" onclick="resetCatalogStyle()">بازگشت به رنگ‌های پیش‌فرض</button></div>
+   <div class="field"><label><input id="catalogShowPrice" type="checkbox" style="width:auto;accent-color:#c77d38" onchange="buildCatalog()"> <span data-i18n="showPrices">نمایش قیمت در کاتالوگ</span></label></div><div class="field"><label><input id="catalogShowSpecs" type="checkbox" checked style="width:auto" onchange="buildCatalog()"> نمایش مشخصات فنی</label></div><div class="field"><label><input id="catalogShowDescription" type="checkbox" checked style="width:auto" onchange="buildCatalog()"> نمایش توضیحات</label></div><div class="field"><label><input id="catalogShowGallery" type="checkbox" checked style="width:auto" onchange="buildCatalog()"> نمایش گالری تصاویر</label></div><div class="field"><label>مرتب‌سازی محصولات</label><select id="catalogSort" class="lang" style="max-width:none" onchange="buildCatalog()"><option value="default">ترتیب ثبت‌شده</option><option value="name">نام محصول</option><option value="type">نوع سنگ</option><option value="code">کد محصول</option></select></div>
+   <div class="field wide"><label data-i18n="catalogIntro">معرفی مجموعه</label><textarea id="catalogIntro">Iranian natural stone supplier — Travertine, Marble, Granite, Crystal and Limestone.</textarea></div>
+  </div>
+  <div class="field"><label data-i18n="chooseCatalogItems">انتخاب سنگ‌های داخل کاتالوگ</label><div id="catalogSelection" class="catalog-selection"></div></div>
+  <div class="toolbar"><button class="btn primary" onclick="buildCatalog()" data-i18n="refreshPreview">به‌روزرسانی پیش‌نمایش</button><button class="btn secondary" onclick="window.print()" data-i18n="printPdf">چاپ / ذخیره PDF</button><button class="btn ghost" onclick="downloadCatalogHTML()" data-i18n="downloadHtml">دریافت HTML کاتالوگ</button></div>
+  <div class="notice" data-i18n="catalogTip">در پنجره چاپ مرورگر، گزینه Save as PDF را انتخاب کن. عکس‌ها و مشخصات محصولات در خروجی قرار می‌گیرند.</div>
+ </div>
+ <div id="catalogLayoutStatus" class="catalog-layout-status" aria-live="polite">چیدمان فعال: کتابچه نمایشگاهی</div>
+ <div id="catalogPreview" class="preview-sheet"></div>
+</section>
+
+<section id="view-ai" class="view">
+ <div class="section-head"><div><h2 data-i18n="aiAssistant">دستیار هوشمند صادرات</h2><p data-i18n="aiStudioHint">برای نوشتن متن حرفه‌ای، ترجمه و آماده‌سازی پیشنهاد فروش</p></div></div>
+ <div class="panel">
+  <div class="field"><label data-i18n="selectProduct">انتخاب محصول</label><select id="aiProduct" class="lang" style="max-width:none"></select></div>
+  <div class="field"><label data-i18n="aiTask">نوع درخواست</label><select id="aiTask" class="lang" style="max-width:none">
+    <option value="description" data-i18n="taskDescription">معرفی حرفه‌ای محصول</option><option value="translation" data-i18n="taskTranslation">ترجمه مشخصات محصول</option><option value="buyer_email" data-i18n="taskEmail">ایمیل معرفی به خریدار خارجی</option><option value="seo" data-i18n="taskSeo">عنوان و توضیحات SEO</option><option value="technical" data-i18n="taskTechnical">برگه مشخصات فنی</option><option value="sales_plan" data-i18n="taskSales">پیشنهاد بازار هدف و فروش</option><option value="visual_analysis" data-i18n="taskVisual">تحلیل بصری عکس سنگ</option><option value="listing_from_photo" data-i18n="taskListingPhoto">ساخت معرفی محصول از روی عکس</option><option value="photo_feedback" data-i18n="taskPhotoFeedback">ارزیابی عکاسی و پیشنهاد اصلاح</option><option value="stone_photo_comparison" data-i18n="taskComparePhotos">مقایسه ظاهری چند عکس</option><option value="catalog_strategy" data-i18n="taskCatalogPlan">طراحی ساختار و سبک کاتالوگ</option></select></div>
+  <div class="field"><label data-i18n="outputLanguage">زبان خروجی</label><select id="aiLanguage" class="lang" style="max-width:none"><option value="English">English</option><option value="Persian">فارسی</option><option value="Arabic">العربية</option><option value="Turkish">Türkçe</option><option value="Russian">Русский</option><option value="Chinese">中文</option><option value="German">Deutsch</option><option value="French">Français</option></select></div>
+  <div class="field wide"><label data-i18n="visionImages">عکس‌های ورودی برای تحلیل هوشمند (حداکثر ۳ عکس)</label><input id="aiImageFiles" type="file" accept="image/*" capture="environment" multiple onchange="handleAIImageFiles(event)"><div id="aiImagePreview" class="ai-image-preview"></div><div class="notice" data-i18n="visionHint">در صورت انتخاب نکردن عکس، برنامه از عکس‌های ثبت‌شده همین محصول استفاده می‌کند.</div></div>
+  <div class="field"><label data-i18n="extraBrief">توضیحات تکمیلی (اختیاری)</label><textarea id="aiBrief" data-i18n-placeholder="extraBriefPlace" placeholder="مثلاً بازار هدف امارات، فروش عمده، لحن لوکس و رسمی..."></textarea></div>
+  <button class="btn primary" onclick="runAI('assistant')" data-i18n="generateWithAI">✦ تولید محتوا با هوش مصنوعی</button>
+  <div id="aiResult" class="resultbox" style="margin-top:13px" data-i18n="aiResultPlaceholder">نتیجه درخواست هوش مصنوعی اینجا نمایش داده می‌شود.</div>
+  <div class="toolbar" style="margin-top:10px"><button class="btn small secondary" onclick="copyResult('aiResult')" data-i18n="copyText">کپی متن</button><button class="btn small ghost" onclick="downloadText('aiResult','AI-Stone-Content.txt')" data-i18n="downloadText">دریافت فایل متنی</button></div>
+ </div>
+ <div class="notice" data-i18n="aiDisclaimer">هوش مصنوعی نباید درباره معدن، گواهی، استاندارد، ظرفیت تولید یا خواص فنی تأییدنشده ادعا بسازد. اطلاعات فنی را با اسناد واقعی کنترل کن.</div>
+</section>
+
+<section id="view-marketing" class="view">
+ <div class="section-head"><div><h2 data-i18n="marketingStudio">استودیو بازاریابی و صادرات</h2><p data-i18n="marketingHint2">برای کانال‌های مختلف، متن آماده تولید کن.</p></div></div>
+ <div class="panel">
+  <div class="formgrid">
+   <div class="field"><label data-i18n="channel">قالب محتوا</label><select id="marketingChannel" class="lang" style="max-width:none"><option value="Instagram post">Instagram post</option><option value="WhatsApp offer">WhatsApp offer</option><option value="Website product page">Website product page</option><option value="Export introduction email">Export introduction email</option><option value="LinkedIn post">LinkedIn post</option><option value="Product brochure">Product brochure</option><option value="Trade fair flyer">Trade fair flyer</option></select></div>
+   <div class="field"><label data-i18n="targetMarket">بازار هدف</label><select id="marketingMarket" class="lang" style="max-width:none"><option>UAE</option><option>Qatar</option><option>Oman</option><option>Iraq</option><option>Saudi Arabia</option><option>Europe</option><option>China</option><option>Global</option></select></div>
+   <div class="field"><label data-i18n="productToPromote">محصول</label><select id="marketingProduct" class="lang" style="max-width:none"></select></div>
+   <div class="field"><label data-i18n="tone">لحن</label><select id="marketingTone" class="lang" style="max-width:none"><option value="Premium and professional">Premium / Professional</option><option value="Friendly and direct">Friendly / Direct</option><option value="Technical and factual">Technical / Factual</option></select></div>
+   <div class="field wide"><label data-i18n="marketingNotes">نکات موردنظر</label><textarea id="marketingNotes" data-i18n-placeholder="marketingNotesPlace" placeholder="مثلاً فروش عمده، بسته‌بندی صادراتی، درخواست نمونه..."></textarea></div>
+  </div>
+  <button class="btn primary" onclick="runAI('marketing')" data-i18n="createCampaign">ساخت محتوای بازاریابی با AI</button>
+  <div id="marketingResult" class="resultbox" style="margin-top:13px"></div>
+  <div class="toolbar" style="margin-top:10px"><button class="btn small secondary" onclick="copyResult('marketingResult')" data-i18n="copyText">کپی متن</button><button class="btn small ghost" onclick="downloadText('marketingResult','Stone-Marketing.txt')" data-i18n="downloadText">دریافت فایل متنی</button></div>
+ </div>
+</section>
+
+<section id="view-customers" class="view">
+ <div class="section-head"><div><h2 data-i18n="customerCRM">مدیریت مشتریان و سرنخ فروش</h2><p data-i18n="customerCRMHint">مخاطبان، فرصت‌های فروش و پیگیری‌ها</p></div><button class="btn primary small" onclick="resetCustomerForm()" data-i18n="newCustomer">＋ مشتری جدید</button></div>
+ <div class="panel"><form id="customerForm" onsubmit="saveCustomer(event)"><input type="hidden" id="customerId"><div class="formgrid">
+ <div class="field"><label data-i18n="customerName">نام مخاطب</label><input id="cName" required></div><div class="field"><label data-i18n="company">شرکت</label><input id="cCompany"></div>
+ <div class="field"><label data-i18n="country">کشور</label><input id="cCountry" placeholder="UAE"></div><div class="field"><label data-i18n="email">ایمیل</label><input id="cEmail" type="email"></div>
+ <div class="field"><label data-i18n="whatsapp">تلفن / واتساپ</label><input id="cPhone"></div><div class="field"><label data-i18n="interest">سنگ مورد علاقه</label><input id="cInterest" placeholder="Travertine / Marble"></div>
+ <div class="field"><label data-i18n="leadStage">مرحله فروش</label><select id="cStage" class="lang" style="max-width:none"><option value="new">New lead</option><option value="contacted">Contacted</option><option value="quoted">Quotation sent</option><option value="negotiation">Negotiation</option><option value="won">Won</option><option value="paused">On hold</option></select></div><div class="field"><label data-i18n="followUp">تاریخ پیگیری</label><input id="cFollowUp" type="date"></div>
+ <div class="field wide"><label data-i18n="notes">یادداشت</label><textarea id="cNotes"></textarea></div></div><div class="toolbar"><button class="btn primary" type="submit" data-i18n="saveCustomer">ذخیره مشتری</button><button type="button" class="btn secondary" onclick="resetCustomerForm()" data-i18n="clearForm">پاک کردن فرم</button><button type="button" class="btn ghost" onclick="exportCustomers()" data-i18n="exportCustomers">خروجی CSV</button></div></form></div>
+ <div class="panel"><div class="toolbar"><input class="search" id="customerSearch" placeholder="Search contacts..." oninput="renderCustomers()"><select class="lang" id="customerStageFilter" onchange="renderCustomers()"><option value="">All stages</option><option value="new">New lead</option><option value="contacted">Contacted</option><option value="quoted">Quotation sent</option><option value="negotiation">Negotiation</option><option value="won">Won</option><option value="paused">On hold</option></select></div><div id="customersList" style="margin-top:13px"></div></div>
+</section>
+
+<section id="view-quote" class="view">
+ <div class="section-head"><div><h2 data-i18n="quoteTitle">پیش‌فاکتور و پیشنهاد فروش</h2><p data-i18n="quoteHint2">قیمت و شرایط را فقط بر اساس اطلاعات واقعی وارد کن.</p></div></div>
+ <div class="panel print-panel">
+  <div class="formgrid">
+   <div class="field"><label data-i18n="buyerName">نام خریدار / شرکت</label><input id="buyerName" placeholder="Company / Buyer"></div>
+   <div class="field"><label data-i18n="buyerEmail">ایمیل خریدار</label><input id="buyerEmail" type="email" placeholder="buyer@example.com"></div>
+   <div class="field"><label data-i18n="quoteProduct">محصول</label><select id="quoteProduct" class="lang" style="max-width:none" onchange="updateQuotePrice()"></select></div>
+   <div class="field"><label data-i18n="quantity">مقدار (m²)</label><input id="quoteQty" type="number" min="0" step="0.01" value="100" oninput="calculateQuote()"></div>
+   <div class="field"><label data-i18n="unitPrice">قیمت واحد</label><input id="quotePrice" type="number" min="0" step="0.01" placeholder="0" oninput="calculateQuote()"></div>
+   <div class="field"><label data-i18n="currency">واحد پول</label><select id="quoteCurrency" class="lang" style="max-width:none"><option>USD</option><option>EUR</option><option>AED</option><option>IRR</option><option>QAR</option></select></div>
+   <div class="field"><label data-i18n="shipping">حمل / هزینه اضافی</label><input id="quoteShipping" type="number" min="0" value="0" oninput="calculateQuote()"></div>
+   <div class="field"><label data-i18n="validity">اعتبار پیشنهاد (روز)</label><input id="quoteValidity" type="number" min="1" value="14"></div>
+   <div class="field wide"><label data-i18n="terms">شرایط و توضیحات</label><textarea id="quoteTerms">Final quantity, packing, delivery schedule and payment terms to be confirmed in the sales contract.</textarea></div>
+  </div>
+  <div class="notice"><span data-i18n="total">مبلغ کل</span>: <span id="quoteTotal" class="quote-total">0.00 USD</span></div>
+  <div class="toolbar no-print"><button class="btn primary" onclick="printQuote()" data-i18n="printQuote">چاپ / ذخیره پیش‌فاکتور</button><button class="btn secondary" onclick="runAI('quote')" data-i18n="writeOffer">نوشتن متن همراه پیشنهاد با AI</button></div>
+  <div id="quoteAI" class="resultbox" style="margin-top:12px"></div>
+ </div>
+</section>
+
+<footer class="footer">NEW SUN STONE · NATURAL STONE COLLECTION · <span data-i18n="localStorage">ذخیره محلی در مرورگر</span></footer>
+</div>
+
+<nav class="bottomnav no-print"><div class="navinner">
+ <button class="navbtn active" data-view="home" onclick="go('home')"><span>⌂</span><b data-i18n="navHome">خانه</b></button>
+ <button class="navbtn" data-view="products" onclick="go('products')"><span>▦</span><b data-i18n="navProducts">سنگ‌ها</b></button>
+ <button class="navbtn" data-view="catalog" onclick="go('catalog')"><span>▤</span><b data-i18n="navCatalog">کاتالوگ</b></button>
+ <button class="navbtn" data-view="ai" onclick="go('ai')"><span>✦</span><b data-i18n="navAI">هوش مصنوعی</b></button>
+ <button class="navbtn" data-view="quote" onclick="go('quote')"><span>▧</span><b data-i18n="navQuote">پیش‌فاکتور</b></button>
+ <button class="navbtn" data-view="customers" onclick="go('customers')"><span>♙</span><b data-i18n="navCustomers">مشتریان</b></button>
+</div></nav>
+
+<div id="productModal" class="modalwrap" onclick="if(event.target===this)closeProductForm()">
+ <div class="modal">
+  <div class="modalhead"><h3 id="productModalTitle">افزودن سنگ جدید</h3><button class="close" onclick="closeProductForm()">×</button></div>
+  <form id="productForm" onsubmit="saveProduct(event)">
+   <input type="hidden" id="editId">
+   <div class="formgrid">
+    <div class="field"><label data-i18n="stoneName">نام سنگ</label><input id="pName" required placeholder="مثلاً Abbas Abad Travertine"></div>
+    <div class="field"><label data-i18n="productCode">کد محصول</label><input id="pCode" placeholder="NS-TR-001"></div>
+    <div class="field"><label data-i18n="stoneType">نوع سنگ</label><select id="pType"><option>Travertine</option><option>Marble</option><option>Granite</option><option>Crystal</option><option>Limestone</option><option>Onyx</option><option>Other</option></select></div>
+    <div class="field"><label data-i18n="origin">معدن / مبدأ</label><input id="pOrigin" placeholder="Abbas Abad, Iran"></div>
+    <div class="field"><label data-i18n="finish">فرآوری / سطح</label><select id="pFinish"><option>Polished</option><option>Honed</option><option>Leather</option><option>Brushed</option><option>Sandblasted</option><option>Flamed</option><option>Unfilled</option><option>Filled</option><option>Other</option></select></div>
+    <div class="field"><label data-i18n="color">رنگ</label><input id="pColor" placeholder="White / Beige / Grey"></div>
+    <div class="field"><label data-i18n="thickness">ضخامت (cm)</label><input id="pThickness" placeholder="2"></div>
+    <div class="field"><label data-i18n="size">ابعاد / سایز</label><input id="pSize" placeholder="Slab / 60×120 cm"></div>
+    <div class="field"><label data-i18n="monthlyCapacity">ظرفیت ماهانه (m²)</label><input id="pCapacity" type="number" min="0" placeholder="Optional"></div>
+    <div class="field"><label data-i18n="price">قیمت واحد (اختیاری)</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="USD / m²"></div>
+    <div class="field"><label data-i18n="stockQuantity">موجودی انبار (m²)</label><input id="pStockQty" type="number" min="0" step="0.01" placeholder="0"></div><div class="field"><label data-i18n="minimumStock">حداقل موجودی هشدار (m²)</label><input id="pMinStock" type="number" min="0" step="0.01" placeholder="0"></div>
+    <div class="field wide"><label data-i18n="description">توضیحات محصول</label><textarea id="pDescription" placeholder="Vein pattern, applications, available finishes..."></textarea></div>
+    <div class="field wide"><label data-i18n="photo">عکس اصلی سنگ</label><input id="pPhoto" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)"><div class="preview-upload" id="photoPreview" data-i18n="photoPreview">پیش‌نمایش عکس</div></div>
+    <div class="field wide"><label data-i18n="galleryPhotos">گالری عکس‌های بیشتر (حداکثر ۵ عکس)</label><input id="pGallery" type="file" accept="image/*" multiple onchange="previewGallery(event)"><div id="galleryPreview" class="gallery-preview"></div></div>
+   </div>
+   <div class="toolbar"><button class="btn primary" type="submit" data-i18n="saveProduct">ذخیره محصول</button><button class="btn secondary" type="button" onclick="closeProductForm()" data-i18n="cancel">انصراف</button></div>
+  </form>
+ </div>
+</div>
+
+<div id="messageModal" class="modalwrap" onclick="if(event.target===this)closeMessage()">
+ <div class="modal"><div class="modalhead"><h3 id="messageTitle">پیام</h3><button class="close" onclick="closeMessage()">×</button></div><div id="messageBody" class="resultbox"></div><div class="toolbar" style="margin-top:12px"><button class="btn primary" onclick="closeMessage()" data-i18n="close">بستن</button></div></div>
+</div>
+
+<script>
+const DEFAULT_CONTACT={brand:"NEW SUN STONE",tagline:"Iranian Natural Stone Supplier",contactPerson:"",phone:"+989134445841",whatsapp:"+989134445841",email:"mahdimokhtari39161@gmail.com",website:"",address:"",country:"Iran",logo:""};
+let CONTACT=(()=>{try{return Object.assign({},DEFAULT_CONTACT,JSON.parse(localStorage.getItem("nss_contact")||"{}"))}catch(e){return Object.assign({},DEFAULT_CONTACT)}})();
+const STRINGS={
+ fa:{subtitle:"AI CATALOG & EXPORT STUDIO",eyebrow:"سنگ طبیعی · تجارت جهانی",heroTitle:"استودیوی هوشمند کاتالوگ و صادرات سنگ",heroText:"عکس و مشخصات سنگ‌هایت را وارد کن؛ کاتالوگ حرفه‌ای، متن فروش چندزبانه، پیش‌فاکتور و محتوای بازاریابی بساز.",addStone:"＋ افزودن سنگ جدید",makeCatalog:"ساخت کاتالوگ",aiStudio:"✦ دستیار هوشمند",stoneCount:"تعداد محصولات",photoCount:"عکس ثبت‌شده",stoneTypes:"نوع سنگ",languages:"زبان قابل پشتیبانی",workspace:"میز کار صادرات",workspaceHint:"ابزارهای اصلی کسب‌وکار سنگ",productManager:"مدیریت سنگ‌ها",productManagerHint:"عکس، کد، ابعاد، رنگ و نوع فرآوری",catalogBuilder:"کاتالوگ حرفه‌ای",catalogHint:"چیدمان محصولات و چاپ یا PDF",aiAssistant:"دستیار هوش مصنوعی",aiHint:"معرفی محصول، ترجمه و ایده فروش",marketing:"استودیو بازاریابی",marketingHint:"متن وب‌سایت، شبکه اجتماعی و ایمیل",quote:"پیش‌فاکتور و پیشنهاد فروش",quoteHint:"مقدار، قیمت، جمع و چاپ",backup:"پشتیبان‌گیری",backupHint:"ذخیره اطلاعات محصولات در فایل JSON",quickStart:"شروع سریع",quickStartHint:"برای داشتن کاتالوگ، ابتدا محصولات واقعی خودت را ثبت کن.",privacyNote:"اطلاعات و عکس‌های محصولات در همین مرورگر ذخیره می‌شوند. برای نگهداری دائمی، هر چند وقت یک‌بار نسخه پشتیبان بگیر.",addFirst:"ثبت اولین محصول",restoreBackup:"بازیابی پشتیبان",recentStones:"سنگ‌های ثبت‌شده",viewAll:"مشاهده همه",productLibrary:"کتابخانه محصولات سنگ",productLibraryHint:"اطلاعات را با مشخصات واقعی معدن یا کارخانه تکمیل کن.",searchStones:"جست‌وجوی نام یا کد سنگ...",allTypes:"همه انواع",catalogBuildHint:"محصولات انتخاب‌شده را به بروشور قابل چاپ تبدیل کن.",catalogTitle:"عنوان کاتالوگ",catalogLanguage:"زبان کاتالوگ",catalogIntro:"معرفی مجموعه",refreshPreview:"به‌روزرسانی پیش‌نمایش",printPdf:"چاپ / ذخیره PDF",downloadHtml:"دریافت HTML کاتالوگ",catalogTip:"در پنجره چاپ مرورگر، گزینه Save as PDF را انتخاب کن. عکس‌ها و مشخصات محصولات در خروجی قرار می‌گیرند.",aiStudioHint:"برای نوشتن متن حرفه‌ای، ترجمه و آماده‌سازی پیشنهاد فروش",selectProduct:"انتخاب محصول",aiTask:"نوع درخواست",taskDescription:"معرفی حرفه‌ای محصول",taskTranslation:"ترجمه مشخصات محصول",taskEmail:"ایمیل معرفی به خریدار خارجی",taskSeo:"عنوان و توضیحات SEO",taskTechnical:"برگه مشخصات فنی",taskSales:"پیشنهاد بازار هدف و فروش",outputLanguage:"زبان خروجی",extraBrief:"توضیحات تکمیلی (اختیاری)",extraBriefPlace:"مثلاً بازار هدف امارات، فروش عمده، لحن لوکس و رسمی...",generateWithAI:"✦ تولید محتوا با هوش مصنوعی",aiResultPlaceholder:"نتیجه درخواست هوش مصنوعی اینجا نمایش داده می‌شود.",copyText:"کپی متن",downloadText:"دریافت فایل متنی",aiDisclaimer:"هوش مصنوعی نباید درباره معدن، گواهی، استاندارد، ظرفیت تولید یا خواص فنی تأییدنشده ادعا بسازد. اطلاعات فنی را با اسناد واقعی کنترل کن.",marketingStudio:"استودیو بازاریابی و صادرات",marketingHint2:"برای کانال‌های مختلف، متن آماده تولید کن.",channel:"قالب محتوا",targetMarket:"بازار هدف",productToPromote:"محصول",tone:"لحن",marketingNotes:"نکات موردنظر",marketingNotesPlace:"مثلاً فروش عمده، بسته‌بندی صادراتی، درخواست نمونه...",createCampaign:"ساخت محتوای بازاریابی با AI",quoteTitle:"پیش‌فاکتور و پیشنهاد فروش",quoteHint2:"قیمت و شرایط را فقط بر اساس اطلاعات واقعی وارد کن.",buyerName:"نام خریدار / شرکت",buyerEmail:"ایمیل خریدار",quoteProduct:"محصول",quantity:"مقدار (m²)",unitPrice:"قیمت واحد",currency:"واحد پول",shipping:"حمل / هزینه اضافی",validity:"اعتبار پیشنهاد (روز)",terms:"شرایط و توضیحات",total:"مبلغ کل",printQuote:"چاپ / ذخیره پیش‌فاکتور",writeOffer:"نوشتن متن همراه پیشنهاد با AI",localStorage:"ذخیره محلی در مرورگر",navHome:"خانه",navProducts:"سنگ‌ها",navCatalog:"کاتالوگ",navAI:"هوش مصنوعی",navQuote:"پیش‌فاکتور",stoneName:"نام سنگ",productCode:"کد محصول",stoneType:"نوع سنگ",origin:"معدن / مبدأ",finish:"فرآوری / سطح",color:"رنگ",thickness:"ضخامت (cm)",size:"ابعاد / سایز",monthlyCapacity:"ظرفیت ماهانه (m²)",price:"قیمت واحد (اختیاری)",description:"توضیحات محصول",photo:"عکس اصلی سنگ",photoPreview:"پیش‌نمایش عکس",saveProduct:"ذخیره محصول",cancel:"انصراف",close:"بستن",noProducts:"هنوز محصولی ثبت نشده است. اولین سنگ را اضافه کن.",edit:"ویرایش",delete:"حذف",aiWrite:"تولید معرفی",noPhoto:"بدون عکس",confirmDelete:"این محصول حذف شود؟",saved:"محصول ذخیره شد.",deleted:"محصول حذف شد.",aiError:"اتصال هوش مصنوعی برقرار نشد. سرور AI باید راه‌اندازی و کلید API در آن تنظیم شود.",aiWorking:"در حال دریافت پاسخ از هوش مصنوعی...",missingProduct:"ابتدا یک محصول انتخاب یا ثبت کن.",choosePhoto:"انتخاب عکس",quoteReady:"پیش‌فاکتور",catalogEmpty:"هنوز محصولی برای نمایش وجود ندارد.",code:"کد",originLabel:"مبدأ",finishLabel:"سطح",thicknessLabel:"ضخامت",capacityLabel:"ظرفیت ماهانه",footerContact:"درخواست قیمت و نمونه",aiNeedServer:"برای فعال شدن هوش مصنوعی، سرور اختصاصی این اپ باید روی Render مستقر و متغیر GROQ_API_KEY در آن تنظیم شود."},
+ en:{subtitle:"AI CATALOG & EXPORT STUDIO",eyebrow:"NATURAL STONE · GLOBAL TRADE",heroTitle:"AI Stone Catalog & Export Studio",heroText:"Add your stone photos and specifications. Create premium catalogs, multilingual sales copy, quotations and marketing content.",addStone:"＋ Add Stone",makeCatalog:"Build Catalog",aiStudio:"✦ AI Assistant",stoneCount:"Products",photoCount:"Photos",stoneTypes:"Stone types",languages:"Available languages",workspace:"Export Workspace",workspaceHint:"Core tools for your stone business",productManager:"Stone Manager",productManagerHint:"Photos, codes, sizes, colors and finishes",catalogBuilder:"Premium Catalog",catalogHint:"Arrange products and print or save PDF",aiAssistant:"AI Assistant",aiHint:"Product copy, translation and sales ideas",marketing:"Marketing Studio",marketingHint:"Website, social media and email content",quote:"Quotation & Offer",quoteHint:"Quantity, pricing, totals and print",backup:"Backup",backupHint:"Save product data as a JSON file",quickStart:"Quick Start",quickStartHint:"Add your real products before building a catalog.",privacyNote:"Product information and photos are stored in this browser. Export a backup regularly to keep a safe copy.",addFirst:"Add First Product",restoreBackup:"Restore Backup",recentStones:"Recent Products",viewAll:"View All",productLibrary:"Stone Product Library",productLibraryHint:"Use verified quarry or factory specifications.",searchStones:"Search stone name or code...",allTypes:"All types",catalogBuildHint:"Turn your selected products into a printable brochure.",catalogTitle:"Catalog title",catalogLanguage:"Catalog language",catalogIntro:"Collection introduction",refreshPreview:"Refresh Preview",printPdf:"Print / Save PDF",downloadHtml:"Download Catalog HTML",catalogTip:"Choose Save as PDF in the browser print dialog. Product photos and details will be included.",aiStudioHint:"Create professional copy, translations and sales proposals.",selectProduct:"Select product",aiTask:"Request type",taskDescription:"Premium product description",taskTranslation:"Translate product details",taskEmail:"Introduction email to an international buyer",taskSeo:"SEO title and description",taskTechnical:"Technical data sheet",taskSales:"Target market and sales suggestions",outputLanguage:"Output language",extraBrief:"Additional instructions (optional)",extraBriefPlace:"E.g. UAE market, wholesale buyers, premium and formal tone...",generateWithAI:"✦ Generate with AI",aiResultPlaceholder:"AI results will appear here.",copyText:"Copy text",downloadText:"Download text",aiDisclaimer:"AI must not invent quarry, certification, standards, production capacity or technical properties. Verify technical facts with real documents.",marketingStudio:"Marketing & Export Studio",marketingHint2:"Generate content tailored to different channels.",channel:"Content format",targetMarket:"Target market",productToPromote:"Product",tone:"Tone",marketingNotes:"Additional notes",marketingNotesPlace:"E.g. wholesale, export packing, sample requests...",createCampaign:"Generate marketing content",quoteTitle:"Quotation & Sales Offer",quoteHint2:"Enter only verified prices and terms.",buyerName:"Buyer / company",buyerEmail:"Buyer email",quoteProduct:"Product",quantity:"Quantity (m²)",unitPrice:"Unit price",currency:"Currency",shipping:"Freight / extra cost",validity:"Offer validity (days)",terms:"Terms and notes",total:"Total",printQuote:"Print / Save Quotation",writeOffer:"Draft covering email with AI",localStorage:"Stored locally in browser",navHome:"Home",navProducts:"Stones",navCatalog:"Catalog",navAI:"AI Studio",navQuote:"Quote",stoneName:"Stone name",productCode:"Product code",stoneType:"Stone type",origin:"Quarry / origin",finish:"Finish",color:"Color",thickness:"Thickness (cm)",size:"Sizes",monthlyCapacity:"Monthly capacity (m²)",price:"Unit price (optional)",description:"Product description",photo:"Main stone photo",photoPreview:"Photo preview",saveProduct:"Save product",cancel:"Cancel",close:"Close",noProducts:"No products yet. Add your first stone.",edit:"Edit",delete:"Delete",aiWrite:"AI Description",noPhoto:"No photo",confirmDelete:"Delete this product?",saved:"Product saved.",deleted:"Product deleted.",aiError:"AI connection unavailable. The app AI server must be deployed and its API key configured.",aiWorking:"Waiting for AI response...",missingProduct:"Select or add a product first.",choosePhoto:"Choose photo",quoteReady:"Quotation",catalogEmpty:"No products to display yet.",code:"Code",originLabel:"Origin",finishLabel:"Finish",thicknessLabel:"Thickness",capacityLabel:"Monthly capacity",footerContact:"Price and sample enquiries",aiNeedServer:"To enable AI, deploy this app's dedicated server on Render and configure GROQ_API_KEY."},
+ ar:{subtitle:"استوديو الكتالوج والتصدير بالذكاء الاصطناعي",eyebrow:"حجر طبيعي · تجارة عالمية",heroTitle:"استوديو كتالوج وتصدير الحجر الذكي",heroText:"أضف صور الحجر ومواصفاته وأنشئ كتالوجات احترافية ونصوص بيع متعددة اللغات وعروض أسعار ومحتوى تسويقي.",addStone:"＋ إضافة حجر",makeCatalog:"إنشاء كتالوج",aiStudio:"✦ مساعد ذكي",stoneCount:"المنتجات",photoCount:"الصور",stoneTypes:"أنواع الحجر",languages:"اللغات",workspace:"مساحة التصدير",workspaceHint:"أدوات أعمال الحجر",productManager:"إدارة الأحجار",productManagerHint:"الصور والرموز والأبعاد والألوان",catalogBuilder:"كتالوج احترافي",catalogHint:"ترتيب المنتجات والطباعة أو PDF",aiAssistant:"مساعد الذكاء الاصطناعي",aiHint:"وصف المنتج والترجمة وأفكار البيع",marketing:"استوديو التسويق",marketingHint:"محتوى الموقع والشبكات والبريد",quote:"عرض سعر",quoteHint:"الكمية والأسعار والطباعة",backup:"نسخ احتياطي",backupHint:"حفظ المنتجات في ملف JSON",quickStart:"البدء السريع",quickStartHint:"أضف منتجاتك الحقيقية أولاً.",privacyNote:"يتم حفظ البيانات والصور في هذا المتصفح. أنشئ نسخة احتياطية بانتظام.",addFirst:"إضافة أول منتج",restoreBackup:"استعادة نسخة",recentStones:"المنتجات الأخيرة",viewAll:"عرض الكل",productLibrary:"مكتبة المنتجات",productLibraryHint:"أدخل مواصفات موثقة من المحجر أو المصنع.",searchStones:"ابحث عن الحجر أو الرمز...",allTypes:"كل الأنواع",catalogBuildHint:"حوّل المنتجات إلى كتيب قابل للطباعة.",catalogTitle:"عنوان الكتالوج",catalogLanguage:"لغة الكتالوج",catalogIntro:"مقدمة المجموعة",refreshPreview:"تحديث المعاينة",printPdf:"طباعة / حفظ PDF",downloadHtml:"تنزيل HTML",catalogTip:"اختر حفظ كملف PDF من نافذة الطباعة.",aiStudioHint:"كتابة احترافية وترجمة وعروض مبيعات.",selectProduct:"اختر المنتج",aiTask:"نوع الطلب",taskDescription:"وصف احترافي",taskTranslation:"ترجمة المواصفات",taskEmail:"رسالة لمشترٍ دولي",taskSeo:"SEO",taskTechnical:"ورقة بيانات فنية",taskSales:"اقتراحات السوق والبيع",outputLanguage:"لغة الإخراج",extraBrief:"تعليمات إضافية",extraBriefPlace:"مثلاً سوق الإمارات والبيع بالجملة...",generateWithAI:"إنشاء بالذكاء الاصطناعي",aiResultPlaceholder:"ستظهر النتيجة هنا.",copyText:"نسخ",downloadText:"تنزيل النص",aiDisclaimer:"تحقق من جميع المواصفات الفنية والشهادات من المستندات الأصلية.",marketingStudio:"استوديو التسويق والتصدير",marketingHint2:"محتوى مناسب لقنوات مختلفة.",channel:"نوع المحتوى",targetMarket:"السوق المستهدف",productToPromote:"المنتج",tone:"الأسلوب",marketingNotes:"ملاحظات",marketingNotesPlace:"بيع بالجملة وطلب عينات...",createCampaign:"إنشاء محتوى تسويقي",quoteTitle:"عرض السعر",quoteHint2:"أدخل الأسعار والشروط الصحيحة فقط.",buyerName:"اسم المشتري / الشركة",buyerEmail:"بريد المشتري",quoteProduct:"المنتج",quantity:"الكمية (م²)",unitPrice:"سعر الوحدة",currency:"العملة",shipping:"الشحن / تكلفة إضافية",validity:"الصلاحية بالأيام",terms:"الشروط",total:"الإجمالي",printQuote:"طباعة عرض السعر",writeOffer:"كتابة رسالة العرض بالذكاء الاصطناعي",localStorage:"حفظ محلي",navHome:"الرئيسية",navProducts:"الأحجار",navCatalog:"الكتالوج",navAI:"الذكاء",navQuote:"السعر",stoneName:"اسم الحجر",productCode:"رمز المنتج",stoneType:"نوع الحجر",origin:"المحجر / المنشأ",finish:"التشطيب",color:"اللون",thickness:"السماكة (سم)",size:"الأبعاد",monthlyCapacity:"القدرة الشهرية (م²)",price:"السعر الاختياري",description:"الوصف",photo:"الصورة الرئيسية",photoPreview:"معاينة الصورة",saveProduct:"حفظ المنتج",cancel:"إلغاء",close:"إغلاق",noProducts:"لا توجد منتجات بعد.",edit:"تعديل",delete:"حذف",aiWrite:"وصف بالذكاء",noPhoto:"بدون صورة",confirmDelete:"حذف هذا المنتج؟",saved:"تم حفظ المنتج.",deleted:"تم الحذف.",aiError:"خدمة الذكاء الاصطناعي غير متاحة حالياً.",aiWorking:"جارٍ انتظار الرد...",missingProduct:"اختر منتجاً أولاً.",choosePhoto:"اختر صورة",quoteReady:"عرض سعر",catalogEmpty:"لا توجد منتجات بعد.",code:"الرمز",originLabel:"المنشأ",finishLabel:"التشطيب",thicknessLabel:"السماكة",capacityLabel:"القدرة الشهرية",footerContact:"للسعر والعينات",aiNeedServer:"يجب تشغيل خادم الذكاء الاصطناعي وإضافة مفتاح API."},
+ tr:{subtitle:"YAPAY ZEKÂ KATALOG VE İHRACAT STÜDYOSU",eyebrow:"DOĞAL TAŞ · KÜRESEL TİCARET",heroTitle:"Akıllı Taş Katalog ve İhracat Stüdyosu",heroText:"Taş fotoğraflarınızı ve özelliklerini ekleyin; çok dilli katalog, satış metni ve teklif oluşturun.",addStone:"＋ Taş ekle",makeCatalog:"Katalog oluştur",aiStudio:"✦ AI asistan",stoneCount:"Ürünler",photoCount:"Fotoğraflar",stoneTypes:"Taş türleri",languages:"Diller",workspace:"İhracat çalışma alanı",workspaceHint:"Taş işletmeniz için araçlar",productManager:"Taş yönetimi",productManagerHint:"Fotoğraf, kod, ölçü, renk ve yüzey",catalogBuilder:"Profesyonel katalog",catalogHint:"Ürünleri düzenle ve PDF yazdır",aiAssistant:"Yapay zekâ asistanı",aiHint:"Ürün metni, çeviri ve satış fikirleri",marketing:"Pazarlama stüdyosu",marketingHint:"Web sitesi, sosyal medya ve e-posta",quote:"Fiyat teklifi",quoteHint:"Miktar, fiyat ve çıktı",backup:"Yedekleme",backupHint:"JSON ürün yedeği",quickStart:"Hızlı başlangıç",quickStartHint:"Önce gerçek ürünlerinizi ekleyin.",privacyNote:"Ürünler bu tarayıcıda saklanır. Düzenli yedek alın.",addFirst:"İlk ürünü ekle",restoreBackup:"Yedeği geri yükle",recentStones:"Son ürünler",viewAll:"Tümünü gör",productLibrary:"Taş ürün kütüphanesi",productLibraryHint:"Doğrulanmış ocak veya fabrika bilgilerini girin.",searchStones:"Taş adı veya kodu ara...",allTypes:"Tüm türler",catalogBuildHint:"Ürünleri yazdırılabilir kataloğa dönüştürün.",catalogTitle:"Katalog başlığı",catalogLanguage:"Katalog dili",catalogIntro:"Koleksiyon tanıtımı",refreshPreview:"Önizlemeyi yenile",printPdf:"Yazdır / PDF kaydet",downloadHtml:"HTML indir",catalogTip:"Yazdırma penceresinde PDF olarak kaydet seçin.",aiStudioHint:"Profesyonel metin, çeviri ve satış teklifi.",selectProduct:"Ürün seç",aiTask:"İstek türü",taskDescription:"Profesyonel ürün açıklaması",taskTranslation:"Ürün bilgilerini çevir",taskEmail:"Alıcıya tanıtım e-postası",taskSeo:"SEO başlık ve açıklama",taskTechnical:"Teknik veri sayfası",taskSales:"Pazar ve satış önerileri",outputLanguage:"Çıktı dili",extraBrief:"Ek talimatlar",extraBriefPlace:"Örn. BAE pazarı, toptan satış...",generateWithAI:"✦ AI ile oluştur",aiResultPlaceholder:"AI sonucu burada görünür.",copyText:"Kopyala",downloadText:"Metni indir",aiDisclaimer:"Teknik özellikleri ve sertifikaları gerçek belgelerle doğrulayın.",marketingStudio:"Pazarlama ve ihracat",marketingHint2:"Farklı kanallara uygun içerik.",channel:"İçerik türü",targetMarket:"Hedef pazar",productToPromote:"Ürün",tone:"Ton",marketingNotes:"Notlar",marketingNotesPlace:"Toptan satış, ihracat ambalajı...",createCampaign:"Pazarlama içeriği oluştur",quoteTitle:"Fiyat teklifi",quoteHint2:"Yalnızca doğrulanmış fiyatları girin.",buyerName:"Alıcı / şirket",buyerEmail:"Alıcı e-postası",quoteProduct:"Ürün",quantity:"Miktar (m²)",unitPrice:"Birim fiyat",currency:"Para birimi",shipping:"Nakliye / ek ücret",validity:"Geçerlilik (gün)",terms:"Koşullar",total:"Toplam",printQuote:"Teklifi yazdır / PDF",writeOffer:"AI ile teklif e-postası",localStorage:"Tarayıcıda yerel kayıt",navHome:"Ana sayfa",navProducts:"Taşlar",navCatalog:"Katalog",navAI:"Yapay zekâ",navQuote:"Teklif",stoneName:"Taş adı",productCode:"Ürün kodu",stoneType:"Taş türü",origin:"Ocak / menşei",finish:"Yüzey",color:"Renk",thickness:"Kalınlık (cm)",size:"Ölçü",monthlyCapacity:"Aylık kapasite (m²)",price:"Birim fiyat",description:"Ürün açıklaması",photo:"Ana taş fotoğrafı",photoPreview:"Fotoğraf önizleme",saveProduct:"Ürünü kaydet",cancel:"İptal",close:"Kapat",noProducts:"Henüz ürün yok.",edit:"Düzenle",delete:"Sil",aiWrite:"AI açıklama",noPhoto:"Fotoğraf yok",confirmDelete:"Bu ürün silinsin mi?",saved:"Ürün kaydedildi.",deleted:"Silindi.",aiError:"AI bağlantısı kullanılamıyor.",aiWorking:"AI yanıtı bekleniyor...",missingProduct:"Önce ürün seçin.",choosePhoto:"Fotoğraf seç",quoteReady:"Teklif",catalogEmpty:"Henüz ürün yok.",code:"Kod",originLabel:"Menşei",finishLabel:"Yüzey",thicknessLabel:"Kalınlık",capacityLabel:"Aylık kapasite",footerContact:"Fiyat ve numune",aiNeedServer:"AI sunucusu ve API anahtarı yapılandırılmalıdır."},
+ ru:{subtitle:"ИИ-КАТАЛОГ И ЭКСПОРТ",eyebrow:"НАТУРАЛЬНЫЙ КАМЕНЬ · МИРОВАЯ ТОРГОВЛЯ",heroTitle:"Умная студия каталога и экспорта камня",heroText:"Добавьте фотографии и характеристики камня. Создавайте многоязычные каталоги, предложения и маркетинговые тексты.",addStone:"＋ Добавить камень",makeCatalog:"Создать каталог",aiStudio:"✦ ИИ-помощник",stoneCount:"Товары",photoCount:"Фото",stoneTypes:"Виды камня",languages:"Языки",workspace:"Экспортная студия",workspaceHint:"Инструменты для каменного бизнеса",productManager:"Каталог камней",productManagerHint:"Фото, коды, размеры и обработка",catalogBuilder:"Профессиональный каталог",catalogHint:"Оформление и печать PDF",aiAssistant:"ИИ-помощник",aiHint:"Описание, перевод и идеи продаж",marketing:"Маркетинг",marketingHint:"Сайт, соцсети и электронная почта",quote:"Коммерческое предложение",quoteHint:"Количество, цена и печать",backup:"Резервная копия",backupHint:"Экспорт JSON",quickStart:"Быстрый старт",quickStartHint:"Сначала добавьте реальные товары.",privacyNote:"Данные и фото хранятся в этом браузере. Регулярно создавайте резервную копию.",addFirst:"Добавить первый товар",restoreBackup:"Восстановить копию",recentStones:"Последние товары",viewAll:"Все товары",productLibrary:"Библиотека камня",productLibraryHint:"Указывайте подтвержденные характеристики.",searchStones:"Поиск по названию или коду...",allTypes:"Все виды",catalogBuildHint:"Создайте печатный каталог продукции.",catalogTitle:"Название каталога",catalogLanguage:"Язык каталога",catalogIntro:"О коллекции",refreshPreview:"Обновить просмотр",printPdf:"Печать / PDF",downloadHtml:"Скачать HTML",catalogTip:"В окне печати выберите сохранение в PDF.",aiStudioHint:"Профессиональные тексты, переводы и предложения.",selectProduct:"Выберите товар",aiTask:"Тип запроса",taskDescription:"Описание товара",taskTranslation:"Перевод характеристик",taskEmail:"Письмо зарубежному покупателю",taskSeo:"SEO заголовок и описание",taskTechnical:"Технический лист",taskSales:"Рынок и продажи",outputLanguage:"Язык результата",extraBrief:"Дополнительные инструкции",extraBriefPlace:"Например: рынок ОАЭ, оптовые продажи...",generateWithAI:"✦ Создать с ИИ",aiResultPlaceholder:"Результат появится здесь.",copyText:"Копировать",downloadText:"Скачать текст",aiDisclaimer:"Проверяйте технические данные и сертификаты по документам.",marketingStudio:"Маркетинг и экспорт",marketingHint2:"Контент для разных каналов.",channel:"Формат",targetMarket:"Целевой рынок",productToPromote:"Товар",tone:"Стиль",marketingNotes:"Примечания",marketingNotesPlace:"Опт, экспортная упаковка, образцы...",createCampaign:"Создать маркетинговый текст",quoteTitle:"Коммерческое предложение",quoteHint2:"Вводите только проверенные цены.",buyerName:"Покупатель / компания",buyerEmail:"Эл. почта покупателя",quoteProduct:"Товар",quantity:"Количество (м²)",unitPrice:"Цена за единицу",currency:"Валюта",shipping:"Доставка / доп. расходы",validity:"Срок действия (дней)",terms:"Условия",total:"Итого",printQuote:"Печать предложения",writeOffer:"Письмо с помощью ИИ",localStorage:"Локальное хранение",navHome:"Главная",navProducts:"Камень",navCatalog:"Каталог",navAI:"ИИ",navQuote:"Смета",stoneName:"Название камня",productCode:"Код товара",stoneType:"Тип камня",origin:"Карьер / происхождение",finish:"Обработка",color:"Цвет",thickness:"Толщина (см)",size:"Размер",monthlyCapacity:"Мощность в месяц (м²)",price:"Цена",description:"Описание",photo:"Фото камня",photoPreview:"Просмотр фото",saveProduct:"Сохранить",cancel:"Отмена",close:"Закрыть",noProducts:"Товаров пока нет.",edit:"Изменить",delete:"Удалить",aiWrite:"Описание ИИ",noPhoto:"Нет фото",confirmDelete:"Удалить товар?",saved:"Товар сохранен.",deleted:"Удалено.",aiError:"ИИ-сервис недоступен.",aiWorking:"Ожидание ответа ИИ...",missingProduct:"Сначала выберите товар.",choosePhoto:"Выбрать фото",quoteReady:"Предложение",catalogEmpty:"Нет товаров.",code:"Код",originLabel:"Происхождение",finishLabel:"Обработка",thicknessLabel:"Толщина",capacityLabel:"Мощность",footerContact:"Запрос цены и образцов",aiNeedServer:"Настройте сервер ИИ и API-ключ."},
+ zh:{subtitle:"AI 石材目录与出口工作室",eyebrow:"天然石材 · 全球贸易",heroTitle:"智能石材目录与出口工作室",heroText:"添加石材照片和规格，制作多语言产品目录、销售文案、报价单和营销内容。",addStone:"＋ 添加石材",makeCatalog:"制作目录",aiStudio:"✦ AI 助手",stoneCount:"产品",photoCount:"照片",stoneTypes:"石材类型",languages:"支持语言",workspace:"出口工作区",workspaceHint:"石材业务工具",productManager:"石材管理",productManagerHint:"照片、编号、尺寸、颜色和表面",catalogBuilder:"专业产品目录",catalogHint:"排版并打印或保存 PDF",aiAssistant:"AI 助手",aiHint:"产品文案、翻译和销售建议",marketing:"营销工作室",marketingHint:"网站、社交媒体和邮件内容",quote:"报价单",quoteHint:"数量、价格和打印",backup:"备份",backupHint:"导出 JSON 产品数据",quickStart:"快速开始",quickStartHint:"请先添加真实产品。",privacyNote:"产品数据和照片保存在此浏览器中。请定期备份。",addFirst:"添加第一个产品",restoreBackup:"恢复备份",recentStones:"最近产品",viewAll:"查看全部",productLibrary:"石材产品库",productLibraryHint:"请使用经过核实的矿山或工厂规格。",searchStones:"搜索名称或编号...",allTypes:"所有类型",catalogBuildHint:"将产品制作成可打印目录。",catalogTitle:"目录标题",catalogLanguage:"目录语言",catalogIntro:"系列介绍",refreshPreview:"更新预览",printPdf:"打印 / 保存 PDF",downloadHtml:"下载 HTML",catalogTip:"在打印窗口中选择另存为 PDF。",aiStudioHint:"创建专业文案、翻译和销售提案。",selectProduct:"选择产品",aiTask:"请求类型",taskDescription:"产品介绍",taskTranslation:"翻译产品规格",taskEmail:"发送给国际买家的邮件",taskSeo:"SEO 标题和描述",taskTechnical:"技术数据表",taskSales:"市场和销售建议",outputLanguage:"输出语言",extraBrief:"补充说明",extraBriefPlace:"例如：阿联酋市场、批发客户...",generateWithAI:"✦ 使用 AI 生成",aiResultPlaceholder:"AI 结果将在这里显示。",copyText:"复制",downloadText:"下载文本",aiDisclaimer:"技术规格和认证必须依据真实文件核实。",marketingStudio:"营销与出口工作室",marketingHint2:"为不同渠道生成内容。",channel:"内容格式",targetMarket:"目标市场",productToPromote:"产品",tone:"语气",marketingNotes:"其他说明",marketingNotesPlace:"批发、出口包装、样品请求...",createCampaign:"生成营销内容",quoteTitle:"报价单与销售提案",quoteHint2:"只填写已核实的价格和条件。",buyerName:"买家 / 公司",buyerEmail:"买家邮箱",quoteProduct:"产品",quantity:"数量 (m²)",unitPrice:"单价",currency:"货币",shipping:"运输 / 额外费用",validity:"有效期（天）",terms:"条款和说明",total:"总计",printQuote:"打印 / 保存报价",writeOffer:"AI 起草报价邮件",localStorage:"浏览器本地保存",navHome:"首页",navProducts:"石材",navCatalog:"目录",navAI:"AI",navQuote:"报价",stoneName:"石材名称",productCode:"产品编号",stoneType:"石材类型",origin:"矿山 / 产地",finish:"表面处理",color:"颜色",thickness:"厚度 (cm)",size:"尺寸",monthlyCapacity:"月产能 (m²)",price:"单价（可选）",description:"产品说明",photo:"石材主图",photoPreview:"照片预览",saveProduct:"保存产品",cancel:"取消",close:"关闭",noProducts:"暂无产品。",edit:"编辑",delete:"删除",confirmDelete:"删除此产品？",saved:"产品已保存。",deleted:"已删除。",aiError:"AI 服务当前不可用。",aiWorking:"正在等待 AI 回复...",missingProduct:"请先选择产品。",choosePhoto:"选择照片",quoteReady:"报价单",catalogEmpty:"暂无产品。",code:"编号",originLabel:"产地",finishLabel:"表面",thicknessLabel:"厚度",capacityLabel:"月产能",footerContact:"价格和样品咨询",aiNeedServer:"请部署 AI 服务并配置 API 密钥。"},
+ de:{subtitle:"KI-KATALOG- UND EXPORTSTUDIO",eyebrow:"NATURSTEIN · WELTHANDEL",heroTitle:"KI-Steinkatalog & Exportstudio",heroText:"Fügen Sie Steinbilder und Daten hinzu. Erstellen Sie mehrsprachige Kataloge, Verkaufstexte, Angebote und Marketinginhalte.",addStone:"＋ Stein hinzufügen",makeCatalog:"Katalog erstellen",aiStudio:"✦ KI-Assistent",stoneCount:"Produkte",photoCount:"Fotos",stoneTypes:"Steinarten",languages:"Sprachen",workspace:"Export-Arbeitsbereich",workspaceHint:"Werkzeuge für Ihr Steingeschäft",productManager:"Steinverwaltung",productManagerHint:"Fotos, Codes, Maße, Farben und Oberflächen",catalogBuilder:"Premium-Katalog",catalogHint:"Produkte anordnen und als PDF drucken",aiAssistant:"KI-Assistent",aiHint:"Produkttexte, Übersetzung und Verkaufsideen",marketing:"Marketingstudio",marketingHint:"Website, soziale Medien und E-Mail",quote:"Angebot",quoteHint:"Menge, Preis und Druck",backup:"Sicherung",backupHint:"Produktdaten als JSON speichern",quickStart:"Schnellstart",quickStartHint:"Fügen Sie zuerst Ihre echten Produkte hinzu.",privacyNote:"Produktdaten und Fotos werden in diesem Browser gespeichert. Erstellen Sie regelmäßig Sicherungen.",addFirst:"Erstes Produkt hinzufügen",restoreBackup:"Sicherung wiederherstellen",recentStones:"Neueste Produkte",viewAll:"Alle anzeigen",productLibrary:"Steinproduktbibliothek",productLibraryHint:"Verwenden Sie geprüfte Angaben aus Steinbruch oder Werk.",searchStones:"Name oder Code suchen...",allTypes:"Alle Arten",catalogBuildHint:"Erstellen Sie eine druckbare Produktbroschüre.",catalogTitle:"Katalogtitel",catalogLanguage:"Katalogsprache",catalogIntro:"Sammlungseinführung",refreshPreview:"Vorschau aktualisieren",printPdf:"Drucken / PDF speichern",downloadHtml:"HTML herunterladen",catalogTip:"Wählen Sie im Druckdialog „Als PDF speichern“.",aiStudioHint:"Professionelle Texte, Übersetzungen und Angebote.",selectProduct:"Produkt auswählen",aiTask:"Anfrageart",taskDescription:"Professionelle Produktbeschreibung",taskTranslation:"Produktdaten übersetzen",taskEmail:"Vorstellungs-E-Mail an internationalen Käufer",taskSeo:"SEO-Titel und Beschreibung",taskTechnical:"Technisches Datenblatt",taskSales:"Markt- und Verkaufsvorschläge",outputLanguage:"Ausgabesprache",extraBrief:"Zusätzliche Hinweise",extraBriefPlace:"Z. B. VAE-Markt, Großhandel...",generateWithAI:"✦ Mit KI erstellen",aiResultPlaceholder:"KI-Ergebnisse erscheinen hier.",copyText:"Kopieren",downloadText:"Text herunterladen",aiDisclaimer:"Technische Angaben und Zertifikate anhand echter Dokumente prüfen.",marketingStudio:"Marketing und Export",marketingHint2:"Inhalte für verschiedene Kanäle.",channel:"Inhaltsformat",targetMarket:"Zielmarkt",productToPromote:"Produkt",tone:"Stil",marketingNotes:"Zusätzliche Hinweise",marketingNotesPlace:"Großhandel, Exportverpackung, Muster...",createCampaign:"Marketinginhalt erstellen",quoteTitle:"Angebot und Verkaufsangebot",quoteHint2:"Nur bestätigte Preise und Bedingungen eingeben.",buyerName:"Käufer / Unternehmen",buyerEmail:"E-Mail des Käufers",quoteProduct:"Produkt",quantity:"Menge (m²)",unitPrice:"Stückpreis",currency:"Währung",shipping:"Versand / Zusatzkosten",validity:"Gültigkeit (Tage)",terms:"Bedingungen",total:"Gesamt",printQuote:"Angebot drucken / PDF",writeOffer:"Begleit-E-Mail mit KI",localStorage:"Lokal im Browser gespeichert",navHome:"Start",navProducts:"Steine",navCatalog:"Katalog",navAI:"KI",navQuote:"Angebot",stoneName:"Steinname",productCode:"Produktcode",stoneType:"Steinart",origin:"Steinbruch / Herkunft",finish:"Oberfläche",color:"Farbe",thickness:"Stärke (cm)",size:"Maße",monthlyCapacity:"Monatskapazität (m²)",price:"Stückpreis (optional)",description:"Produktbeschreibung",photo:"Hauptfoto",photoPreview:"Fotovorschau",saveProduct:"Produkt speichern",cancel:"Abbrechen",close:"Schließen",noProducts:"Noch keine Produkte.",edit:"Bearbeiten",delete:"Löschen",confirmDelete:"Produkt löschen?",saved:"Produkt gespeichert.",deleted:"Gelöscht.",aiError:"KI-Verbindung nicht verfügbar.",aiWorking:"Warte auf KI-Antwort...",missingProduct:"Bitte zuerst ein Produkt auswählen.",choosePhoto:"Foto auswählen",quoteReady:"Angebot",catalogEmpty:"Noch keine Produkte.",code:"Code",originLabel:"Herkunft",finishLabel:"Oberfläche",thicknessLabel:"Stärke",capacityLabel:"Monatskapazität",footerContact:"Preis- und Musteranfragen",aiNeedServer:"KI-Server bereitstellen und API-Schlüssel konfigurieren."},
+ fr:{subtitle:"STUDIO IA CATALOGUE ET EXPORT",eyebrow:"PIERRE NATURELLE · COMMERCE MONDIAL",heroTitle:"Studio intelligent de catalogue et d’export de pierre",heroText:"Ajoutez des photos et caractéristiques pour créer des catalogues multilingues, des textes de vente, des devis et du contenu marketing.",addStone:"＋ Ajouter une pierre",makeCatalog:"Créer un catalogue",aiStudio:"✦ Assistant IA",stoneCount:"Produits",photoCount:"Photos",stoneTypes:"Types de pierre",languages:"Langues",workspace:"Espace export",workspaceHint:"Outils pour votre activité de pierre",productManager:"Gestion des pierres",productManagerHint:"Photos, codes, dimensions et finitions",catalogBuilder:"Catalogue professionnel",catalogHint:"Mise en page et PDF",aiAssistant:"Assistant IA",aiHint:"Descriptions, traductions et idées de vente",marketing:"Studio marketing",marketingHint:"Site web, réseaux et e-mail",quote:"Devis commercial",quoteHint:"Quantité, prix et impression",backup:"Sauvegarde",backupHint:"Exporter les données JSON",quickStart:"Démarrage rapide",quickStartHint:"Ajoutez d’abord vos vrais produits.",privacyNote:"Les données et photos sont stockées dans ce navigateur. Faites des sauvegardes régulières.",addFirst:"Ajouter le premier produit",restoreBackup:"Restaurer une sauvegarde",recentStones:"Produits récents",viewAll:"Tout voir",productLibrary:"Bibliothèque de pierres",productLibraryHint:"Utilisez des spécifications vérifiées.",searchStones:"Rechercher nom ou code...",allTypes:"Tous les types",catalogBuildHint:"Transformez les produits en brochure imprimable.",catalogTitle:"Titre du catalogue",catalogLanguage:"Langue du catalogue",catalogIntro:"Présentation de la collection",refreshPreview:"Actualiser l’aperçu",printPdf:"Imprimer / PDF",downloadHtml:"Télécharger HTML",catalogTip:"Choisissez Enregistrer au format PDF dans la fenêtre d’impression.",aiStudioHint:"Textes professionnels, traductions et propositions.",selectProduct:"Choisir un produit",aiTask:"Type de demande",taskDescription:"Description professionnelle",taskTranslation:"Traduction des caractéristiques",taskEmail:"E-mail de présentation à un acheteur",taskSeo:"Titre et description SEO",taskTechnical:"Fiche technique",taskSales:"Marchés cibles et ventes",outputLanguage:"Langue de sortie",extraBrief:"Instructions supplémentaires",extraBriefPlace:"Ex. marché des Émirats, vente en gros...",generateWithAI:"✦ Générer avec l’IA",aiResultPlaceholder:"Le résultat apparaîtra ici.",copyText:"Copier",downloadText:"Télécharger le texte",aiDisclaimer:"Vérifiez les données techniques et certificats avec les documents originaux.",marketingStudio:"Studio marketing et export",marketingHint2:"Contenu adapté à chaque canal.",channel:"Format du contenu",targetMarket:"Marché cible",productToPromote:"Produit",tone:"Ton",marketingNotes:"Notes",marketingNotesPlace:"Vente en gros, emballage export, échantillons...",createCampaign:"Créer le contenu marketing",quoteTitle:"Devis et offre de vente",quoteHint2:"Saisissez uniquement des prix vérifiés.",buyerName:"Acheteur / entreprise",buyerEmail:"E-mail de l’acheteur",quoteProduct:"Produit",quantity:"Quantité (m²)",unitPrice:"Prix unitaire",currency:"Devise",shipping:"Transport / frais supplémentaires",validity:"Validité (jours)",terms:"Conditions",total:"Total",printQuote:"Imprimer / PDF",writeOffer:"Rédiger l’e-mail avec IA",localStorage:"Stockage local navigateur",navHome:"Accueil",navProducts:"Pierres",navCatalog:"Catalogue",navAI:"IA",navQuote:"Devis",stoneName:"Nom de la pierre",productCode:"Code produit",stoneType:"Type de pierre",origin:"Carrière / origine",finish:"Finition",color:"Couleur",thickness:"Épaisseur (cm)",size:"Dimensions",monthlyCapacity:"Capacité mensuelle (m²)",price:"Prix unitaire",description:"Description",photo:"Photo principale",photoPreview:"Aperçu photo",saveProduct:"Enregistrer",cancel:"Annuler",close:"Fermer",noProducts:"Aucun produit.",edit:"Modifier",delete:"Supprimer",confirmDelete:"Supprimer ce produit ?",saved:"Produit enregistré.",deleted:"Supprimé.",aiError:"Connexion IA indisponible.",aiWorking:"En attente de la réponse IA...",missingProduct:"Choisissez d’abord un produit.",choosePhoto:"Choisir une photo",quoteReady:"Devis",catalogEmpty:"Aucun produit.",code:"Code",originLabel:"Origine",finishLabel:"Finition",thicknessLabel:"Épaisseur",capacityLabel:"Capacité mensuelle",footerContact:"Prix et échantillons",aiNeedServer:"Déployez le serveur IA et configurez la clé API."}
+};
+Object.assign(STRINGS.fa,{lowStock:"موجودی رو به اتمام",customerCRM:"مدیریت مشتریان و سرنخ فروش",customerCRMHint:"مخاطبان، فرصت‌های فروش و پیگیری‌ها",inventory:"انبار و موجودی",inventoryHint:"کنترل موجودی و هشدار کمبود سنگ",editStock:"ویرایش در محصولات",exportInventory:"خروجی موجودی CSV",customerName:"نام مخاطب",company:"شرکت",country:"کشور",email:"ایمیل",whatsapp:"تلفن / واتساپ",interest:"سنگ مورد علاقه",leadStage:"مرحله فروش",followUp:"تاریخ پیگیری",notes:"یادداشت",saveCustomer:"ذخیره مشتری",clearForm:"پاک کردن فرم",exportCustomers:"خروجی مخاطبان CSV",newCustomer:"＋ مشتری جدید",navCustomers:"مشتریان",stockQuantity:"موجودی انبار (m²)",minimumStock:"حداقل موجودی هشدار (m²)",galleryPhotos:"گالری عکس‌های بیشتر (حداکثر ۵ عکس)",catalogTheme:"قالب ظاهری کاتالوگ",showPrices:"نمایش قیمت در کاتالوگ",chooseCatalogItems:"انتخاب سنگ‌های داخل کاتالوگ",stock:"موجودی",low:"کم",ok:"مناسب",noCustomers:"هنوز مخاطبی ثبت نشده است.",customerSaved:"اطلاعات مشتری ذخیره شد.",followUpToday:"پیگیری امروز یا عقب‌افتاده",customer:"مخاطب",openWhatsApp:"واتساپ",allStages:"همه مراحل فروش",gallerySaved:"عکس‌های گالری آماده شدند."});
+Object.assign(STRINGS.en,{lowStock:"Low-stock alerts",customerCRM:"Customer CRM & Sales Leads",customerCRMHint:"Contacts, sales opportunities and follow-ups",inventory:"Inventory Control",inventoryHint:"Track stone stock and low-stock alerts",editStock:"Edit stock in products",exportInventory:"Export inventory CSV",customerName:"Contact name",company:"Company",country:"Country",email:"Email",whatsapp:"Phone / WhatsApp",interest:"Interested stone",leadStage:"Sales stage",followUp:"Follow-up date",notes:"Notes",saveCustomer:"Save contact",clearForm:"Clear form",exportCustomers:"Export contacts CSV",newCustomer:"＋ New contact",navCustomers:"Clients",stockQuantity:"Stock on hand (m²)",minimumStock:"Low-stock threshold (m²)",galleryPhotos:"Additional photo gallery (up to 5)",catalogTheme:"Catalog visual theme",showPrices:"Show prices in catalog",chooseCatalogItems:"Choose catalog products",stock:"Stock",low:"Low",ok:"OK",noCustomers:"No contacts yet.",customerSaved:"Contact saved.",followUpToday:"Due / overdue follow-up",customer:"Contact",openWhatsApp:"WhatsApp",allStages:"All sales stages",gallerySaved:"Gallery photos are ready."});
+let lang=localStorage.getItem("nss_lang")||"fa", products=loadProducts(), photoData=null, galleryData=[], customers=loadCustomers(), selectedCatalogIds=null;
+function loadProducts(){try{return JSON.parse(localStorage.getItem("nss_products")||"[]")}catch(e){return []}}
+function loadCustomers(){try{return JSON.parse(localStorage.getItem("nss_customers")||"[]")}catch(e){return []}}
+function saveProducts(){localStorage.setItem("nss_products",JSON.stringify(products));renderAll()}
+function tr(k){return (STRINGS[lang]&&STRINGS[lang][k])||STRINGS.en[k]||STRINGS.fa[k]||k}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(v){return v?esc(v):"—"}
+function applyLanguage(){document.documentElement.lang=lang;document.documentElement.dir=["fa","ar"].includes(lang)?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(STRINGS[lang]?.[k])el.textContent=STRINGS[lang][k]});document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const k=el.dataset.i18nPlaceholder;if(STRINGS[lang]?.[k])el.placeholder=STRINGS[lang][k]});document.getElementById("langSelect").value=lang;renderAll()}
+document.getElementById("langSelect").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("nss_lang",lang);applyLanguage()});
+function go(view){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById("view-"+view).classList.add("active");document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="catalog")buildCatalog();window.scrollTo({top:0,behavior:"smooth"})}
+function stats(){document.getElementById("statProducts").textContent=products.length;document.getElementById("statPhotos").textContent=products.filter(p=>p.photo).length;document.getElementById("statKinds").textContent=new Set(products.map(p=>p.type).filter(Boolean)).size}
+function productCard(p){return '<article class="product"><div class="product-photo">'+(p.photo?'<img src="'+p.photo+'" alt="'+esc(p.name)+'">':'<span>✧ '+tr("noPhoto")+'</span>')+'</div><div class="product-body"><div class="product-name">'+esc(p.name)+'</div><div class="meta"><span>'+esc(p.type||"")+'</span><span>·</span><span>'+esc(p.code||"")+'</span></div><div class="tag">'+esc(p.finish||"")+'</div><div class="product-actions"><button class="btn small secondary" onclick="editProduct(\''+p.id+'\')">'+tr("edit")+'</button><button class="btn small ghost" onclick="quickAI(\''+p.id+'\')">'+tr("aiWrite")+'</button><button class="btn small danger" onclick="deleteProduct(\''+p.id+'\')">×</button></div></div></article>'}
+function renderProducts(){const q=(document.getElementById("productSearch")?.value||"").toLowerCase();const typ=document.getElementById("typeFilter")?.value||"";const list=products.filter(p=>(!typ||p.type===typ)&&[p.name,p.code,p.origin,p.type].join(" ").toLowerCase().includes(q));document.getElementById("productsList").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty" style="grid-column:1/-1">'+tr("noProducts")+'</div>'}
+function renderSelects(){["aiProduct","marketingProduct","quoteProduct"].forEach(id=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=products.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' — '+esc(p.code||"")+'</option>').join("")||'<option value="">'+tr("missingProduct")+'</option>';if(products.some(p=>p.id===old))el.value=old})}
+function renderAll(){stats();document.getElementById("recentProducts").innerHTML=products.length?'<div class="products">'+products.slice(-3).reverse().map(productCard).join("")+'</div>':'<div class="empty">'+tr("noProducts")+'</div>';renderProducts();renderSelects();calculateQuote()}
+function openProductForm(id){photoData=null;document.getElementById("productForm").reset();document.getElementById("editId").value="";document.getElementById("photoPreview").textContent=tr("photoPreview");document.getElementById("productModalTitle").textContent=tr("addStone");if(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById("editId").value=p.id;document.getElementById("pName").value=p.name||"";document.getElementById("pCode").value=p.code||"";document.getElementById("pType").value=p.type||"Travertine";document.getElementById("pOrigin").value=p.origin||"";document.getElementById("pFinish").value=p.finish||"Polished";document.getElementById("pColor").value=p.color||"";document.getElementById("pThickness").value=p.thickness||"";document.getElementById("pSize").value=p.size||"";document.getElementById("pCapacity").value=p.capacity||"";document.getElementById("pPrice").value=p.price||"";document.getElementById("pDescription").value=p.description||"";photoData=p.photo||null;if(p.photo)document.getElementById("photoPreview").innerHTML='<img src="'+p.photo+'">';document.getElementById("productModalTitle").textContent=tr("edit")}document.getElementById("productModal").classList.add("show")}
+function closeProductForm(){document.getElementById("productModal").classList.remove("show")}
+function editProduct(id){openProductForm(id)}
+function previewPhoto(e){const file=e.target.files?.[0];if(!file)return;if(file.size>15*1024*1024){alert("Image too large. Maximum 15 MB.");e.target.value="";return}const reader=new FileReader();reader.onload=ev=>{const im=new Image();im.onload=()=>{const max=1500,scale=Math.min(1,max/Math.max(im.width,im.height)),canvas=document.createElement("canvas");canvas.width=Math.round(im.width*scale);canvas.height=Math.round(im.height*scale);canvas.getContext("2d").drawImage(im,0,0,canvas.width,canvas.height);photoData=canvas.toDataURL("image/jpeg",.82);document.getElementById("photoPreview").innerHTML='<img src="'+photoData+'">'};im.src=ev.target.result};reader.readAsDataURL(file)}
+function saveProduct(e){e.preventDefault();const id=document.getElementById("editId").value||crypto.randomUUID();const prev=products.find(p=>p.id===id)||{};const p={id,name:document.getElementById("pName").value.trim(),code:document.getElementById("pCode").value.trim(),type:document.getElementById("pType").value,origin:document.getElementById("pOrigin").value.trim(),finish:document.getElementById("pFinish").value,color:document.getElementById("pColor").value.trim(),thickness:document.getElementById("pThickness").value.trim(),size:document.getElementById("pSize").value.trim(),capacity:document.getElementById("pCapacity").value,price:document.getElementById("pPrice").value,description:document.getElementById("pDescription").value.trim(),photo:photoData||prev.photo||"",updatedAt:new Date().toISOString()};if(prev.id)products=products.map(x=>x.id===id?p:x);else products.push(p);try{localStorage.setItem("nss_products",JSON.stringify(products))}catch(err){alert("Storage is full. Export a backup and use smaller photos.");return}closeProductForm();renderAll();toast(tr("saved"))}
+function deleteProduct(id){if(!confirm(tr("confirmDelete")))return;products=products.filter(p=>p.id!==id);saveProducts();toast(tr("deleted"))}
+function toast(msg){const old=document.getElementById("toast");if(old)old.remove();const d=document.createElement("div");d.id="toast";d.textContent=msg;d.style.cssText="position:fixed;z-index:99;bottom:90px;left:50%;transform:translateX(-50%);background:#d8b36b;color:#171f27;padding:11px 18px;border-radius:12px;font-size:12px;box-shadow:0 5px 25px #0005";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function buildCatalog(){const title=document.getElementById("catalogTitle").value||"NEW SUN STONE";const intro=document.getElementById("catalogIntro").value;const cl=document.getElementById("catalogLang").value;const labels={en:["Natural Stone Collection","Product","Origin","Finish","Thickness","Monthly capacity"],fa:["مجموعه سنگ طبیعی","محصول","مبدأ","فرآوری","ضخامت","ظرفیت ماهانه"],ar:["مجموعة الأحجار الطبيعية","المنتج","المنشأ","التشطيب","السماكة","القدرة الشهرية"],tr:["Doğal Taş Koleksiyonu","Ürün","Menşei","Yüzey","Kalınlık","Aylık kapasite"],ru:["Коллекция натурального камня","Товар","Происхождение","Обработка","Толщина","Мощность"],zh:["天然石材系列","产品","产地","表面","厚度","月产能"],de:["Naturstein-Kollektion","Produkt","Herkunft","Oberfläche","Stärke","Monatskapazität"],fr:["Collection de pierre naturelle","Produit","Origine","Finition","Épaisseur","Capacité mensuelle"]}[cl]||["Natural Stone Collection","Product","Origin","Finish","Thickness","Monthly capacity"];const items=products.map(p=>'<article class="preview-item">'+(p.photo?'<img src="'+p.photo+'">':'<div style="height:150px;background:#e4e0d6;display:grid;place-items:center">NEW SUN STONE</div>')+'<div class="ptext"><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||"")+'</p><p><b>'+labels[1]+':</b> '+esc(p.code||"—")+'</p><p><b>'+labels[2]+':</b> '+esc(p.origin||"—")+'</p><p><b>'+labels[3]+':</b> '+esc(p.finish||"—")+' · '+esc(p.color||"")+'</p><p><b>'+labels[4]+':</b> '+esc(p.thickness||"—")+' cm · '+esc(p.size||"")+'</p></div></article>').join("");document.getElementById("catalogPreview").innerHTML='<div class="cat-head"><div><div style="font-size:11px;letter-spacing:2px;color:#9a7744;font-weight:900">NEW SUN STONE</div><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p></div><div style="font-size:35px;color:#b38d53">✦</div></div><div class="preview-products">'+(items||'<p>'+tr("catalogEmpty")+'</p>')+'</div><div class="foot">NEW SUN STONE · '+CONTACT.email+' · '+CONTACT.phone+'<br>'+labels[0]+'</div>'}
+function downloadCatalogHTML(){buildCatalog();const content='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEW SUN STONE Catalog</title><style>body{font-family:Arial,sans-serif;margin:30px;color:#26313a}.cat-head{border-bottom:2px solid #b08a4d;padding:15px}.preview-products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}.preview-item{border:1px solid #ddd;break-inside:avoid}.preview-item img{width:100%;height:190px;object-fit:cover}.ptext{padding:12px}p{font-size:12px}@media print{@page{size:A4;margin:15mm}}</style></head><body>'+document.getElementById("catalogPreview").innerHTML+'</body></html>';downloadBlob(content,"NEW-SUN-STONE-Catalog.html","text/html")}
+function downloadBlob(content,name,type){const a=document.createElement("a");const u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function backupData(){downloadBlob(JSON.stringify({brand:"NEW SUN STONE",exportedAt:new Date().toISOString(),products},null,2),"NEW-SUN-STONE-Backup.json","application/json")}
+function restoreBackup(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.products))throw new Error("Invalid backup");if(confirm("Replace current product list with "+d.products.length+" products?")){products=d.products;saveProducts();toast("Backup restored")}}catch(err){alert("Invalid backup file")}};r.readAsText(f);e.target.value=""}
+function productBySelect(id){return products.find(p=>p.id===document.getElementById(id).value)}
+async function runAI(mode){let product=null,task="",brief="",outputLang="English";if(mode==="assistant"){product=productBySelect("aiProduct");task=document.getElementById("aiTask").value;brief=document.getElementById("aiBrief").value;outputLang=document.getElementById("aiLanguage").value}else if(mode==="marketing"){product=productBySelect("marketingProduct");task="marketing";brief="Format: "+document.getElementById("marketingChannel").value+"; Target market: "+document.getElementById("marketingMarket").value+"; Tone: "+document.getElementById("marketingTone").value+"; Notes: "+document.getElementById("marketingNotes").value;outputLang=document.getElementById("aiLanguage").value}else{product=productBySelect("quoteProduct");task="buyer_email";brief="Draft a short covering email for this quotation. Buyer: "+document.getElementById("buyerName").value+"; quantity: "+document.getElementById("quoteQty").value+" m2; unit price: "+document.getElementById("quotePrice").value+" "+document.getElementById("quoteCurrency").value;outputLang="English"}if(!product){toast(tr("missingProduct"));return}const out=document.getElementById(mode==="assistant"?"aiResult":mode==="marketing"?"marketingResult":"quoteAI");out.textContent=tr("aiWorking");try{const res=await fetch("https://sunstone-ai-catalog.onrender.com/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task,language:outputLang,brief,product:{name:product.name,code:product.code,type:product.type,origin:product.origin,finish:product.finish,color:product.color,thickness:product.thickness,size:product.size,capacity:product.capacity,description:product.description},brand:CONTACT.brand})});const data=await res.json();if(!res.ok)throw new Error(data.error||"AI service error");out.textContent=data.text||data.result||JSON.stringify(data,null,2)}catch(e){out.textContent=tr("aiError")+"\n\n"+(e.message||"") +"\n\n"+tr("aiNeedServer")}}
+function quickAI(id){go("ai");document.getElementById("aiProduct").value=id;runAI("assistant")}
+async function copyResult(id){const text=document.getElementById(id).textContent;try{await navigator.clipboard.writeText(text);toast("Copied")}catch(e){toast("Copy not available")}}
+function downloadText(id,name){downloadBlob(document.getElementById(id).textContent,name,"text/plain;charset=utf-8")}
+function updateQuotePrice(){const p=productBySelect("quoteProduct");if(p?.price)document.getElementById("quotePrice").value=p.price;calculateQuote()}
+function calculateQuote(){const q=Number(document.getElementById("quoteQty")?.value||0),p=Number(document.getElementById("quotePrice")?.value||0),s=Number(document.getElementById("quoteShipping")?.value||0),c=document.getElementById("quoteCurrency")?.value||"USD";const el=document.getElementById("quoteTotal");if(el)el.textContent=(q*p+s).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+" "+c}
+function printQuote(){const buyer=esc(document.getElementById("buyerName").value),email=esc(document.getElementById("buyerEmail").value),p=productBySelect("quoteProduct"),qty=Number(document.getElementById("quoteQty").value||0),price=Number(document.getElementById("quotePrice").value||0),ship=Number(document.getElementById("quoteShipping").value||0),currency=document.getElementById("quoteCurrency").value,total=qty*price+ship;const html='<div class="preview-sheet" style="color:#222;background:#fff;padding:22px"><div style="border-bottom:2px solid #b08a4d;padding-bottom:14px"><b style="letter-spacing:2px">'+esc(CONTACT.brand||"NEW SUN STONE")+'</b><h2>'+tr("quoteReady")+'</h2><p>'+new Date().toLocaleDateString()+'</p></div><p><b>'+tr("buyerName")+':</b> '+(buyer||"—")+' · '+email+'</p><table style="width:100%;border-collapse:collapse"><tr><th style="border:1px solid #bbb;padding:8px;text-align:start">'+tr("quoteProduct")+'</th><th style="border:1px solid #bbb;padding:8px">'+tr("quantity")+'</th><th style="border:1px solid #bbb;padding:8px">'+tr("unitPrice")+'</th><th style="border:1px solid #bbb;padding:8px">'+tr("total")+'</th></tr><tr><td style="border:1px solid #bbb;padding:8px">'+esc(p?.name||"")+'</td><td style="border:1px solid #bbb;padding:8px">'+qty+'</td><td style="border:1px solid #bbb;padding:8px">'+price+' '+currency+'</td><td style="border:1px solid #bbb;padding:8px">'+(qty*price).toFixed(2)+' '+currency+'</td></tr></table><h2>'+tr("total")+': '+total.toFixed(2)+' '+currency+'</h2><p>'+tr("shipping")+': '+ship+' '+currency+'</p><p>'+tr("validity")+': '+esc(document.getElementById("quoteValidity").value)+' · '+esc(document.getElementById("quoteTerms").value)+'</p><hr><p>'+CONTACT.email+' · '+CONTACT.phone+'</p></div>';const w=window.open("","_blank");if(!w){alert("Allow pop-ups to print the quotation.");return}w.document.write('<html><head><meta charset="utf-8"><title>NEW SUN STONE Quotation</title><style>body{font-family:Arial,sans-serif;margin:30px}@media print{@page{margin:15mm}}</style></head><body>'+html+'<script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()}
+function closeMessage(){document.getElementById("messageModal").classList.remove("show")}
+function openMessage(title,body){document.getElementById("messageTitle").textContent=title;document.getElementById("messageBody").textContent=body;document.getElementById("messageModal").classList.add("show")}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.installPrompt=e});
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+/* NEW SUN STONE v1.2 — expanded business tools */
+for (const code of Object.keys(STRINGS)) {
+  if (code !== "fa" && code !== "en") {
+    for (const [k,v] of Object.entries(STRINGS.en)) if (!(k in STRINGS[code])) STRINGS[code][k]=v;
+  }
+}
+function stats(){
+  document.getElementById("statProducts").textContent=products.length;
+  document.getElementById("statPhotos").textContent=products.reduce((n,p)=>n+(p.photo?1:0)+(Array.isArray(p.gallery)?p.gallery.length:0),0);
+  document.getElementById("statKinds").textContent=new Set(products.map(p=>p.type).filter(Boolean)).size;
+  const low=products.filter(p=>Number(p.minStock||0)>0&&Number(p.stockQty||0)<=Number(p.minStock)).length;
+  const x=document.getElementById("statLowStock");if(x)x.textContent=low;
+}
+function productCard(p){
+  const stockKnown=p.stockQty!==""&&p.stockQty!=null;
+  const low=stockKnown&&Number(p.minStock||0)>0&&Number(p.stockQty||0)<=Number(p.minStock);
+  const photoCount=(p.photo?1:0)+(Array.isArray(p.gallery)?p.gallery.length:0);
+  return '<article class="product"><div class="product-photo">'+(p.photo?'<img src="'+p.photo+'" alt="'+esc(p.name)+'">':'<span>✧ '+tr("noPhoto")+'</span>')+'</div><div class="product-body"><div class="product-name">'+esc(p.name)+'</div><div class="meta"><span>'+esc(p.type||"")+'</span><span>·</span><span>'+esc(p.code||"")+'</span></div><div class="tag">'+esc(p.finish||"")+'</div><div class="stock-pill '+(low?"low":"")+'">'+tr("stock")+': '+(stockKnown?esc(p.stockQty)+" m²":"—")+(low?" · "+tr("low"):"")+'</div><div class="meta" style="margin-top:5px">'+photoCount+' '+(lang==="fa"?"عکس":"photos")+'</div><div class="product-actions"><button class="btn small secondary" onclick="editProduct(\''+p.id+'\')">'+tr("edit")+'</button><button class="btn small ghost" onclick="quickAI(\''+p.id+'\')">'+tr("aiWrite")+'</button><button class="btn small danger" onclick="deleteProduct(\''+p.id+'\')">×</button></div></div></article>';
+}
+function renderProducts(){
+  const q=(document.getElementById("productSearch")?.value||"").toLowerCase();
+  const typ=document.getElementById("typeFilter")?.value||"";
+  const lowOnly=document.getElementById("lowstockFilter")?.value==="low";
+  const list=products.filter(p=>(!typ||p.type===typ)&&[p.name,p.code,p.origin,p.type].join(" ").toLowerCase().includes(q)&&(!lowOnly||(Number(p.minStock||0)>0&&Number(p.stockQty||0)<=Number(p.minStock))));
+  document.getElementById("productsList").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty" style="grid-column:1/-1">'+tr("noProducts")+'</div>';
+}
+function renderInventory(){
+  const box=document.getElementById("inventoryList");if(!box)return;
+  const q=(document.getElementById("inventorySearch")?.value||"").toLowerCase();
+  const list=products.filter(p=>[p.name,p.code,p.origin].join(" ").toLowerCase().includes(q));
+  box.innerHTML=list.length?'<div class="inventory-row" style="font-weight:800;color:#956332"><span>'+tr("productManager")+'</span><span>'+tr("stock")+' (m²)</span><span>'+tr("minimumStock")+'</span><span>'+tr("leadStage")+'</span></div>'+list.map(p=>{
+    const low=Number(p.minStock||0)>0&&Number(p.stockQty||0)<=Number(p.minStock);
+    return '<div class="inventory-row"><strong class="inv-name">'+esc(p.name)+' <small style="color:#9a8170">'+esc(p.code||"")+'</small></strong><span>'+ (p.stockQty!==""&&p.stockQty!=null?esc(p.stockQty):"—")+'</span><span>'+esc(p.minStock||"—")+'</span><span class="stock-pill '+(low?"low":"")+'">'+(low?tr("low"):tr("ok"))+'</span><button class="btn small secondary" onclick="editProduct(\''+p.id+'\')">'+tr("edit")+'</button></div>';
+  }).join(""):'<div class="empty">'+tr("noProducts")+'</div>';
+}
+function exportInventory(){
+  const rows=[["name","code","type","origin","stock_m2","minimum_stock_m2","unit_price"],...products.map(p=>[p.name,p.code,p.type,p.origin,p.stockQty,p.minStock,p.price])];
+  downloadBlob("\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"NEW-SUN-STONE-Inventory.csv","text/csv;charset=utf-8");
+}
+function renderCustomers(){
+  const box=document.getElementById("customersList");if(!box)return;
+  const q=(document.getElementById("customerSearch")?.value||"").toLowerCase();
+  const stage=document.getElementById("customerStageFilter")?.value||"";
+  const list=customers.filter(c=>(!stage||c.stage===stage)&&[c.name,c.company,c.country,c.email,c.phone,c.interest].join(" ").toLowerCase().includes(q));
+  const stageNames={new:lang==="fa"?"سرنخ جدید":"New lead",contacted:lang==="fa"?"تماس گرفته شد":"Contacted",quoted:lang==="fa"?"پیش‌فاکتور ارسال شد":"Quotation sent",negotiation:lang==="fa"?"مذاکره":"Negotiation",won:lang==="fa"?"موفق":"Won",paused:lang==="fa"?"متوقف":"On hold"};
+  box.innerHTML=list.length?list.map(c=>{
+    const digits=(c.phone||"").replace(/\D/g,"");
+    const due=c.followUp&&c.followUp<=new Date().toISOString().slice(0,10);
+    return '<div class="customer-card"><div class="customer-top"><div><strong>'+esc(c.name)+'</strong><div class="customer-meta">'+esc(c.company||"")+' · '+esc(c.country||"")+'<br>'+esc(c.email||"")+' · '+esc(c.phone||"")+'<br>'+esc(c.interest||"")+'</div><span class="stage-pill">'+esc(stageNames[c.stage]||c.stage||"")+'</span>'+(c.followUp?'<div class="customer-meta" style="'+(due?'color:#b34e3c;font-weight:bold':'')+'">'+tr("followUp")+': '+esc(c.followUp)+(due?" · "+tr("followUpToday"):"")+'</div>':'')+(c.notes?'<div class="customer-meta">'+esc(c.notes)+'</div>':'')+'</div><div class="product-actions"><button class="btn small secondary" onclick="editCustomer(\''+c.id+'\')">'+tr("edit")+'</button><button class="btn small danger" onclick="deleteCustomer(\''+c.id+'\')">×</button>'+(digits?'<a class="btn small ghost" target="_blank" rel="noopener" href="https://wa.me/'+digits+'">'+tr("openWhatsApp")+'</a>':'')+'</div></div></div>';
+  }).join(""):'<div class="empty">'+tr("noCustomers")+'</div>';
+}
+function resetCustomerForm(){document.getElementById("customerForm").reset();document.getElementById("customerId").value="";}
+function editCustomer(id){
+  const c=customers.find(x=>x.id===id);if(!c)return;
+  document.getElementById("customerId").value=c.id;
+  document.getElementById("cName").value=c.name||"";
+  document.getElementById("cCompany").value=c.company||"";
+  document.getElementById("cCountry").value=c.country||"";
+  document.getElementById("cEmail").value=c.email||"";
+  document.getElementById("cPhone").value=c.phone||"";
+  document.getElementById("cInterest").value=c.interest||"";
+  document.getElementById("cStage").value=c.stage||"new";
+  document.getElementById("cFollowUp").value=c.followUp||"";
+  document.getElementById("cNotes").value=c.notes||"";
+  document.getElementById("cName").focus();window.scrollTo({top:0,behavior:"smooth"});
+}
+function saveCustomer(e){
+  e.preventDefault();
+  const id=document.getElementById("customerId").value||crypto.randomUUID();
+  const old=customers.find(c=>c.id===id)||{};
+  const c={id,name:document.getElementById("cName").value.trim(),company:document.getElementById("cCompany").value.trim(),country:document.getElementById("cCountry").value.trim(),email:document.getElementById("cEmail").value.trim(),phone:document.getElementById("cPhone").value.trim(),interest:document.getElementById("cInterest").value.trim(),stage:document.getElementById("cStage").value,followUp:document.getElementById("cFollowUp").value,notes:document.getElementById("cNotes").value.trim(),createdAt:old.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+  if(old.id)customers=customers.map(x=>x.id===id?c:x);else customers.push(c);
+  try{localStorage.setItem("nss_customers",JSON.stringify(customers));}catch(err){alert("Browser storage is full. Export a backup.");return;}
+  resetCustomerForm();renderCustomers();toast(tr("customerSaved"));
+}
+function deleteCustomer(id){if(!confirm("Delete this contact?"))return;customers=customers.filter(c=>c.id!==id);localStorage.setItem("nss_customers",JSON.stringify(customers));renderCustomers();}
+function exportCustomers(){
+  const rows=[["name","company","country","email","phone","interest","stage","follow_up","notes"],...customers.map(c=>[c.name,c.company,c.country,c.email,c.phone,c.interest,c.stage,c.followUp,c.notes])];
+  downloadBlob("\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"NEW-SUN-STONE-Customers.csv","text/csv;charset=utf-8");
+}
+function renderCatalogSelection(){
+  const box=document.getElementById("catalogSelection");if(!box)return;
+  if(!products.length){box.innerHTML='<span class="meta">'+tr("catalogEmpty")+'</span>';return;}
+  box.innerHTML=products.map(p=>'<label><input type="checkbox" value="'+esc(p.id)+'" '+(selectedCatalogIds===null||selectedCatalogIds.has(p.id)?"checked":"")+' onchange="toggleCatalogProduct(this)"><span>'+esc(p.name)+' <small style="color:#9b806c">'+esc(p.code||"")+'</small></span></label>').join("");
+}
+function toggleCatalogProduct(input){
+  if(selectedCatalogIds===null)selectedCatalogIds=new Set(products.map(p=>p.id));
+  if(input.checked)selectedCatalogIds.add(input.value);else selectedCatalogIds.delete(input.value);
+  buildCatalog();
+}
+function statsRenderAll(){
+  stats();
+  document.getElementById("recentProducts").innerHTML=products.length?'<div class="products">'+products.slice(-3).reverse().map(productCard).join("")+'</div>':'<div class="empty">'+tr("noProducts")+'</div>';
+  renderProducts();renderSelects();renderInventory();renderCustomers();renderCatalogSelection();calculateQuote();
+}
+function renderAll(){statsRenderAll();}
+function compressImageFile(file,max=1200){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onerror=()=>reject(new Error("Could not read image"));
+    reader.onload=ev=>{const im=new Image();im.onerror=()=>reject(new Error("Invalid image"));im.onload=()=>{
+      const scale=Math.min(1,max/Math.max(im.width,im.height)),canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(im.width*scale));canvas.height=Math.max(1,Math.round(im.height*scale));
+      canvas.getContext("2d").drawImage(im,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.76));
+    };im.src=ev.target.result;};reader.readAsDataURL(file);
+  });
+}
+function previewPhoto(e){
+  const file=e.target.files?.[0];if(!file)return;
+  if(file.size>20*1024*1024){alert("Image too large. Maximum 20 MB.");e.target.value="";return;}
+  compressImageFile(file,1500).then(data=>{photoData=data;document.getElementById("photoPreview").innerHTML='<img src="'+data+'">';}).catch(()=>alert("Image could not be processed."));
+}
+async function previewGallery(e){
+  const files=Array.from(e.target.files||[]).slice(0,5);
+  try{galleryData=await Promise.all(files.map(f=>compressImageFile(f,1000)));renderGalleryPreview();toast(tr("gallerySaved"));}
+  catch(err){alert("One or more gallery photos could not be processed.");}
+}
+function renderGalleryPreview(){
+  const box=document.getElementById("galleryPreview");if(!box)return;
+  box.innerHTML=galleryData.map(src=>'<img src="'+src+'" alt="Stone gallery photo">').join("");
+}
+function openProductForm(id){
+  photoData=null;galleryData=[];document.getElementById("productForm").reset();document.getElementById("editId").value="";
+  document.getElementById("photoPreview").textContent=tr("photoPreview");document.getElementById("galleryPreview").innerHTML="";
+  document.getElementById("productModalTitle").textContent=tr("addStone");
+  if(id){
+    const p=products.find(x=>x.id===id);if(!p)return;
+    document.getElementById("editId").value=p.id;document.getElementById("pName").value=p.name||"";
+    document.getElementById("pCode").value=p.code||"";document.getElementById("pType").value=p.type||"Travertine";
+    document.getElementById("pOrigin").value=p.origin||"";document.getElementById("pFinish").value=p.finish||"Polished";
+    document.getElementById("pColor").value=p.color||"";document.getElementById("pThickness").value=p.thickness||"";
+    document.getElementById("pSize").value=p.size||"";document.getElementById("pCapacity").value=p.capacity||"";
+    document.getElementById("pPrice").value=p.price||"";document.getElementById("pStockQty").value=p.stockQty??"";
+    document.getElementById("pMinStock").value=p.minStock??"";document.getElementById("pDescription").value=p.description||"";
+    photoData=p.photo||null;galleryData=Array.isArray(p.gallery)?p.gallery.slice(0,5):[];
+    if(p.photo)document.getElementById("photoPreview").innerHTML='<img src="'+p.photo+'">';
+    renderGalleryPreview();document.getElementById("productModalTitle").textContent=tr("edit");
+  }
+  document.getElementById("productModal").classList.add("show");
+}
+function saveProduct(e){
+  e.preventDefault();
+  const id=document.getElementById("editId").value||crypto.randomUUID(),prev=products.find(p=>p.id===id)||{};
+  const p={id,name:document.getElementById("pName").value.trim(),code:document.getElementById("pCode").value.trim(),
+    type:document.getElementById("pType").value,origin:document.getElementById("pOrigin").value.trim(),
+    finish:document.getElementById("pFinish").value,color:document.getElementById("pColor").value.trim(),
+    thickness:document.getElementById("pThickness").value.trim(),size:document.getElementById("pSize").value.trim(),
+    capacity:document.getElementById("pCapacity").value,price:document.getElementById("pPrice").value,
+    stockQty:document.getElementById("pStockQty").value,minStock:document.getElementById("pMinStock").value,
+    description:document.getElementById("pDescription").value.trim(),photo:photoData||prev.photo||galleryData[0]||"",
+    gallery:galleryData.length?galleryData:(prev.gallery||[]),updatedAt:new Date().toISOString()};
+  if(prev.id)products=products.map(x=>x.id===id?p:x);else products.push(p);
+  try{localStorage.setItem("nss_products",JSON.stringify(products));}
+  catch(err){alert("Browser storage is full. Reduce gallery photos or export a backup.");return;}
+  closeProductForm();renderAll();toast(tr("saved"));
+}
+function buildCatalog(){
+  const title=document.getElementById("catalogTitle").value||"NEW SUN STONE";
+  const intro=document.getElementById("catalogIntro").value,cl=document.getElementById("catalogLang").value;
+  const theme=document.getElementById("catalogTheme")?.value||"sand",showPrice=!!document.getElementById("catalogShowPrice")?.checked;
+  const labels={en:["Natural Stone Collection","Product","Origin","Finish","Thickness","Monthly capacity","Price"],fa:["مجموعه سنگ طبیعی","محصول","مبدأ","فرآوری","ضخامت","ظرفیت ماهانه","قیمت"],ar:["مجموعة الأحجار الطبيعية","المنتج","المنشأ","التشطيب","السماكة","القدرة الشهرية","السعر"],tr:["Doğal Taş Koleksiyonu","Ürün","Menşei","Yüzey","Kalınlık","Aylık kapasite","Fiyat"],ru:["Коллекция натурального камня","Товар","Происхождение","Обработка","Толщина","Мощность","Цена"],zh:["天然石材系列","产品","产地","表面","厚度","月产能","价格"],de:["Naturstein-Kollektion","Produkt","Herkunft","Oberfläche","Stärke","Monatskapazität","Preis"],fr:["Collection de pierre naturelle","Produit","Origine","Finition","Épaisseur","Capacité mensuelle","Prix"]}[cl]||["Natural Stone Collection","Product","Origin","Finish","Thickness","Monthly capacity","Price"];
+  let chosen=selectedCatalogIds===null?products.slice():products.filter(p=>selectedCatalogIds.has(p.id));
+ const sortMode=document.getElementById("catalogSort")?.value||"default";
+ if(sortMode==="name")chosen.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+ if(sortMode==="type")chosen.sort((a,b)=>(a.type||"").localeCompare(b.type||"")||(a.name||"").localeCompare(b.name||""));
+ if(sortMode==="code")chosen.sort((a,b)=>(a.code||"").localeCompare(b.code||""));
+  const items=chosen.map(p=>{
+    const gallery=(Array.isArray(p.gallery)?p.gallery:[]).slice(0,4).map(src=>'<img class="gallery-thumb" src="'+src+'" alt="'+esc(p.name)+'">').join("");
+    return '<article class="preview-item">'+(p.photo?'<img class="main-stone-photo" src="'+p.photo+'" alt="'+esc(p.name)+'">':'<div style="height:150px;background:#eadcc7;display:grid;place-items:center">NEW SUN STONE</div>')+'<div class="ptext"><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||"")+'</p><p><b>'+labels[1]+':</b> '+esc(p.code||"—")+'</p><p><b>'+labels[2]+':</b> '+esc(p.origin||"—")+'</p><p><b>'+labels[3]+':</b> '+esc(p.finish||"—")+' · '+esc(p.color||"")+'</p><p><b>'+labels[4]+':</b> '+esc(p.thickness||"—")+' cm · '+esc(p.size||"")+'</p>'+(showPrice&&p.price?'<p><b>'+labels[6]+':</b> '+esc(p.price)+' USD / m²</p>':'')+'</div>'+(gallery?'<div class="gallery-strip">'+gallery+'</div>':'')+'</article>';
+  }).join("");
+  const preview=document.getElementById("catalogPreview");preview.className="preview-sheet theme-"+theme;
+  preview.innerHTML='<div class="cat-head"><div><div style="font-size:11px;letter-spacing:2px;color:var(--catalog-accent,#9a7744);font-weight:900">NEW SUN STONE</div><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p></div><div style="font-size:35px;color:var(--catalog-accent,#b38d53)">✦</div></div><div class="preview-products">'+(items||'<p>'+tr("catalogEmpty")+'</p>')+'</div><div class="foot">NEW SUN STONE · '+CONTACT.email+' · '+CONTACT.phone+'<br>'+labels[0]+'</div>';
+}
+function backupData(){
+  downloadBlob(JSON.stringify({brand:"NEW SUN STONE",exportedAt:new Date().toISOString(),products,customers},null,2),"NEW-SUN-STONE-Backup.json","application/json");
+}
+function restoreBackup(e){
+  const f=e.target.files?.[0];if(!f)return;
+  const reader=new FileReader();reader.onload=()=>{
+    try{const d=JSON.parse(reader.result);if(!Array.isArray(d.products))throw new Error("Invalid backup");
+      if(confirm("Replace current products and contacts with this backup?")){
+        products=d.products;customers=Array.isArray(d.customers)?d.customers:[];
+        localStorage.setItem("nss_customers",JSON.stringify(customers));localStorage.setItem("nss_products",JSON.stringify(products));
+        renderAll();toast("Backup restored");
+      }
+    }catch(err){alert("Invalid backup file");}
+  };reader.readAsText(f);e.target.value="";
+}
+
+
+/* NEW SUN STONE v1.4 — full-frame premium catalogs + multimodal product assistant */
+Object.assign(STRINGS.fa,{
+ catalogLayout:"چیدمان صفحات",layoutPremium:"یک سنگ در هر صفحه ـ لوکس",layoutCollection:"دو سنگ در هر صفحه ـ مجموعه‌ای",
+ visionImages:"عکس‌های ورودی برای تحلیل هوشمند (حداکثر ۳ عکس)",visionHint:"در صورت انتخاب نکردن عکس، برنامه از عکس‌های ثبت‌شده همین محصول استفاده می‌کند.",
+ taskVisual:"تحلیل بصری عکس سنگ",taskListingPhoto:"ساخت معرفی محصول از روی عکس",taskPhotoFeedback:"ارزیابی عکاسی و پیشنهاد اصلاح",taskComparePhotos:"مقایسه ظاهری چند عکس",taskCatalogPlan:"طراحی ساختار و سبک کاتالوگ"
+});
+Object.assign(STRINGS.en,{
+ catalogLayout:"Page layout",layoutPremium:"One stone per page — premium",layoutCollection:"Two stones per page — collection",
+ visionImages:"Images for AI analysis (up to 3)",visionHint:"If no image is selected, the app uses photos already saved for this product.",
+ taskVisual:"Visual stone-photo analysis",taskListingPhoto:"Create product listing from photo",taskPhotoFeedback:"Photo critique and retake advice",taskComparePhotos:"Compare the appearance of photos",taskCatalogPlan:"Plan catalog structure and art direction"
+});
+for (const code of Object.keys(STRINGS)) {
+ if (code!=="fa"&&code!=="en") for (const [k,v] of Object.entries(STRINGS.en)) if (!(k in STRINGS[code])) STRINGS[code][k]=v;
+}
+let aiImagesData=[];
+async function handleAIImageFiles(e){
+ const files=Array.from(e.target.files||[]).slice(0,3);
+ try{
+  aiImagesData=await Promise.all(files.map(f=>compressImageFile(f,1400,.84)));
+  const box=document.getElementById("aiImagePreview");
+  box.innerHTML=aiImagesData.map(src=>'<img src="'+src+'" alt="AI image input">').join("");
+  toast(lang==="fa"?"عکس‌ها برای تحلیل آماده شدند.":"Images ready for analysis.");
+ }catch(err){aiImagesData=[];alert("Could not prepare one or more images.");}
+}
+function getProductAIImages(product){
+ if(aiImagesData.length)return aiImagesData.slice(0,3);
+ if(!product)return [];
+ return [product.photo,...(Array.isArray(product.gallery)?product.gallery:[])].filter(Boolean).slice(0,3);
+}
+async function runAI(mode){
+ let product=null,task="",brief="",outputLang="English";
+ if(mode==="assistant"){
+  product=productBySelect("aiProduct");task=document.getElementById("aiTask").value;
+  brief=document.getElementById("aiBrief").value;outputLang=document.getElementById("aiLanguage").value;
+ }else if(mode==="marketing"){
+  product=productBySelect("marketingProduct");task="marketing";
+  brief="Format: "+document.getElementById("marketingChannel").value+"; Target market: "+document.getElementById("marketingMarket").value+"; Tone: "+document.getElementById("marketingTone").value+"; Notes: "+document.getElementById("marketingNotes").value;
+  outputLang=document.getElementById("aiLanguage").value;
+ }else{
+  product=productBySelect("quoteProduct");task="buyer_email";
+  brief="Draft a short covering email for this quotation. Buyer: "+document.getElementById("buyerName").value+"; quantity: "+document.getElementById("quoteQty").value+" m2; unit price: "+document.getElementById("quotePrice").value+" "+document.getElementById("quoteCurrency").value;
+  outputLang="English";
+ }
+ const imageTask=["visual_analysis","listing_from_photo","photo_feedback","stone_photo_comparison"].includes(task);
+ if(!product&&imageTask)product={name:"Uploaded stone photo",type:"Not specified"};
+ if(!product){toast(tr("missingProduct"));return;}
+ const images=getProductAIImages(product);
+ if(imageTask&&images.length===0){toast(lang==="fa"?"برای این تحلیل ابتدا عکس انتخاب کن.":"Choose at least one photo for this analysis.");return;}
+ if(task==="stone_photo_comparison"&&images.length<2){toast(lang==="fa"?"برای مقایسه، حداقل دو عکس انتخاب کن.":"Select at least two photos to compare.");return;}
+ const out=document.getElementById(mode==="assistant"?"aiResult":mode==="marketing"?"marketingResult":"quoteAI");
+ out.textContent=tr("aiWorking");
+ try{
+  const res=await fetch("https://sunstone-ai-catalog.onrender.com/api/ai",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    task,language:outputLang,brief,
+    product:{name:product.name,code:product.code,type:product.type,origin:product.origin,finish:product.finish,color:product.color,thickness:product.thickness,size:product.size,capacity:product.capacity,stockQty:product.stockQty,description:product.description},
+    images,brand:CONTACT.brand
+   })
+  });
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||"AI service error");
+  out.textContent=(data.text||data.result||JSON.stringify(data,null,2))+(data.vision?"\n\n— Visual model: "+data.model:"");
+ }catch(e){out.textContent=tr("aiError")+"\n\n"+(e.message||"")+"\n\n"+tr("aiNeedServer");}
+}
+function compressImageFile(file,max=1800,quality=.87){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onerror=()=>reject(new Error("Could not read image"));
+  reader.onload=ev=>{const im=new Image();im.onerror=()=>reject(new Error("Invalid image"));im.onload=()=>{
+   const scale=Math.min(1,max/Math.max(im.width,im.height)),canvas=document.createElement("canvas");
+   canvas.width=Math.max(1,Math.round(im.width*scale));canvas.height=Math.max(1,Math.round(im.height*scale));
+   const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+   ctx.drawImage(im,0,0,canvas.width,canvas.height);
+   resolve(canvas.toDataURL("image/jpeg",quality));
+  };im.src=ev.target.result;};reader.readAsDataURL(file);
+ });
+}
+function buildCatalog(){
+ const title=document.getElementById("catalogTitle").value||"NEW SUN STONE";
+ const intro=document.getElementById("catalogIntro").value;
+ const cl=document.getElementById("catalogLang").value;
+ const theme=document.getElementById("catalogTheme")?.value||"sand";
+ const layout=document.getElementById("catalogLayout")?.value||"premium";
+ const showPrice=!!document.getElementById("catalogShowPrice")?.checked;
+ const showSpecs=document.getElementById("catalogShowSpecs")?.checked!==false;
+ const showDescription=document.getElementById("catalogShowDescription")?.checked!==false;
+ const showGallery=document.getElementById("catalogShowGallery")?.checked!==false;
+ const labels={
+  en:["Natural Stone Collection","Product code","Origin","Finish","Color","Thickness","Size / format","Monthly capacity","Price","Product range","Contact & enquiries"],
+  fa:["مجموعه سنگ طبیعی","کد محصول","مبدأ","فرآوری","رنگ","ضخامت","ابعاد / فرم عرضه","ظرفیت ماهانه","قیمت","مجموعه محصولات","تماس و درخواست همکاری"],
+  ar:["مجموعة الأحجار الطبيعية","رمز المنتج","المنشأ","التشطيب","اللون","السماكة","المقاس","القدرة الشهرية","السعر","مجموعة المنتجات","للتواصل والاستفسار"],
+  tr:["Doğal Taş Koleksiyonu","Ürün kodu","Menşei","Yüzey","Renk","Kalınlık","Ölçü / format","Aylık kapasite","Fiyat","Ürün koleksiyonu","İletişim"],
+  ru:["Коллекция натурального камня","Код товара","Происхождение","Обработка","Цвет","Толщина","Размер / формат","Мощность в месяц","Цена","Коллекция","Контакты"],
+  zh:["天然石材系列","产品编号","产地","表面处理","颜色","厚度","尺寸 / 规格","月产能","价格","产品系列","联系咨询"],
+  de:["Naturstein-Kollektion","Produktcode","Herkunft","Oberfläche","Farbe","Stärke","Maß / Format","Monatskapazität","Preis","Produktkollektion","Kontakt"],
+  fr:["Collection de pierre naturelle","Code produit","Origine","Finition","Couleur","Épaisseur","Format","Capacité mensuelle","Prix","Collection","Contact"]
+ }[cl]||["Natural Stone Collection","Product code","Origin","Finish","Color","Thickness","Size / format","Monthly capacity","Price","Product range","Contact"];
+ const chosen=selectedCatalogIds===null?products:products.filter(p=>selectedCatalogIds.has(p.id));
+ const footer='<div class="catalog-page-footer"><span>NEW SUN STONE</span><span>'+esc(CONTACT.email)+' · '+esc(CONTACT.phone)+'</span></div>';
+ const coverSelect=document.getElementById("catalogCoverProduct");
+ if(coverSelect){const keep=coverSelect.value||"none";coverSelect.innerHTML='<option value="none">بدون عکس محصول (جلد مستقل)</option>'+chosen.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("");coverSelect.value=chosen.some(p=>String(p.id)===keep)?keep:"none";}
+ const coverProduct=chosen.find(p=>String(p.id)===(coverSelect?.value||"none"));
+ const coverPhoto=coverProduct?(coverProduct.photo||((coverProduct.gallery||[])[0]||"")):"";
+ const cover='<section class="catalog-page catalog-cover cover-style-'+coverStyle+' theme-'+theme+'"><div><div class="catalog-kicker">NATURAL STONE · IRAN</div><h1>'+esc(title)+'</h1><p class="cover-intro">'+esc(intro)+'</p><div style="font-size:10px;letter-spacing:2px;color:var(--catalog-accent,#a87945);margin-top:20px">NEW SUN STONE · GLOBAL COLLECTION</div></div>'+(coverPhoto?'<div class="catalog-cover-art"><img src="'+coverPhoto+'" alt="Natural stone cover image"></div>':'<div class="catalog-cover-art" style="font-size:46px;color:#b38a52">✦</div>')+footer+'</section>';
+ function fact(label,value){return value?'<div class="catalog-fact"><small>'+label+'</small><strong>'+esc(value)+'</strong></div>':"";}
+ function galleryMarkup(p,mainPhoto){
+  const imgs=(Array.isArray(p.gallery)?p.gallery:[]).filter(Boolean);
+  const remaining=mainPhoto&&imgs[0]===mainPhoto?imgs.slice(1):imgs;
+  if(!remaining.length)return "";
+  return '<div><div class="catalog-kicker" style="margin:8px 0">'+(cl==="fa"?"گالری تصاویر":"IMAGE GALLERY")+'</div><div class="catalog-gallery-grid">'+remaining.map(src=>'<div class="catalog-gallery-frame"><img src="'+src+'" alt="'+esc(p.name)+' detail image"></div>').join("")+'</div></div>';
+ }
+ function premiumProduct(p,index){
+  const imgs=Array.isArray(p.gallery)?p.gallery:[];
+  const main=p.photo||imgs[0]||"";
+  const description=p.description||"";
+  return '<section class="catalog-page theme-'+theme+'"><div class="catalog-product-heading"><div><div class="catalog-kicker">STONE COLLECTION · '+String(index+1).padStart(2,"0")+'</div><h2 style="margin:5px 0;color:var(--catalog-ink,#45352a)">'+esc(p.name)+'</h2></div><div class="catalog-code">'+esc(p.code||"")+'</div></div>'+
+   (main?'<div class="catalog-photo-frame"><img src="'+main+'" alt="'+esc(p.name)+' — full image"></div>':'<div class="catalog-photo-frame" style="font-size:36px;color:#b58a54">✦</div>')+
+   '<div class="catalog-facts">'+fact(labels[1],p.code)+fact(labels[2],p.origin)+fact(labels[3],p.finish)+fact(labels[4],p.color)+fact(labels[5],p.thickness?p.thickness+" cm":"")+fact(labels[6],p.size)+fact(labels[7],p.capacity?p.capacity+" m²":"")+(showPrice?fact(labels[8],p.price?p.price+" USD / m²":""):"")+'</div>'+
+   (description?'<div class="catalog-description">'+esc(description)+'</div>':"")+galleryMarkup(p,main)+footer+'</section>';
+ }
+ function collectionPage(group){
+  const cards=group.map(p=>{
+   const gallery=Array.isArray(p.gallery)?p.gallery:[];
+   const main=p.photo||gallery[0]||"";
+   const rest=main&&gallery[0]===main?gallery.slice(1):gallery;
+   return '<article class="catalog-mini-product"><div class="catalog-kicker">'+esc(p.code||"STONE")+'</div><h3 style="margin:0;color:var(--catalog-ink,#45352a)">'+esc(p.name)+'</h3>'+(main?'<div class="catalog-mini-photo"><img src="'+main+'" alt="'+esc(p.name)+' full image"></div>':'<div class="catalog-mini-photo">✦</div>')+
+    (rest.length?'<div class="catalog-gallery-grid">'+rest.map(src=>'<div class="catalog-gallery-frame"><img src="'+src+'" alt="'+esc(p.name)+' gallery photo"></div>').join("")+'</div>':"")+
+    '<div class="catalog-description">'+esc(p.description||"")+'</div><div class="catalog-facts">'+fact(labels[2],p.origin)+fact(labels[3],p.finish)+fact(labels[4],p.color)+fact(labels[5],p.thickness?p.thickness+" cm":"")+'</div>'+
+    (showPrice&&p.price?'<div class="catalog-kicker">'+labels[8]+': '+esc(p.price)+' USD / m²</div>':"")+'</article>';
+  }).join("");
+  return '<section class="catalog-page theme-'+theme+'"><div class="catalog-page-title"><div class="catalog-kicker">NEW SUN STONE · '+labels[9]+'</div><h2>'+esc(title)+'</h2></div><div class="catalog-collection-grid">'+cards+'</div>'+footer+'</section>';
+ }
+ let pages=cover;
+ if(layout==="collection"){for(let i=0;i<chosen.length;i+=2)pages+=collectionPage(chosen.slice(i,i+2));}
+ else{pages+=chosen.map((p,i)=>premiumProduct(p,i)).join("");}
+ pages+='<section class="catalog-page catalog-back-cover theme-'+theme+'"><div class="catalog-kicker">NEW SUN STONE</div><h2>'+labels[10]+'</h2><p style="font-size:15px;line-height:2;color:#786352">'+esc(intro)+'</p><div class="catalog-facts"><div class="catalog-fact"><small>EMAIL</small><strong>'+esc(CONTACT.email)+'</strong></div><div class="catalog-fact"><small>WHATSAPP</small><strong>'+esc(CONTACT.phone)+'</strong></div><div class="catalog-fact"><small>BRAND</small><strong>NEW SUN STONE</strong></div></div><div class="catalog-kicker">IRANIAN NATURAL STONE · GLOBAL PARTNERSHIPS</div></section>';
+ const preview=document.getElementById("catalogPreview");
+ preview.className="preview-sheet";
+ preview.dataset.layout=layout;
+ preview.innerHTML=pages;
+ const status=document.getElementById("catalogLayoutStatus");
+ if(status){
+  const selected=document.getElementById("catalogLayout");
+  const layoutName=selected?.selectedOptions?.[0]?.textContent?.trim()||layout;
+  const pageCount=(pages.match(/<section class="catalog-page/g)||[]).length;
+  status.textContent="چیدمان فعال: "+layoutName+"  ·  تعداد صفحات: "+pageCount;
+ }
+}
+function downloadCatalogHTML(){
+ buildCatalog();
+ const css='*{box-sizing:border-box}body{margin:0;padding:16px;background:#eee3d2;color:#49362b;font-family:Arial,Tahoma,sans-serif}.catalog-page{width:210mm;min-height:297mm;margin:0 auto 18px;padding:15mm;background:#fffaf1;display:flex;flex-direction:column;gap:12px;break-after:page;page-break-after:always}.catalog-page.theme-terracotta{--catalog-accent:#a95435;background:#fff5ee}.catalog-page.theme-minimal{--catalog-accent:#8c887f;background:#fffefa}.catalog-page.theme-olive{--catalog-accent:#67724c;background:#fbf8ed}.catalog-page-footer{margin-top:auto;border-top:1px solid #e4d3bd;padding-top:9px;font-size:9px;color:#877365;display:flex;justify-content:space-between;gap:12px}.catalog-kicker{font-size:10px;letter-spacing:2px;color:var(--catalog-accent,#a87945);font-weight:900}.catalog-cover h1{font-size:42px}.catalog-cover-art{height:150mm;display:flex;align-items:center;justify-content:center;background:#f1e7d8;padding:8px}.catalog-cover-art img{width:100%;height:100%;object-fit:contain}.catalog-photo-frame{height:135mm;display:flex;align-items:center;justify-content:center;background:#f4ecdf;padding:8px}.catalog-photo-frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.catalog-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.catalog-fact{background:#f7efe3;padding:8px;border:1px solid #eadbc7}.catalog-fact small{display:block;color:#967e69;font-size:9px}.catalog-fact strong{font-size:11px}.catalog-description{font-size:11px;line-height:1.9;color:#6b594b;white-space:pre-line}.catalog-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.catalog-gallery-frame{height:36mm;display:flex;align-items:center;justify-content:center;background:#f5eee4;padding:4px}.catalog-gallery-frame img{width:100%;height:100%;object-fit:contain}.catalog-collection-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.catalog-mini-product{border:1px solid #e5d7c6;padding:9px;display:flex;flex-direction:column;gap:7px}.catalog-mini-photo{height:90mm;display:flex;align-items:center;justify-content:center;background:#f5eee4}.catalog-mini-photo img{max-width:100%;max-height:100%;object-fit:contain}@page{size:A4 portrait;margin:0}@media print{body{padding:0;background:#fff}.catalog-page{width:210mm;height:297mm;min-height:297mm;max-height:297mm;margin:0;padding:13mm;box-shadow:none;overflow:visible}.catalog-page:last-child{break-after:auto;page-break-after:auto}.catalog-photo-frame{height:135mm}.catalog-gallery-frame{height:36mm}.catalog-mini-photo{height:90mm}}.catalog-page.theme-olive{--catalog-accent:#67724c;background:#fbf8ed}@media screen and (max-width:800px){body{padding:6px}.catalog-page{width:100%;min-height:680px;padding:18px}}';
+ const content='<!doctype html><html lang="'+esc(document.getElementById("catalogLang").value)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(document.getElementById("catalogTitle").value||"NEW SUN STONE")+'</title><style>'+css+'</style></head><body>'+document.getElementById("catalogPreview").innerHTML+'</body></html>';
+ downloadBlob(content,"NEW-SUN-STONE-Premium-Catalog.html","text/html;charset=utf-8");
+}
+
+
+function populateCompanyProfile(){
+ const fields={companyBrand:"brand",companyTagline:"tagline",companyContactPerson:"contactPerson",companyCountry:"country",companyPhone:"phone",companyWhatsapp:"whatsapp",companyEmail:"email",companyWebsite:"website",companyAddress:"address"};
+ Object.entries(fields).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.value=CONTACT[key]||"";});
+ const box=document.getElementById("companyLogoPreview");if(box)box.innerHTML=CONTACT.logo?'<img src="'+CONTACT.logo+'" alt="Company logo">':"لوگوی شرکت هنوز بارگذاری نشده است.";
+ const brandEl=document.querySelector(".brandname");if(brandEl)brandEl.textContent=CONTACT.brand||"NEW SUN STONE";
+}
+function saveCompanyProfile(){
+ const fields={brand:"companyBrand",tagline:"companyTagline",contactPerson:"companyContactPerson",country:"companyCountry",phone:"companyPhone",whatsapp:"companyWhatsapp",email:"companyEmail",website:"companyWebsite",address:"companyAddress"};
+ const next=Object.assign({},CONTACT);Object.entries(fields).forEach(([key,id])=>{const el=document.getElementById(id);if(el)next[key]=el.value.trim();});
+ if(next.website&&!/^https?:\/\//i.test(next.website))next.website="https://"+next.website;
+ if(!next.brand)next.brand="NEW SUN STONE";CONTACT=next;
+ try{localStorage.setItem("nss_contact",JSON.stringify(CONTACT));}catch(e){alert("ذخیره اطلاعات شرکت در مرورگر انجام نشد.");return;}
+ populateCompanyProfile();buildCatalog();toast("اطلاعات شرکت ذخیره شد.");
+}
+async function handleBrandLogo(e){
+ const file=e.target.files&&e.target.files[0];if(!file)return;if(file.size>12*1024*1024){alert("حجم لوگو باید کمتر از ۱۲ مگابایت باشد.");e.target.value="";return;}
+ try{CONTACT.logo=await compressImageFile(file,700,.88);localStorage.setItem("nss_contact",JSON.stringify(CONTACT));populateCompanyProfile();buildCatalog();toast("لوگو ذخیره شد.");}catch(err){alert("بارگذاری لوگو انجام نشد.");}
+}
+function clearBrandLogo(){CONTACT.logo="";localStorage.setItem("nss_contact",JSON.stringify(CONTACT));const input=document.getElementById("companyLogoFile");if(input)input.value="";populateCompanyProfile();buildCatalog();}
+function backupData(){downloadBlob(JSON.stringify({brand:CONTACT.brand,company:CONTACT,exportedAt:new Date().toISOString(),products,customers},null,2),"NEW-SUN-STONE-Backup.json","application/json");}
+function restoreBackup(e){
+ const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{
+  try{const d=JSON.parse(reader.result);if(!Array.isArray(d.products))throw new Error("Invalid backup");
+   if(confirm("اطلاعات محصولات و مخاطبان فعلی با نسخه پشتیبان جایگزین شود؟")){
+    products=d.products;customers=Array.isArray(d.customers)?d.customers:[];
+    if(d.company&&typeof d.company==="object")CONTACT=Object.assign({},DEFAULT_CONTACT,d.company);
+    localStorage.setItem("nss_products",JSON.stringify(products));localStorage.setItem("nss_customers",JSON.stringify(customers));localStorage.setItem("nss_contact",JSON.stringify(CONTACT));
+    populateCompanyProfile();renderAll();buildCatalog();toast("نسخه پشتیبان بازیابی شد.");
+   }
+  }catch(err){alert("فایل پشتیبان معتبر نیست.");}
+ };reader.readAsText(f);e.target.value="";
+}
+function getCatalogStyle(){const d={bg:"#fffaf1",accent:"#b58a54",text:"#45352a",card:"#f7efe3"};try{return Object.assign({},d,JSON.parse(localStorage.getItem("nss_catalog_style")||"{}"));}catch(e){return d;}}
+function loadCatalogStyle(){const v=getCatalogStyle();[["catalogColorBg",v.bg],["catalogColorAccent",v.accent],["catalogColorText",v.text],["catalogColorCard",v.card]].forEach(([id,x])=>{const e=document.getElementById(id);if(e)e.value=x;});}
+function saveCatalogStyle(){const v={bg:document.getElementById("catalogColorBg")?.value||"#fffaf1",accent:document.getElementById("catalogColorAccent")?.value||"#b58a54",text:document.getElementById("catalogColorText")?.value||"#45352a",card:document.getElementById("catalogColorCard")?.value||"#f7efe3"};localStorage.setItem("nss_catalog_style",JSON.stringify(v));buildCatalog();}
+function resetCatalogStyle(){localStorage.removeItem("nss_catalog_style");loadCatalogStyle();buildCatalog();}
+function buildCatalog(){
+ const title=document.getElementById("catalogTitle").value||CONTACT.brand||"NEW SUN STONE";
+ const intro=document.getElementById("catalogIntro").value;
+ const cl=document.getElementById("catalogLang").value;
+ const theme=document.getElementById("catalogTheme")?.value||"obsidian";
+ const layout=document.getElementById("catalogLayout")?.value||"editorial";
+ const coverStyle=document.getElementById("catalogCoverStyle")?.value||"classic";
+ const palette=getCatalogStyle();
+ const showPrice=!!document.getElementById("catalogShowPrice")?.checked;
+ const showSpecs=document.getElementById("catalogShowSpecs")?.checked!==false;
+ const showDescription=document.getElementById("catalogShowDescription")?.checked!==false;
+ const showGallery=document.getElementById("catalogShowGallery")?.checked!==false;
+ const sortMode=document.getElementById("catalogSort")?.value||"default";
+ const L=({
+  en:{collection:"Natural Stone Collection",code:"Product code",origin:"Origin",finish:"Finish",color:"Colour",thickness:"Thickness",size:"Size / format",capacity:"Monthly capacity",price:"Price",range:"Product collection",contact:"Contact & enquiries",gallery:"IMAGE GALLERY",phone:"PHONE",whatsapp:"WHATSAPP",email:"EMAIL",web:"WEBSITE",address:"ADDRESS",person:"SALES CONTACT",contents:"CONTENTS",overview:"COLLECTION OVERVIEW",products:"PRODUCTS",chapter:"COLLECTION",edition:"COMPANY PORTFOLIO"},
+  fa:{collection:"مجموعه سنگ طبیعی",code:"کد محصول",origin:"مبدأ",finish:"فرآوری",color:"رنگ",thickness:"ضخامت",size:"ابعاد / فرم عرضه",capacity:"ظرفیت ماهانه",price:"قیمت",range:"مجموعه محصولات",contact:"تماس و درخواست همکاری",gallery:"گالری تصاویر",phone:"تلفن",whatsapp:"واتساپ",email:"ایمیل",web:"وب‌سایت",address:"نشانی",person:"مسئول فروش",contents:"فهرست مطالب",overview:"معرفی مجموعه",products:"محصولات",chapter:"مجموعه",edition:"پرونده معرفی شرکت"},
+  ar:{collection:"مجموعة الأحجار الطبيعية",code:"رمز المنتج",origin:"المنشأ",finish:"التشطيب",color:"اللون",thickness:"السماكة",size:"المقاس",capacity:"القدرة الشهرية",price:"السعر",range:"مجموعة المنتجات",contact:"للتواصل والاستفسار",gallery:"معرض الصور",phone:"الهاتف",whatsapp:"واتساب",email:"البريد الإلكتروني",web:"الموقع الإلكتروني",address:"العنوان",person:"مسؤول المبيعات",contents:"المحتويات",overview:"نظرة عامة",products:"المنتجات",chapter:"المجموعة",edition:"ملف الشركة"},
+  tr:{collection:"Doğal Taş Koleksiyonu",code:"Ürün kodu",origin:"Menşei",finish:"Yüzey",color:"Renk",thickness:"Kalınlık",size:"Ölçü / format",capacity:"Aylık kapasite",price:"Fiyat",range:"Ürün koleksiyonu",contact:"İletişim",gallery:"FOTOĞRAF GALERİSİ",phone:"Telefon",whatsapp:"WhatsApp",email:"E-posta",web:"Web sitesi",address:"Adres",person:"Satış sorumlusu",contents:"İÇİNDEKİLER",overview:"KOLEKSİYONA GENEL BAKIŞ",products:"ÜRÜNLER",chapter:"KOLEKSİYON",edition:"ŞİRKET PORTFÖYÜ"},
+  ru:{collection:"Коллекция натурального камня",code:"Код товара",origin:"Происхождение",finish:"Обработка",color:"Цвет",thickness:"Толщина",size:"Размер / формат",capacity:"Мощность в месяц",price:"Цена",range:"Коллекция",contact:"Контакты",gallery:"ГАЛЕРЕЯ",phone:"Телефон",whatsapp:"WhatsApp",email:"Почта",web:"Сайт",address:"Адрес",person:"Менеджер",contents:"СОДЕРЖАНИЕ",overview:"ОБЗОР КОЛЛЕКЦИИ",products:"ТОВАРЫ",chapter:"КОЛЛЕКЦИЯ",edition:"ПОРТФОЛИО КОМПАНИИ"},
+  zh:{collection:"天然石材系列",code:"产品编号",origin:"产地",finish:"表面处理",color:"颜色",thickness:"厚度",size:"尺寸 / 规格",capacity:"月产能",price:"价格",range:"产品系列",contact:"联系咨询",gallery:"图片库",phone:"电话",whatsapp:"WhatsApp",email:"电子邮箱",web:"网站",address:"地址",person:"销售联系人",contents:"目录",overview:"系列概览",products:"产品",chapter:"系列",edition:"公司作品集"},
+  de:{collection:"Naturstein-Kollektion",code:"Produktcode",origin:"Herkunft",finish:"Oberfläche",color:"Farbe",thickness:"Stärke",size:"Maß / Format",capacity:"Monatskapazität",price:"Preis",range:"Produktkollektion",contact:"Kontakt",gallery:"BILDERGALERIE",phone:"Telefon",whatsapp:"WhatsApp",email:"E-Mail",web:"Webseite",address:"Adresse",person:"Vertrieb",contents:"INHALT",overview:"KOLLEKTIONSÜBERSICHT",products:"PRODUKTE",chapter:"KOLLEKTION",edition:"UNTERNEHMENSPORTFOLIO"},
+  fr:{collection:"Collection de pierre naturelle",code:"Code produit",origin:"Origine",finish:"Finition",color:"Couleur",thickness:"Épaisseur",size:"Format",capacity:"Capacité mensuelle",price:"Prix",range:"Collection",contact:"Contact et demandes",gallery:"GALERIE PHOTOS",phone:"Téléphone",whatsapp:"WhatsApp",email:"E-mail",web:"Site web",address:"Adresse",person:"Contact commercial",contents:"SOMMAIRE",overview:"APERÇU DE LA COLLECTION",products:"PRODUITS",chapter:"COLLECTION",edition:"PORTFOLIO DE L’ENTREPRISE"}
+ }[cl]||{});
+ let chosen=selectedCatalogIds===null?products.slice():products.filter(p=>selectedCatalogIds.has(p.id));
+ if(sortMode==="name")chosen.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+ if(sortMode==="type")chosen.sort((a,b)=>(a.type||"").localeCompare(b.type||"")||(a.name||"").localeCompare(b.name||""));
+ if(sortMode==="code")chosen.sort((a,b)=>(a.code||"").localeCompare(b.code||""));
+ // Keep the cover selector in sync with the products selected for this catalog.
+ const coverSelect=document.getElementById("catalogCoverProduct");
+ if(coverSelect){
+   const keep=coverSelect.value||"none";
+   coverSelect.innerHTML='<option value="none">بدون عکس محصول روی جلد</option>'+chosen.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("");
+   coverSelect.value=chosen.some(p=>String(p.id)===keep)?keep:"none";
+ }
+ const coverProduct=chosen.find(p=>String(p.id)===(coverSelect?.value||"none"));
+ const logo=CONTACT.logo?'<img src="'+CONTACT.logo+'" alt="'+esc(CONTACT.brand)+' logo">':"";
+ const brand=esc(CONTACT.brand||"NEW SUN STONE");
+ const tagline=esc(CONTACT.tagline||"Natural Stone · Global Supply");
+ const dateLabel=new Date().toLocaleDateString(cl==="fa"?"fa-IR":cl==="ar"?"ar":"en-GB",{year:"numeric",month:"long"});
+ const contactParts=[CONTACT.email,CONTACT.phone,CONTACT.website].filter(Boolean);
+ const footer='<div class="catalog-page-footer"><span class="footer-brand">'+logo+'<strong>'+brand+'</strong></span><span class="footer-contact">'+contactParts.map(esc).join("　·　")+'</span></div>';
+ const coverPhoto=coverProduct?(coverProduct.photo||((coverProduct.gallery||[])[0]||"")):"";
+ const cover='<section class="catalog-page catalog-cover cover-style-'+coverStyle+' theme-'+theme+'"><div><div class="catalog-cover-brand">'+logo+'<div><strong>'+brand+'</strong><small>'+tagline+'</small></div></div><div class="catalog-kicker">NATURAL STONE · '+esc(CONTACT.country||"IRAN").toUpperCase()+'</div><h1>'+esc(title)+'</h1><p class="cover-intro">'+esc(intro)+'</p><div class="catalog-brand-line" style="margin-top:22px">'+L.edition+' · '+dateLabel+'</div></div>'+(coverPhoto?'<div class="catalog-cover-art"><img src="'+coverPhoto+'" alt="Natural stone cover image"></div>':'<div class="catalog-cover-art" style="font-size:46px;color:#b38a52">✦</div>')+footer+'</section>';
+ function fact(label,value){return value!==undefined&&value!==null&&String(value).trim()!==""?'<div class="catalog-fact"><small>'+label+'</small><strong>'+esc(value)+'</strong></div>':"";}
+ function galleryPage(p,index){
+  const imgs=(Array.isArray(p.gallery)?p.gallery:[]).filter(Boolean);
+  const main=p.photo||imgs[0]||"";
+  const rest=imgs.filter(src=>src!==main);
+  if(!showGallery||!rest.length)return "";
+  return '<section class="catalog-page catalog-gallery-page theme-'+theme+'"><div class="catalog-page-title"><div class="catalog-kicker">'+brand+' · '+L.gallery+'</div><h2>'+esc(p.name)+'</h2><p class="catalog-description">'+esc(p.code||"")+'</p></div><div class="catalog-gallery-grid">'+rest.map((src,i)=>'<div class="catalog-gallery-frame"><img src="'+src+'" alt="'+esc(p.name)+' detail '+(i+1)+'"></div>').join("")+'</div>'+footer+'</section>';
+ }
+ function premiumProduct(p,index){
+  const gallery=Array.isArray(p.gallery)?p.gallery:[],main=p.photo||gallery[0]||"";
+  const facts=showSpecs?'<div class="catalog-facts">'+fact(L.code,p.code)+fact(L.origin,p.origin)+fact(L.finish,p.finish)+fact(L.color,p.color)+fact(L.thickness,p.thickness?p.thickness+" cm":"")+fact(L.size,p.size)+fact(L.capacity,p.capacity?p.capacity+" m²":"")+(showPrice?fact(L.price,p.price?p.price+" USD / m²":""):"")+'</div>':"";
+  return '<section class="catalog-page theme-'+theme+'"><div class="catalog-product-heading"><div><div class="catalog-kicker">STONE COLLECTION · '+String(index+1).padStart(2,"0")+'</div><h2 style="margin:5px 0;color:var(--catalog-ink,#45352a)">'+esc(p.name)+'</h2></div><div class="catalog-code">'+esc(p.code||"")+'</div></div>'+(main?'<div class="catalog-photo-frame"><img src="'+main+'" alt="'+esc(p.name)+' — full image"></div>':'<div class="catalog-photo-frame" style="font-size:36px;color:#b58a54">✦</div>')+facts+(showDescription&&p.description?'<div class="catalog-description">'+esc(p.description)+'</div>':"")+(showGallery&&gallery.filter(src=>src!==main).length?'<div class="catalog-inline-gallery">'+gallery.filter(src=>src!==main).slice(0,4).map(src=>'<div class="catalog-gallery-frame"><img src="'+src+'" alt="'+esc(p.name)+' detail"></div>').join("")+'</div>':"")+footer+'</section>';
+ }
+ const groups=[];
+ const groupMap=new Map();
+ chosen.forEach(p=>{const key=String(p.type||"Other");if(!groupMap.has(key))groupMap.set(key,[]);groupMap.get(key).push(p);});
+ groupMap.forEach((items,key)=>groups.push({name:key,items}));
+ function categoryPage(group,index){
+  const p=group.items.find(x=>x.photo||(x.gallery||[]).length)||group.items[0];
+  const hero=p?(p.photo||((p.gallery||[])[0]||"")):"";
+  const itemRows=group.items.slice(0,12).map((x,i)=>'<div class="catalog-category-item"><span>'+esc(x.name)+'</span><small>'+esc(x.code||("0"+(i+1)))+'</small></div>').join("");
+  return '<section class="catalog-page catalog-category-page theme-'+theme+'"><div><div class="catalog-kicker">'+brand+' · '+L.chapter+' '+String(index+1).padStart(2,"0")+'</div><h1 style="font-size:34px;margin:12px 0 6px;color:var(--catalog-ink,#45352a)">'+esc(group.name)+'</h1><p class="catalog-description">'+group.items.length+' '+L.products+'</p></div>'+(hero?'<div class="catalog-category-hero"><img src="'+hero+'" alt="'+esc(group.name)+' collection image"></div>':"")+'<div class="catalog-category-list">'+itemRows+'</div>'+footer+'</section>';
+ }
+ function contentsPages(){
+  const entries=[];
+  groups.forEach((g,i)=>{
+   entries.push({kind:"section",html:'<div class="catalog-section-label">'+String(i+1).padStart(2,"0")+' · '+esc(g.name)+' <small>('+g.items.length+')</small></div>'});
+   g.items.forEach(p=>entries.push({kind:"product",html:'<div class="catalog-index-row"><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||"")+'</small></div>'}));
+  });
+  const chunks=[];for(let i=0;i<entries.length;i+=18)chunks.push(entries.slice(i,i+18));
+  return chunks.map((chunk,i)=>'<section class="catalog-page theme-'+theme+'"><div class="catalog-page-title"><div class="catalog-kicker">'+brand+' · '+L.overview+'</div><h2>'+L.contents+(chunks.length>1?' · '+(i+1):"")+'</h2></div>'+(i===0?'<p class="catalog-description">'+esc(intro)+'</p>':"")+'<div class="catalog-index-list">'+chunk.map(x=>x.html).join("")+'</div><div class="catalog-page-footer"><span>'+chosen.length+' '+L.products+'</span><span>'+dateLabel+' · '+(i+1)+' / '+chunks.length+'</span></div></section>').join("");
+ }
+ function collectionPage(group){
+  const cards=group.map(p=>{
+   const gallery=Array.isArray(p.gallery)?p.gallery:[],main=p.photo||gallery[0]||"",rest=gallery.filter(src=>src!==main);
+   return '<article class="catalog-mini-product"><div class="catalog-kicker">'+esc(p.code||"STONE")+'</div><h3 style="margin:0;color:var(--catalog-ink,#45352a)">'+esc(p.name)+'</h3>'+(main?'<div class="catalog-mini-photo"><img src="'+main+'" alt="'+esc(p.name)+' full image"></div>':'<div class="catalog-mini-photo">✦</div>')+(rest.length?'<div class="catalog-gallery-grid">'+rest.map(src=>'<div class="catalog-gallery-frame"><img src="'+src+'" alt="'+esc(p.name)+' gallery photo"></div>').join("")+'</div>':"")+'<div class="catalog-description">'+esc(p.description||"")+'</div><div class="catalog-facts">'+fact(L.origin,p.origin)+fact(L.finish,p.finish)+fact(L.color,p.color)+fact(L.thickness,p.thickness?p.thickness+" cm":"")+fact(L.size,p.size)+'</div>'+(showPrice&&p.price?'<div class="catalog-kicker">'+L.price+': '+esc(p.price)+' USD / m²</div>':"")+'</article>';
+  }).join("");
+  return '<section class="catalog-page theme-'+theme+'"><div class="catalog-page-title"><div class="catalog-kicker">'+brand+' · '+L.range+'</div><h2>'+esc(title)+'</h2></div><div class="catalog-collection-grid">'+cards+'</div>'+footer+'</section>';
+ }
+ let pages=cover;
+ if(layout==="editorial"){
+  if(chosen.length)pages+=contentsPages();
+  groups.forEach((g,i)=>{pages+=categoryPage(g,i);g.items.forEach((p,j)=>{pages+=premiumProduct(p,j);pages+=galleryPage(p,j);});});
+ }else if(layout==="collection"){
+  for(let i=0;i<chosen.length;i+=2)pages+=collectionPage(chosen.slice(i,i+2));
+ }else if(layout==="compact"){
+  for(let i=0;i<chosen.length;i+=4)pages+=collectionPage(chosen.slice(i,i+4));
+ }else if(layout==="pricelist"){
+  const rows=chosen.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.code||"—")+'</td><td>'+esc(p.type||"—")+'</td><td>'+esc(p.finish||"—")+'</td><td>'+(showPrice?esc(p.price||"—"):"—")+'</td></tr>').join("");
+  pages+='<section class="catalog-page theme-'+theme+'"><div class="catalog-page-title"><div class="catalog-kicker">'+brand+' · '+L.products+'</div><h2>'+esc(title)+'</h2></div><table class="catalog-price-table"><thead><tr><th>#</th><th>'+L.products+'</th><th>'+L.code+'</th><th>'+L.collection+'</th><th>'+L.finish+'</th><th>'+L.price+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+footer+'</section>';
+ }else if(layout==="gallery"){
+  groups.forEach(g=>{pages+='<section class="catalog-page theme-'+theme+'"><div class="catalog-page-title"><div class="catalog-kicker">'+brand+' · '+L.gallery+'</div><h2>'+esc(g.name)+'</h2></div><div class="catalog-gallery-wall">'+g.items.map(p=>{const src=p.photo||((p.gallery||[])[0]||"");return '<figure>'+(src?'<img src="'+src+'" alt="'+esc(p.name)+'">':'')+'<figcaption><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||"")+'</small></figcaption></figure>';}).join("")+'</div>'+footer+'</section>';});
+ }else if(layout==="lookbook"){
+  chosen.forEach((p,i)=>{pages+=premiumProduct(p,i);if(showGallery)pages+=galleryPage(p,i);});
+ }else if(layout==="specsheet"||layout==="premium"){
+  chosen.forEach((p,i)=>pages+=premiumProduct(p,i));
+ }else{
+  chosen.forEach((p,i)=>{pages+=premiumProduct(p,i);if(showGallery)pages+=galleryPage(p,i);});
+ }
+ const contactItems=[[L.person,CONTACT.contactPerson],[L.phone,CONTACT.phone],[L.whatsapp,CONTACT.whatsapp],[L.email,CONTACT.email],[L.web,CONTACT.website],[L.address,[CONTACT.address,CONTACT.country].filter(Boolean).join(" · ")]].filter(x=>x[1]);
+ const contactGrid='<div class="catalog-contact-grid">'+contactItems.map(x=>'<div class="catalog-contact-item"><small>'+x[0]+'</small><strong>'+esc(x[1])+'</strong></div>').join("")+'</div>';
+ pages+='<section class="catalog-page catalog-back-cover theme-'+theme+'">'+logo.replace('<img ','<img class="catalog-back-logo" ')+'<div class="catalog-brand-line">'+brand+'</div><h2>'+L.contact+'</h2><p style="font-size:14px;line-height:2;color:inherit;max-width:145mm">'+tagline+' — '+esc(intro)+'</p>'+contactGrid+'<div class="catalog-kicker">'+brand+' · NATURAL STONE · GLOBAL PARTNERSHIPS</div></section>';
+ const preview=document.getElementById("catalogPreview");preview.className="preview-sheet";preview.dataset.layout=layout;preview.innerHTML=pages;
+ preview.style.setProperty("--user-catalog-bg",palette.bg);preview.style.setProperty("--user-catalog-accent",palette.accent);preview.style.setProperty("--user-catalog-text",palette.text);preview.style.setProperty("--user-catalog-card",palette.card);
+ preview.querySelectorAll(".catalog-page").forEach(page=>page.classList.add("custom-palette"));
+}
+
+function downloadCatalogHTML(){
+ buildCatalog();const css=document.querySelector("style")?.textContent||"",code=document.getElementById("catalogLang").value,dir=["fa","ar"].includes(code)?"rtl":"ltr";
+ const content='<!doctype html><html lang="'+code+'" dir="'+dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(document.getElementById("catalogTitle").value||CONTACT.brand)+'</title><style>'+css+'</style></head><body style="background:#eee3d2;padding:16px">'+document.getElementById("catalogPreview").innerHTML+'</body></html>';
+ downloadBlob(content,"NEW-SUN-STONE-Premium-Catalog.html","text/html;charset=utf-8");
+}
+populateCompanyProfile();
+applyLanguage();
+loadCatalogStyle();
+renderAll();
+</script>
+</body></html>
