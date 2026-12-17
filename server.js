@@ -16,6 +16,9 @@ function send(res, status, data, type = "application/json; charset=utf-8") {
   res.writeHead(status, {
     "Content-Type": type,
     "Cache-Control": "no-store",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin"
   });
@@ -204,6 +207,10 @@ function serveStatic(req, res) {
 const server = http.createServer((req, res) => {
   if (req.method === "GET" && req.url.split("?")[0] === "/healthz") {
     return send(res, 200, { ok: true, service: "sunstone-ai-catalog", visionModel: GROQ_VISION_MODEL });
+  }
+  if (req.url.split("?")[0] === "/api/ai" && req.method === "OPTIONS") {
+    res.writeHead(204, { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" });
+    return res.end();
   }
   if (req.method === "POST" && req.url.split("?")[0] === "/api/ai") return handleAI(req, res);
   if (req.method === "GET" || req.method === "HEAD") return serveStatic(req, res);
